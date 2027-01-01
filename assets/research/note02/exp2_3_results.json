@@ -1,0 +1,1962 @@
+{
+  "meta": {
+    "temp_c": 28.0,
+    "do_noise_std": 0.05,
+    "alk_noise_std": 0.06,
+    "elapsed_s": 35.2
+  },
+  "four_class_benchmark": {
+    "DO_only": {
+      "accuracy": 0.7917,
+      "correct": 19,
+      "total": 24,
+      "macro_f1": 0.7966,
+      "normal_false_alarm_rate": 0.3333,
+      "probe_localization_acc": 1.0,
+      "drift_bias_mae_mg_l": 0.1236,
+      "confusion_matrix": {
+        "normal": {
+          "normal": 4,
+          "drift": 0,
+          "toxic_shock": 2,
+          "compound": 0
+        },
+        "drift": {
+          "normal": 0,
+          "drift": 5,
+          "toxic_shock": 0,
+          "compound": 1
+        },
+        "toxic_shock": {
+          "normal": 0,
+          "drift": 0,
+          "toxic_shock": 6,
+          "compound": 0
+        },
+        "compound": {
+          "normal": 0,
+          "drift": 0,
+          "toxic_shock": 2,
+          "compound": 4
+        }
+      },
+      "cases": [
+        {
+          "id": "N1_dry_w1",
+          "true_fault": "normal",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "normal",
+          "scores": {
+            "normal": 1592.0,
+            "drift": 1001444.4,
+            "toxic_shock": 1001517.1,
+            "compound": 1001351.1
+          },
+          "normal_rmse_do": 0.1409,
+          "per_probe_bias": [
+            -0.0642,
+            -0.0876,
+            -0.0715
+          ],
+          "per_probe_rmse": [
+            0.1246,
+            0.1454,
+            0.1515
+          ],
+          "best_drift_probe": "R4",
+          "best_drift_delta_hat": -0.0876,
+          "best_drift_rmse_do": 0.1316,
+          "tox_min_alpha_hat": 0.9047,
+          "tox_rmse_do": 0.1338,
+          "compound_probe": "R3",
+          "compound_delta_hat": -0.1058,
+          "compound_min_alpha_hat": 0.8784,
+          "compound_rmse_do": 0.1213
+        },
+        {
+          "id": "N2_dry_w2",
+          "true_fault": "normal",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "normal",
+          "scores": {
+            "normal": 1159.8,
+            "drift": 1001014.5,
+            "toxic_shock": 1001170.3,
+            "compound": 1000971.9
+          },
+          "normal_rmse_do": 0.1203,
+          "per_probe_bias": [
+            -0.0636,
+            -0.0871,
+            -0.0703
+          ],
+          "per_probe_rmse": [
+            0.1031,
+            0.1302,
+            0.1258
+          ],
+          "best_drift_probe": "R4",
+          "best_drift_delta_hat": -0.0871,
+          "best_drift_rmse_do": 0.1093,
+          "tox_min_alpha_hat": 0.9245,
+          "tox_rmse_do": 0.1165,
+          "compound_probe": "R3",
+          "compound_delta_hat": -0.1208,
+          "compound_min_alpha_hat": 0.8532,
+          "compound_rmse_do": 0.0999
+        },
+        {
+          "id": "N3_rain_w1",
+          "true_fault": "normal",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "normal",
+          "scores": {
+            "normal": 1354.2,
+            "drift": 1001238.2,
+            "toxic_shock": 1001415.8,
+            "compound": 1001185.3
+          },
+          "normal_rmse_do": 0.13,
+          "per_probe_bias": [
+            -0.0801,
+            -0.0805,
+            -0.0648
+          ],
+          "per_probe_rmse": [
+            0.116,
+            0.1276,
+            0.1448
+          ],
+          "best_drift_probe": "R4",
+          "best_drift_delta_hat": -0.0805,
+          "best_drift_rmse_do": 0.1214,
+          "tox_min_alpha_hat": 0.9495,
+          "tox_rmse_do": 0.129,
+          "compound_probe": "R3",
+          "compound_delta_hat": -0.1291,
+          "compound_min_alpha_hat": 0.8842,
+          "compound_rmse_do": 0.1125
+        },
+        {
+          "id": "N4_rain_w2",
+          "true_fault": "normal",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "normal",
+          "scores": {
+            "normal": 1319.6,
+            "drift": 1001157.4,
+            "toxic_shock": 1001239.7,
+            "compound": 1001041.4
+          },
+          "normal_rmse_do": 0.1283,
+          "per_probe_bias": [
+            -0.0663,
+            -0.0906,
+            -0.0669
+          ],
+          "per_probe_rmse": [
+            0.1083,
+            0.1364,
+            0.1381
+          ],
+          "best_drift_probe": "R4",
+          "best_drift_delta_hat": -0.0906,
+          "best_drift_rmse_do": 0.1172,
+          "tox_min_alpha_hat": 0.9227,
+          "tox_rmse_do": 0.1202,
+          "compound_probe": "R3",
+          "compound_delta_hat": -0.1132,
+          "compound_min_alpha_hat": 0.8846,
+          "compound_rmse_do": 0.1042
+        },
+        {
+          "id": "N5_storm_w1",
+          "true_fault": "normal",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "toxic_shock",
+          "scores": {
+            "normal": 1838.8,
+            "drift": 1001673.8,
+            "toxic_shock": 1346.9,
+            "compound": 1001214.4
+          },
+          "normal_rmse_do": 0.1515,
+          "per_probe_bias": [
+            -0.0373,
+            -0.0912,
+            -0.046
+          ],
+          "per_probe_rmse": [
+            0.1089,
+            0.2031,
+            0.1254
+          ],
+          "best_drift_probe": "R4",
+          "best_drift_delta_hat": -0.0912,
+          "best_drift_rmse_do": 0.142,
+          "tox_min_alpha_hat": 0.8331,
+          "tox_rmse_do": 0.1256,
+          "compound_probe": "R3",
+          "compound_delta_hat": -0.0974,
+          "compound_min_alpha_hat": 0.7941,
+          "compound_rmse_do": 0.1141
+        },
+        {
+          "id": "N6_storm_w2",
+          "true_fault": "normal",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "toxic_shock",
+          "scores": {
+            "normal": 3203.1,
+            "drift": 1003231.7,
+            "toxic_shock": 2886.0,
+            "compound": 1002907.0
+          },
+          "normal_rmse_do": 0.1999,
+          "per_probe_bias": [
+            -0.014,
+            -0.0328,
+            -0.0312
+          ],
+          "per_probe_rmse": [
+            0.1522,
+            0.2383,
+            0.1999
+          ],
+          "best_drift_probe": "R4",
+          "best_drift_delta_hat": -0.0328,
+          "best_drift_rmse_do": 0.199,
+          "tox_min_alpha_hat": 0.8286,
+          "tox_rmse_do": 0.187,
+          "compound_probe": "R3",
+          "compound_delta_hat": -0.0522,
+          "compound_min_alpha_hat": 0.8143,
+          "compound_rmse_do": 0.1847
+        },
+        {
+          "id": "D1_R5_p080",
+          "true_fault": "drift",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.8
+          ],
+          "predicted_fault": "drift",
+          "scores": {
+            "normal": 15290.0,
+            "drift": 1477.4,
+            "toxic_shock": 1015372.7,
+            "compound": 1001467.5
+          },
+          "normal_rmse_do": 0.4368,
+          "per_probe_bias": [
+            -0.067,
+            -0.0863,
+            0.7206
+          ],
+          "per_probe_rmse": [
+            0.1192,
+            0.1447,
+            0.7329
+          ],
+          "best_drift_probe": "R5",
+          "best_drift_delta_hat": 0.7206,
+          "best_drift_rmse_do": 0.1331,
+          "tox_min_alpha_hat": 1.0,
+          "tox_rmse_do": 0.4368,
+          "compound_probe": "R5",
+          "compound_delta_hat": 0.73,
+          "compound_min_alpha_hat": 0.9185,
+          "compound_rmse_do": 0.1272
+        },
+        {
+          "id": "D2_R5_p050",
+          "true_fault": "drift",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.5
+          ],
+          "predicted_fault": "drift",
+          "scores": {
+            "normal": 6187.5,
+            "drift": 1411.6,
+            "toxic_shock": 1006264.6,
+            "compound": 1001396.9
+          },
+          "normal_rmse_do": 0.2779,
+          "per_probe_bias": [
+            -0.0623,
+            -0.0872,
+            0.4254
+          ],
+          "per_probe_rmse": [
+            0.1155,
+            0.1421,
+            0.4451
+          ],
+          "best_drift_probe": "R5",
+          "best_drift_delta_hat": 0.4254,
+          "best_drift_rmse_do": 0.13,
+          "tox_min_alpha_hat": 0.9765,
+          "tox_rmse_do": 0.2777,
+          "compound_probe": "R5",
+          "compound_delta_hat": 0.4351,
+          "compound_min_alpha_hat": 0.9118,
+          "compound_rmse_do": 0.1236
+        },
+        {
+          "id": "D3_R5_m060",
+          "true_fault": "drift",
+          "true_bias": [
+            0.0,
+            0.0,
+            -0.6
+          ],
+          "predicted_fault": "drift",
+          "scores": {
+            "normal": 6006.7,
+            "drift": 3837.4,
+            "toxic_shock": 5337.1,
+            "compound": 1003562.8
+          },
+          "normal_rmse_do": 0.2738,
+          "per_probe_bias": [
+            -0.0675,
+            -0.0856,
+            -0.2887
+          ],
+          "per_probe_rmse": [
+            0.1217,
+            0.1461,
+            0.4344
+          ],
+          "best_drift_probe": "R5",
+          "best_drift_delta_hat": -0.2887,
+          "best_drift_rmse_do": 0.2172,
+          "tox_min_alpha_hat": 0.8106,
+          "tox_rmse_do": 0.2561,
+          "compound_probe": "R5",
+          "compound_delta_hat": -0.2685,
+          "compound_min_alpha_hat": 0.8587,
+          "compound_rmse_do": 0.2057
+        },
+        {
+          "id": "D4_R4_p080",
+          "true_fault": "drift",
+          "true_bias": [
+            0.0,
+            0.8,
+            0.0
+          ],
+          "predicted_fault": "drift",
+          "scores": {
+            "normal": 15195.2,
+            "drift": 1439.1,
+            "toxic_shock": 1015254.3,
+            "compound": 1001419.2
+          },
+          "normal_rmse_do": 0.4354,
+          "per_probe_bias": [
+            -0.0683,
+            0.7191,
+            -0.0681
+          ],
+          "per_probe_rmse": [
+            0.1177,
+            0.7282,
+            0.1572
+          ],
+          "best_drift_probe": "R4",
+          "best_drift_delta_hat": 0.7191,
+          "best_drift_rmse_do": 0.1313,
+          "tox_min_alpha_hat": 0.9371,
+          "tox_rmse_do": 0.4351,
+          "compound_probe": "R4",
+          "compound_delta_hat": 0.7248,
+          "compound_min_alpha_hat": 0.9161,
+          "compound_rmse_do": 0.1248
+        },
+        {
+          "id": "D5_R3_p080",
+          "true_fault": "drift",
+          "true_bias": [
+            0.8,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "drift",
+          "scores": {
+            "normal": 15708.9,
+            "drift": 1512.6,
+            "toxic_shock": 11744.2,
+            "compound": 1001272.2
+          },
+          "normal_rmse_do": 0.4427,
+          "per_probe_bias": [
+            0.7305,
+            -0.0903,
+            -0.0712
+          ],
+          "per_probe_rmse": [
+            0.7373,
+            0.1462,
+            0.1518
+          ],
+          "best_drift_probe": "R3",
+          "best_drift_delta_hat": 0.7305,
+          "best_drift_rmse_do": 0.1348,
+          "tox_min_alpha_hat": 0.5423,
+          "tox_rmse_do": 0.3815,
+          "compound_probe": "R3",
+          "compound_delta_hat": 0.6861,
+          "compound_min_alpha_hat": 0.8772,
+          "compound_rmse_do": 0.1172
+        },
+        {
+          "id": "D6_R3_m050",
+          "true_fault": "drift",
+          "true_bias": [
+            -0.5,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "compound",
+          "scores": {
+            "normal": 5966.5,
+            "drift": 2205.8,
+            "toxic_shock": 1006001.2,
+            "compound": 1554.5
+          },
+          "normal_rmse_do": 0.2729,
+          "per_probe_bias": [
+            -0.3781,
+            -0.0939,
+            -0.0455
+          ],
+          "per_probe_rmse": [
+            0.4091,
+            0.2016,
+            0.1239
+          ],
+          "best_drift_probe": "R3",
+          "best_drift_delta_hat": -0.3781,
+          "best_drift_rmse_do": 0.1637,
+          "tox_min_alpha_hat": 0.9412,
+          "tox_rmse_do": 0.2718,
+          "compound_probe": "R3",
+          "compound_delta_hat": -0.4377,
+          "compound_min_alpha_hat": 0.7956,
+          "compound_rmse_do": 0.1314
+        },
+        {
+          "id": "T1_acute_70",
+          "true_fault": "toxic_shock",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "toxic_shock",
+          "scores": {
+            "normal": 20312.5,
+            "drift": 19167.5,
+            "toxic_shock": 1011.5,
+            "compound": 1001022.8
+          },
+          "normal_rmse_do": 0.5035,
+          "per_probe_bias": [
+            0.2121,
+            0.0106,
+            -0.1151
+          ],
+          "per_probe_rmse": [
+            0.3805,
+            0.7163,
+            0.3202
+          ],
+          "best_drift_probe": "R3",
+          "best_drift_delta_hat": 0.2121,
+          "best_drift_rmse_do": 0.4883,
+          "tox_min_alpha_hat": 0.3633,
+          "tox_rmse_do": 0.1077,
+          "compound_probe": "R3",
+          "compound_delta_hat": -0.0572,
+          "compound_min_alpha_hat": 0.3592,
+          "compound_rmse_do": 0.1031
+        },
+        {
+          "id": "T2_chronic_60",
+          "true_fault": "toxic_shock",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "toxic_shock",
+          "scores": {
+            "normal": 19917.1,
+            "drift": 16715.8,
+            "toxic_shock": 501.9,
+            "compound": 1000573.4
+          },
+          "normal_rmse_do": 0.4985,
+          "per_probe_bias": [
+            0.3493,
+            0.1728,
+            -0.0982
+          ],
+          "per_probe_rmse": [
+            0.4163,
+            0.6762,
+            0.3392
+          ],
+          "best_drift_probe": "R3",
+          "best_drift_delta_hat": 0.3493,
+          "best_drift_rmse_do": 0.4559,
+          "tox_min_alpha_hat": 0.394,
+          "tox_rmse_do": 0.0723,
+          "compound_probe": "R3",
+          "compound_delta_hat": -0.0296,
+          "compound_min_alpha_hat": 0.3888,
+          "compound_rmse_do": 0.0708
+        },
+        {
+          "id": "T3_mod_45",
+          "true_fault": "toxic_shock",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "toxic_shock",
+          "scores": {
+            "normal": 10090.6,
+            "drift": 1009428.8,
+            "toxic_shock": 656.1,
+            "compound": 1000665.4
+          },
+          "normal_rmse_do": 0.3548,
+          "per_probe_bias": [
+            0.1641,
+            -0.0181,
+            -0.1004
+          ],
+          "per_probe_rmse": [
+            0.2242,
+            0.4979,
+            0.2821
+          ],
+          "best_drift_probe": "R3",
+          "best_drift_delta_hat": 0.1641,
+          "best_drift_rmse_do": 0.342,
+          "tox_min_alpha_hat": 0.5271,
+          "tox_rmse_do": 0.0846,
+          "compound_probe": "R4",
+          "compound_delta_hat": -0.0576,
+          "compound_min_alpha_hat": 0.5233,
+          "compound_rmse_do": 0.0785
+        },
+        {
+          "id": "T4_mild_35",
+          "true_fault": "toxic_shock",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "toxic_shock",
+          "scores": {
+            "normal": 3751.3,
+            "drift": 1003704.4,
+            "toxic_shock": 845.2,
+            "compound": 1000817.0
+          },
+          "normal_rmse_do": 0.2164,
+          "per_probe_bias": [
+            0.0446,
+            -0.0491,
+            -0.0624
+          ],
+          "per_probe_rmse": [
+            0.1506,
+            0.3088,
+            0.1497
+          ],
+          "best_drift_probe": "R5",
+          "best_drift_delta_hat": -0.0624,
+          "best_drift_rmse_do": 0.2133,
+          "tox_min_alpha_hat": 0.6212,
+          "tox_rmse_do": 0.0975,
+          "compound_probe": "R3",
+          "compound_delta_hat": -0.0695,
+          "compound_min_alpha_hat": 0.6107,
+          "compound_rmse_do": 0.0897
+        },
+        {
+          "id": "T5_severe_80",
+          "true_fault": "toxic_shock",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "toxic_shock",
+          "scores": {
+            "normal": 37471.2,
+            "drift": 30632.7,
+            "toxic_shock": 851.3,
+            "compound": 1000923.4
+          },
+          "normal_rmse_do": 0.6838,
+          "per_probe_bias": [
+            0.5081,
+            0.3536,
+            -0.0876
+          ],
+          "per_probe_rmse": [
+            0.6236,
+            0.9289,
+            0.3886
+          ],
+          "best_drift_probe": "R3",
+          "best_drift_delta_hat": 0.5081,
+          "best_drift_rmse_do": 0.6177,
+          "tox_min_alpha_hat": 0.2205,
+          "tox_rmse_do": 0.0979,
+          "compound_probe": "R3",
+          "compound_delta_hat": -0.0291,
+          "compound_min_alpha_hat": 0.2173,
+          "compound_rmse_do": 0.0968
+        },
+        {
+          "id": "T6_rain_60",
+          "true_fault": "toxic_shock",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "toxic_shock",
+          "scores": {
+            "normal": 22381.7,
+            "drift": 17270.1,
+            "toxic_shock": 621.3,
+            "compound": 1000669.8
+          },
+          "normal_rmse_do": 0.5285,
+          "per_probe_bias": [
+            0.4399,
+            0.3047,
+            -0.1217
+          ],
+          "per_probe_rmse": [
+            0.5092,
+            0.6457,
+            0.4019
+          ],
+          "best_drift_probe": "R3",
+          "best_drift_delta_hat": 0.4399,
+          "best_drift_rmse_do": 0.4635,
+          "tox_min_alpha_hat": 0.382,
+          "tox_rmse_do": 0.082,
+          "compound_probe": "R4",
+          "compound_delta_hat": -0.0486,
+          "compound_min_alpha_hat": 0.3732,
+          "compound_rmse_do": 0.0788
+        },
+        {
+          "id": "C1_sh60_R5p06",
+          "true_fault": "compound",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.6
+          ],
+          "predicted_fault": "compound",
+          "scores": {
+            "normal": 26087.5,
+            "drift": 19532.0,
+            "toxic_shock": 9584.6,
+            "compound": 584.3
+          },
+          "normal_rmse_do": 0.5706,
+          "per_probe_bias": [
+            0.3496,
+            0.17,
+            0.4975
+          ],
+          "per_probe_rmse": [
+            0.4145,
+            0.6721,
+            0.5943
+          ],
+          "best_drift_probe": "R5",
+          "best_drift_delta_hat": 0.4975,
+          "best_drift_rmse_do": 0.493,
+          "tox_min_alpha_hat": 0.3856,
+          "tox_rmse_do": 0.3443,
+          "compound_probe": "R5",
+          "compound_delta_hat": 0.5856,
+          "compound_min_alpha_hat": 0.402,
+          "compound_rmse_do": 0.0717
+        },
+        {
+          "id": "C2_sh60_R5m06",
+          "true_fault": "compound",
+          "true_bias": [
+            0.0,
+            0.0,
+            -0.6
+          ],
+          "predicted_fault": "toxic_shock",
+          "scores": {
+            "normal": 23698.4,
+            "drift": 20411.1,
+            "toxic_shock": 2164.8,
+            "compound": 1001033.8
+          },
+          "normal_rmse_do": 0.5438,
+          "per_probe_bias": [
+            0.3538,
+            0.172,
+            -0.3117
+          ],
+          "per_probe_rmse": [
+            0.4187,
+            0.6759,
+            0.5049
+          ],
+          "best_drift_probe": "R3",
+          "best_drift_delta_hat": 0.3538,
+          "best_drift_rmse_do": 0.504,
+          "tox_min_alpha_hat": 0.4035,
+          "tox_rmse_do": 0.1612,
+          "compound_probe": "R5",
+          "compound_delta_hat": -0.2166,
+          "compound_min_alpha_hat": 0.3949,
+          "compound_rmse_do": 0.1037
+        },
+        {
+          "id": "C3_sh45_R3p07",
+          "true_fault": "compound",
+          "true_bias": [
+            0.7,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "compound",
+          "scores": {
+            "normal": 29105.7,
+            "drift": 9396.5,
+            "toxic_shock": 9115.7,
+            "compound": 692.5
+          },
+          "normal_rmse_do": 0.6027,
+          "per_probe_bias": [
+            0.8602,
+            -0.0235,
+            -0.0954
+          ],
+          "per_probe_rmse": [
+            0.873,
+            0.5024,
+            0.2738
+          ],
+          "best_drift_probe": "R3",
+          "best_drift_delta_hat": 0.8602,
+          "best_drift_rmse_do": 0.3414,
+          "tox_min_alpha_hat": 0.4093,
+          "tox_rmse_do": 0.3357,
+          "compound_probe": "R3",
+          "compound_delta_hat": 0.6451,
+          "compound_min_alpha_hat": 0.5229,
+          "compound_rmse_do": 0.0806
+        },
+        {
+          "id": "C4_sh45_R4p07",
+          "true_fault": "compound",
+          "true_bias": [
+            0.0,
+            0.7,
+            0.0
+          ],
+          "predicted_fault": "compound",
+          "scores": {
+            "normal": 22360.6,
+            "drift": 9966.5,
+            "toxic_shock": 9166.7,
+            "compound": 717.7
+          },
+          "normal_rmse_do": 0.5282,
+          "per_probe_bias": [
+            0.1513,
+            0.6827,
+            -0.0974
+          ],
+          "per_probe_rmse": [
+            0.2129,
+            0.8459,
+            0.2761
+          ],
+          "best_drift_probe": "R4",
+          "best_drift_delta_hat": 0.6827,
+          "best_drift_rmse_do": 0.3516,
+          "tox_min_alpha_hat": 0.3631,
+          "tox_rmse_do": 0.3367,
+          "compound_probe": "R4",
+          "compound_delta_hat": 0.6461,
+          "compound_min_alpha_hat": 0.5276,
+          "compound_rmse_do": 0.0825
+        },
+        {
+          "id": "C5_sh70_R5p08",
+          "true_fault": "compound",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.8
+          ],
+          "predicted_fault": "compound",
+          "scores": {
+            "normal": 32086.0,
+            "drift": 19576.2,
+            "toxic_shock": 17262.6,
+            "compound": 1010.7
+          },
+          "normal_rmse_do": 0.6328,
+          "per_probe_bias": [
+            0.2083,
+            0.0133,
+            0.6859
+          ],
+          "per_probe_rmse": [
+            0.3746,
+            0.7106,
+            0.7455
+          ],
+          "best_drift_probe": "R5",
+          "best_drift_delta_hat": 0.6859,
+          "best_drift_rmse_do": 0.4935,
+          "tox_min_alpha_hat": 0.3895,
+          "tox_rmse_do": 0.463,
+          "compound_probe": "R5",
+          "compound_delta_hat": 0.7885,
+          "compound_min_alpha_hat": 0.3645,
+          "compound_rmse_do": 0.1023
+        },
+        {
+          "id": "C6_sh60_R5m05",
+          "true_fault": "compound",
+          "true_bias": [
+            0.0,
+            0.0,
+            -0.5
+          ],
+          "predicted_fault": "toxic_shock",
+          "scores": {
+            "normal": 23398.3,
+            "drift": 20084.2,
+            "toxic_shock": 2054.6,
+            "compound": 1000966.8
+          },
+          "normal_rmse_do": 0.5403,
+          "per_probe_bias": [
+            0.3553,
+            0.1696,
+            -0.3058
+          ],
+          "per_probe_rmse": [
+            0.4232,
+            0.6733,
+            0.4935
+          ],
+          "best_drift_probe": "R3",
+          "best_drift_delta_hat": 0.3553,
+          "best_drift_rmse_do": 0.4999,
+          "tox_min_alpha_hat": 0.406,
+          "tox_rmse_do": 0.1569,
+          "compound_probe": "R5",
+          "compound_delta_hat": -0.2127,
+          "compound_min_alpha_hat": 0.3976,
+          "compound_rmse_do": 0.0996
+        }
+      ]
+    },
+    "DO_plus_R5_Alk": {
+      "accuracy": 0.9167,
+      "correct": 22,
+      "total": 24,
+      "macro_f1": 0.9188,
+      "normal_false_alarm_rate": 0.1667,
+      "probe_localization_acc": 1.0,
+      "drift_bias_mae_mg_l": 0.127,
+      "confusion_matrix": {
+        "normal": {
+          "normal": 5,
+          "drift": 0,
+          "toxic_shock": 1,
+          "compound": 0
+        },
+        "drift": {
+          "normal": 0,
+          "drift": 6,
+          "toxic_shock": 0,
+          "compound": 0
+        },
+        "toxic_shock": {
+          "normal": 0,
+          "drift": 0,
+          "toxic_shock": 6,
+          "compound": 0
+        },
+        "compound": {
+          "normal": 0,
+          "drift": 0,
+          "toxic_shock": 1,
+          "compound": 5
+        }
+      },
+      "cases": [
+        {
+          "id": "N1_dry_w1",
+          "true_fault": "normal",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "normal",
+          "scores": {
+            "normal": 1735.2,
+            "drift": 1001590.3,
+            "toxic_shock": 1001656.6,
+            "compound": 1001504.9
+          },
+          "normal_rmse_do": 0.1409,
+          "per_probe_bias": [
+            -0.0642,
+            -0.0876,
+            -0.0715
+          ],
+          "per_probe_rmse": [
+            0.1246,
+            0.1454,
+            0.1515
+          ],
+          "best_drift_probe": "R4",
+          "best_drift_delta_hat": -0.0876,
+          "best_drift_rmse_do": 0.1316,
+          "tox_min_alpha_hat": 0.9151,
+          "tox_rmse_do": 0.1339,
+          "compound_probe": "R3",
+          "compound_delta_hat": -0.1031,
+          "compound_min_alpha_hat": 0.8841,
+          "compound_rmse_do": 0.1215
+        },
+        {
+          "id": "N2_dry_w2",
+          "true_fault": "normal",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "normal",
+          "scores": {
+            "normal": 1307.9,
+            "drift": 1001165.2,
+            "toxic_shock": 1001325.5,
+            "compound": 1001151.0
+          },
+          "normal_rmse_do": 0.1203,
+          "per_probe_bias": [
+            -0.0636,
+            -0.0871,
+            -0.0703
+          ],
+          "per_probe_rmse": [
+            0.1031,
+            0.1302,
+            0.1258
+          ],
+          "best_drift_probe": "R4",
+          "best_drift_delta_hat": -0.0871,
+          "best_drift_rmse_do": 0.1093,
+          "tox_min_alpha_hat": 0.9336,
+          "tox_rmse_do": 0.1165,
+          "compound_probe": "R3",
+          "compound_delta_hat": -0.1149,
+          "compound_min_alpha_hat": 0.8729,
+          "compound_rmse_do": 0.1002
+        },
+        {
+          "id": "N3_rain_w1",
+          "true_fault": "normal",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "normal",
+          "scores": {
+            "normal": 1490.9,
+            "drift": 1001377.5,
+            "toxic_shock": 1001555.5,
+            "compound": 1001349.0
+          },
+          "normal_rmse_do": 0.13,
+          "per_probe_bias": [
+            -0.0801,
+            -0.0805,
+            -0.0648
+          ],
+          "per_probe_rmse": [
+            0.116,
+            0.1276,
+            0.1448
+          ],
+          "best_drift_probe": "R4",
+          "best_drift_delta_hat": -0.0805,
+          "best_drift_rmse_do": 0.1214,
+          "tox_min_alpha_hat": 0.9474,
+          "tox_rmse_do": 0.129,
+          "compound_probe": "R3",
+          "compound_delta_hat": -0.1222,
+          "compound_min_alpha_hat": 0.8944,
+          "compound_rmse_do": 0.1127
+        },
+        {
+          "id": "N4_rain_w2",
+          "true_fault": "normal",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "normal",
+          "scores": {
+            "normal": 1587.4,
+            "drift": 1001427.8,
+            "toxic_shock": 1001434.2,
+            "compound": 1001237.1
+          },
+          "normal_rmse_do": 0.1283,
+          "per_probe_bias": [
+            -0.0663,
+            -0.0906,
+            -0.0669
+          ],
+          "per_probe_rmse": [
+            0.1083,
+            0.1364,
+            0.1381
+          ],
+          "best_drift_probe": "R4",
+          "best_drift_delta_hat": -0.0906,
+          "best_drift_rmse_do": 0.1172,
+          "tox_min_alpha_hat": 0.9007,
+          "tox_rmse_do": 0.1205,
+          "compound_probe": "R3",
+          "compound_delta_hat": -0.1127,
+          "compound_min_alpha_hat": 0.8838,
+          "compound_rmse_do": 0.1045
+        },
+        {
+          "id": "N5_storm_w1",
+          "true_fault": "normal",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "normal",
+          "scores": {
+            "normal": 2083.5,
+            "drift": 1001921.1,
+            "toxic_shock": 1001626.4,
+            "compound": 1001528.6
+          },
+          "normal_rmse_do": 0.1515,
+          "per_probe_bias": [
+            -0.0373,
+            -0.0912,
+            -0.046
+          ],
+          "per_probe_rmse": [
+            0.1089,
+            0.2031,
+            0.1254
+          ],
+          "best_drift_probe": "R4",
+          "best_drift_delta_hat": -0.0912,
+          "best_drift_rmse_do": 0.142,
+          "tox_min_alpha_hat": 0.8509,
+          "tox_rmse_do": 0.127,
+          "compound_probe": "R4",
+          "compound_delta_hat": -0.0849,
+          "compound_min_alpha_hat": 0.8546,
+          "compound_rmse_do": 0.1168
+        },
+        {
+          "id": "N6_storm_w2",
+          "true_fault": "normal",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "toxic_shock",
+          "scores": {
+            "normal": 3574.7,
+            "drift": 1003605.8,
+            "toxic_shock": 3172.2,
+            "compound": 1003195.0
+          },
+          "normal_rmse_do": 0.1999,
+          "per_probe_bias": [
+            -0.014,
+            -0.0328,
+            -0.0312
+          ],
+          "per_probe_rmse": [
+            0.1522,
+            0.2383,
+            0.1999
+          ],
+          "best_drift_probe": "R4",
+          "best_drift_delta_hat": -0.0328,
+          "best_drift_rmse_do": 0.199,
+          "tox_min_alpha_hat": 0.8242,
+          "tox_rmse_do": 0.187,
+          "compound_probe": "R3",
+          "compound_delta_hat": -0.0529,
+          "compound_min_alpha_hat": 0.8118,
+          "compound_rmse_do": 0.1848
+        },
+        {
+          "id": "D1_R5_p080",
+          "true_fault": "drift",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.8
+          ],
+          "predicted_fault": "drift",
+          "scores": {
+            "normal": 15428.0,
+            "drift": 1618.0,
+            "toxic_shock": 1015514.5,
+            "compound": 1001590.5
+          },
+          "normal_rmse_do": 0.4368,
+          "per_probe_bias": [
+            -0.067,
+            -0.0863,
+            0.7206
+          ],
+          "per_probe_rmse": [
+            0.1192,
+            0.1447,
+            0.7329
+          ],
+          "best_drift_probe": "R5",
+          "best_drift_delta_hat": 0.7206,
+          "best_drift_rmse_do": 0.1331,
+          "tox_min_alpha_hat": 1.0,
+          "tox_rmse_do": 0.4368,
+          "compound_probe": "R5",
+          "compound_delta_hat": 0.7301,
+          "compound_min_alpha_hat": 0.9164,
+          "compound_rmse_do": 0.1272
+        },
+        {
+          "id": "D2_R5_p050",
+          "true_fault": "drift",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.5
+          ],
+          "predicted_fault": "drift",
+          "scores": {
+            "normal": 6359.4,
+            "drift": 1586.0,
+            "toxic_shock": 1006429.9,
+            "compound": 1001549.3
+          },
+          "normal_rmse_do": 0.2779,
+          "per_probe_bias": [
+            -0.0623,
+            -0.0872,
+            0.4254
+          ],
+          "per_probe_rmse": [
+            0.1155,
+            0.1421,
+            0.4451
+          ],
+          "best_drift_probe": "R5",
+          "best_drift_delta_hat": 0.4254,
+          "best_drift_rmse_do": 0.13,
+          "tox_min_alpha_hat": 0.9696,
+          "tox_rmse_do": 0.2778,
+          "compound_probe": "R5",
+          "compound_delta_hat": 0.4354,
+          "compound_min_alpha_hat": 0.9112,
+          "compound_rmse_do": 0.1237
+        },
+        {
+          "id": "D3_R5_m060",
+          "true_fault": "drift",
+          "true_bias": [
+            0.0,
+            0.0,
+            -0.6
+          ],
+          "predicted_fault": "drift",
+          "scores": {
+            "normal": 6153.2,
+            "drift": 3986.5,
+            "toxic_shock": 5550.5,
+            "compound": 1003736.6
+          },
+          "normal_rmse_do": 0.2738,
+          "per_probe_bias": [
+            -0.0675,
+            -0.0856,
+            -0.2887
+          ],
+          "per_probe_rmse": [
+            0.1217,
+            0.1461,
+            0.4344
+          ],
+          "best_drift_probe": "R5",
+          "best_drift_delta_hat": -0.2887,
+          "best_drift_rmse_do": 0.2172,
+          "tox_min_alpha_hat": 0.8035,
+          "tox_rmse_do": 0.2565,
+          "compound_probe": "R5",
+          "compound_delta_hat": -0.2708,
+          "compound_min_alpha_hat": 0.873,
+          "compound_rmse_do": 0.2059
+        },
+        {
+          "id": "D4_R4_p080",
+          "true_fault": "drift",
+          "true_bias": [
+            0.0,
+            0.8,
+            0.0
+          ],
+          "predicted_fault": "drift",
+          "scores": {
+            "normal": 15362.2,
+            "drift": 1608.8,
+            "toxic_shock": 1015418.0,
+            "compound": 1001582.7
+          },
+          "normal_rmse_do": 0.4354,
+          "per_probe_bias": [
+            -0.0683,
+            0.7191,
+            -0.0681
+          ],
+          "per_probe_rmse": [
+            0.1177,
+            0.7282,
+            0.1572
+          ],
+          "best_drift_probe": "R4",
+          "best_drift_delta_hat": 0.7191,
+          "best_drift_rmse_do": 0.1313,
+          "tox_min_alpha_hat": 0.9377,
+          "tox_rmse_do": 0.4351,
+          "compound_probe": "R4",
+          "compound_delta_hat": 0.7249,
+          "compound_min_alpha_hat": 0.921,
+          "compound_rmse_do": 0.1248
+        },
+        {
+          "id": "D5_R3_p080",
+          "true_fault": "drift",
+          "true_bias": [
+            0.8,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "drift",
+          "scores": {
+            "normal": 15855.2,
+            "drift": 1661.5,
+            "toxic_shock": 12259.8,
+            "compound": 1001440.4
+          },
+          "normal_rmse_do": 0.4427,
+          "per_probe_bias": [
+            0.7305,
+            -0.0903,
+            -0.0712
+          ],
+          "per_probe_rmse": [
+            0.7373,
+            0.1462,
+            0.1518
+          ],
+          "best_drift_probe": "R3",
+          "best_drift_delta_hat": 0.7305,
+          "best_drift_rmse_do": 0.1348,
+          "tox_min_alpha_hat": 0.533,
+          "tox_rmse_do": 0.3827,
+          "compound_probe": "R3",
+          "compound_delta_hat": 0.6895,
+          "compound_min_alpha_hat": 0.887,
+          "compound_rmse_do": 0.1175
+        },
+        {
+          "id": "D6_R3_m050",
+          "true_fault": "drift",
+          "true_bias": [
+            -0.5,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "drift",
+          "scores": {
+            "normal": 6181.9,
+            "drift": 2423.8,
+            "toxic_shock": 1006178.3,
+            "compound": 1001819.9
+          },
+          "normal_rmse_do": 0.2729,
+          "per_probe_bias": [
+            -0.3781,
+            -0.0939,
+            -0.0455
+          ],
+          "per_probe_rmse": [
+            0.4091,
+            0.2016,
+            0.1239
+          ],
+          "best_drift_probe": "R3",
+          "best_drift_delta_hat": -0.3781,
+          "best_drift_rmse_do": 0.1637,
+          "tox_min_alpha_hat": 0.9275,
+          "tox_rmse_do": 0.2718,
+          "compound_probe": "R3",
+          "compound_delta_hat": -0.4262,
+          "compound_min_alpha_hat": 0.8377,
+          "compound_rmse_do": 0.1329
+        },
+        {
+          "id": "T1_acute_70",
+          "true_fault": "toxic_shock",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "toxic_shock",
+          "scores": {
+            "normal": 26197.3,
+            "drift": 25054.9,
+            "toxic_shock": 1210.6,
+            "compound": 1001244.9
+          },
+          "normal_rmse_do": 0.5035,
+          "per_probe_bias": [
+            0.2121,
+            0.0106,
+            -0.1151
+          ],
+          "per_probe_rmse": [
+            0.3805,
+            0.7163,
+            0.3202
+          ],
+          "best_drift_probe": "R3",
+          "best_drift_delta_hat": 0.2121,
+          "best_drift_rmse_do": 0.4883,
+          "tox_min_alpha_hat": 0.3666,
+          "tox_rmse_do": 0.1081,
+          "compound_probe": "R3",
+          "compound_delta_hat": -0.0489,
+          "compound_min_alpha_hat": 0.3639,
+          "compound_rmse_do": 0.104
+        },
+        {
+          "id": "T2_chronic_60",
+          "true_fault": "toxic_shock",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "toxic_shock",
+          "scores": {
+            "normal": 27381.5,
+            "drift": 24182.8,
+            "toxic_shock": 736.8,
+            "compound": 1000812.2
+          },
+          "normal_rmse_do": 0.4985,
+          "per_probe_bias": [
+            0.3493,
+            0.1728,
+            -0.0982
+          ],
+          "per_probe_rmse": [
+            0.4163,
+            0.6762,
+            0.3392
+          ],
+          "best_drift_probe": "R3",
+          "best_drift_delta_hat": 0.3493,
+          "best_drift_rmse_do": 0.4559,
+          "tox_min_alpha_hat": 0.3981,
+          "tox_rmse_do": 0.0745,
+          "compound_probe": "R4",
+          "compound_delta_hat": -0.0286,
+          "compound_min_alpha_hat": 0.3923,
+          "compound_rmse_do": 0.0732
+        },
+        {
+          "id": "T3_mod_45",
+          "true_fault": "toxic_shock",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "toxic_shock",
+          "scores": {
+            "normal": 11966.3,
+            "drift": 1011307.1,
+            "toxic_shock": 847.2,
+            "compound": 1000871.1
+          },
+          "normal_rmse_do": 0.3548,
+          "per_probe_bias": [
+            0.1641,
+            -0.0181,
+            -0.1004
+          ],
+          "per_probe_rmse": [
+            0.2242,
+            0.4979,
+            0.2821
+          ],
+          "best_drift_probe": "R3",
+          "best_drift_delta_hat": 0.1641,
+          "best_drift_rmse_do": 0.342,
+          "tox_min_alpha_hat": 0.53,
+          "tox_rmse_do": 0.0859,
+          "compound_probe": "R4",
+          "compound_delta_hat": -0.0522,
+          "compound_min_alpha_hat": 0.5272,
+          "compound_rmse_do": 0.0804
+        },
+        {
+          "id": "T4_mild_35",
+          "true_fault": "toxic_shock",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "toxic_shock",
+          "scores": {
+            "normal": 4394.7,
+            "drift": 1004350.4,
+            "toxic_shock": 1019.8,
+            "compound": 1001013.3
+          },
+          "normal_rmse_do": 0.2164,
+          "per_probe_bias": [
+            0.0446,
+            -0.0491,
+            -0.0624
+          ],
+          "per_probe_rmse": [
+            0.1506,
+            0.3088,
+            0.1497
+          ],
+          "best_drift_probe": "R5",
+          "best_drift_delta_hat": -0.0624,
+          "best_drift_rmse_do": 0.2133,
+          "tox_min_alpha_hat": 0.6368,
+          "tox_rmse_do": 0.0981,
+          "compound_probe": "R3",
+          "compound_delta_hat": -0.0635,
+          "compound_min_alpha_hat": 0.6297,
+          "compound_rmse_do": 0.0907
+        },
+        {
+          "id": "T5_severe_80",
+          "true_fault": "toxic_shock",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "toxic_shock",
+          "scores": {
+            "normal": 63485.7,
+            "drift": 56649.8,
+            "toxic_shock": 1449.7,
+            "compound": 1001503.6
+          },
+          "normal_rmse_do": 0.6838,
+          "per_probe_bias": [
+            0.5081,
+            0.3536,
+            -0.0876
+          ],
+          "per_probe_rmse": [
+            0.6236,
+            0.9289,
+            0.3886
+          ],
+          "best_drift_probe": "R3",
+          "best_drift_delta_hat": 0.5081,
+          "best_drift_rmse_do": 0.6177,
+          "tox_min_alpha_hat": 0.2226,
+          "tox_rmse_do": 0.1023,
+          "compound_probe": "R3",
+          "compound_delta_hat": -0.0406,
+          "compound_min_alpha_hat": 0.2209,
+          "compound_rmse_do": 0.1007
+        },
+        {
+          "id": "T6_rain_60",
+          "true_fault": "toxic_shock",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "toxic_shock",
+          "scores": {
+            "normal": 27649.5,
+            "drift": 22540.5,
+            "toxic_shock": 862.9,
+            "compound": 1000905.8
+          },
+          "normal_rmse_do": 0.5285,
+          "per_probe_bias": [
+            0.4399,
+            0.3047,
+            -0.1217
+          ],
+          "per_probe_rmse": [
+            0.5092,
+            0.6457,
+            0.4019
+          ],
+          "best_drift_probe": "R3",
+          "best_drift_delta_hat": 0.4399,
+          "best_drift_rmse_do": 0.4635,
+          "tox_min_alpha_hat": 0.3862,
+          "tox_rmse_do": 0.0833,
+          "compound_probe": "R4",
+          "compound_delta_hat": -0.0509,
+          "compound_min_alpha_hat": 0.3789,
+          "compound_rmse_do": 0.08
+        },
+        {
+          "id": "C1_sh60_R5p06",
+          "true_fault": "compound",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.6
+          ],
+          "predicted_fault": "compound",
+          "scores": {
+            "normal": 34027.6,
+            "drift": 27474.7,
+            "toxic_shock": 9742.6,
+            "compound": 802.6
+          },
+          "normal_rmse_do": 0.5706,
+          "per_probe_bias": [
+            0.3496,
+            0.17,
+            0.4975
+          ],
+          "per_probe_rmse": [
+            0.4145,
+            0.6721,
+            0.5943
+          ],
+          "best_drift_probe": "R5",
+          "best_drift_delta_hat": 0.4975,
+          "best_drift_rmse_do": 0.493,
+          "tox_min_alpha_hat": 0.3891,
+          "tox_rmse_do": 0.3444,
+          "compound_probe": "R5",
+          "compound_delta_hat": 0.5832,
+          "compound_min_alpha_hat": 0.4013,
+          "compound_rmse_do": 0.0737
+        },
+        {
+          "id": "C2_sh60_R5m06",
+          "true_fault": "compound",
+          "true_bias": [
+            0.0,
+            0.0,
+            -0.6
+          ],
+          "predicted_fault": "compound",
+          "scores": {
+            "normal": 31562.5,
+            "drift": 28277.8,
+            "toxic_shock": 2448.9,
+            "compound": 1268.4
+          },
+          "normal_rmse_do": 0.5438,
+          "per_probe_bias": [
+            0.3538,
+            0.172,
+            -0.3117
+          ],
+          "per_probe_rmse": [
+            0.4187,
+            0.6759,
+            0.5049
+          ],
+          "best_drift_probe": "R3",
+          "best_drift_delta_hat": 0.3538,
+          "best_drift_rmse_do": 0.504,
+          "tox_min_alpha_hat": 0.405,
+          "tox_rmse_do": 0.1628,
+          "compound_probe": "R5",
+          "compound_delta_hat": -0.2207,
+          "compound_min_alpha_hat": 0.3981,
+          "compound_rmse_do": 0.1054
+        },
+        {
+          "id": "C3_sh45_R3p07",
+          "true_fault": "compound",
+          "true_bias": [
+            0.7,
+            0.0,
+            0.0
+          ],
+          "predicted_fault": "compound",
+          "scores": {
+            "normal": 30887.0,
+            "drift": 11180.4,
+            "toxic_shock": 10649.8,
+            "compound": 914.5
+          },
+          "normal_rmse_do": 0.6027,
+          "per_probe_bias": [
+            0.8602,
+            -0.0235,
+            -0.0954
+          ],
+          "per_probe_rmse": [
+            0.873,
+            0.5024,
+            0.2738
+          ],
+          "best_drift_probe": "R3",
+          "best_drift_delta_hat": 0.8602,
+          "best_drift_rmse_do": 0.3414,
+          "tox_min_alpha_hat": 0.4834,
+          "tox_rmse_do": 0.3476,
+          "compound_probe": "R3",
+          "compound_delta_hat": 0.6563,
+          "compound_min_alpha_hat": 0.5324,
+          "compound_rmse_do": 0.0829
+        },
+        {
+          "id": "C4_sh45_R4p07",
+          "true_fault": "compound",
+          "true_bias": [
+            0.0,
+            0.7,
+            0.0
+          ],
+          "predicted_fault": "compound",
+          "scores": {
+            "normal": 24217.1,
+            "drift": 11825.6,
+            "toxic_shock": 11111.7,
+            "compound": 937.0
+          },
+          "normal_rmse_do": 0.5282,
+          "per_probe_bias": [
+            0.1513,
+            0.6827,
+            -0.0974
+          ],
+          "per_probe_rmse": [
+            0.2129,
+            0.8459,
+            0.2761
+          ],
+          "best_drift_probe": "R4",
+          "best_drift_delta_hat": 0.6827,
+          "best_drift_rmse_do": 0.3516,
+          "tox_min_alpha_hat": 0.4564,
+          "tox_rmse_do": 0.3597,
+          "compound_probe": "R4",
+          "compound_delta_hat": 0.6516,
+          "compound_min_alpha_hat": 0.5334,
+          "compound_rmse_do": 0.0843
+        },
+        {
+          "id": "C5_sh70_R5p08",
+          "true_fault": "compound",
+          "true_bias": [
+            0.0,
+            0.0,
+            0.8
+          ],
+          "predicted_fault": "compound",
+          "scores": {
+            "normal": 37738.4,
+            "drift": 25231.2,
+            "toxic_shock": 17435.6,
+            "compound": 1236.9
+          },
+          "normal_rmse_do": 0.6328,
+          "per_probe_bias": [
+            0.2083,
+            0.0133,
+            0.6859
+          ],
+          "per_probe_rmse": [
+            0.3746,
+            0.7106,
+            0.7455
+          ],
+          "best_drift_probe": "R5",
+          "best_drift_delta_hat": 0.6859,
+          "best_drift_rmse_do": 0.4935,
+          "tox_min_alpha_hat": 0.3891,
+          "tox_rmse_do": 0.463,
+          "compound_probe": "R5",
+          "compound_delta_hat": 0.7849,
+          "compound_min_alpha_hat": 0.3694,
+          "compound_rmse_do": 0.1032
+        },
+        {
+          "id": "C6_sh60_R5m05",
+          "true_fault": "compound",
+          "true_bias": [
+            0.0,
+            0.0,
+            -0.5
+          ],
+          "predicted_fault": "toxic_shock",
+          "scores": {
+            "normal": 31143.4,
+            "drift": 27831.9,
+            "toxic_shock": 2372.7,
+            "compound": 1001236.4
+          },
+          "normal_rmse_do": 0.5403,
+          "per_probe_bias": [
+            0.3553,
+            0.1696,
+            -0.3058
+          ],
+          "per_probe_rmse": [
+            0.4232,
+            0.6733,
+            0.4935
+          ],
+          "best_drift_probe": "R3",
+          "best_drift_delta_hat": 0.3553,
+          "best_drift_rmse_do": 0.4999,
+          "tox_min_alpha_hat": 0.4039,
+          "tox_rmse_do": 0.1585,
+          "compound_probe": "R5",
+          "compound_delta_hat": -0.2168,
+          "compound_min_alpha_hat": 0.3972,
+          "compound_rmse_do": 0.1014
+        }
+      ]
+    }
+  },
+  "common_mode_observability": {
+    "DO_only": [
+      {
+        "id": "CM_const_p050",
+        "true_label": "common_drift",
+        "correct": true,
+        "winner": "common_drift",
+        "delta_cm_hat": 0.46,
+        "bic_common_drift": 563.6,
+        "bic_toxic_shock": 14950.7,
+        "delta_bic": 14387.1,
+        "alk_shift_pred_if_tox": 0.612,
+        "alk_shift_measured": -0.006
+      },
+      {
+        "id": "CM_const_p080",
+        "true_label": "common_drift",
+        "correct": true,
+        "winner": "common_drift",
+        "delta_cm_hat": 0.764,
+        "bic_common_drift": 602.2,
+        "bic_toxic_shock": 40721.1,
+        "delta_bic": 40119.0,
+        "alk_shift_pred_if_tox": 0.952,
+        "alk_shift_measured": -0.006
+      },
+      {
+        "id": "CM_ramp_p060",
+        "true_label": "common_drift",
+        "correct": true,
+        "winner": "common_drift",
+        "delta_cm_hat": 0.414,
+        "bic_common_drift": 4573.1,
+        "bic_toxic_shock": 14617.7,
+        "delta_bic": 10044.6,
+        "alk_shift_pred_if_tox": 0.73,
+        "alk_shift_measured": -0.004
+      },
+      {
+        "id": "CM_ramp_p090",
+        "true_label": "common_drift",
+        "correct": true,
+        "winner": "common_drift",
+        "delta_cm_hat": 0.633,
+        "bic_common_drift": 9985.3,
+        "bic_toxic_shock": 33690.5,
+        "delta_bic": 23705.2,
+        "alk_shift_pred_if_tox": 1.053,
+        "alk_shift_measured": 0.001
+      },
+      {
+        "id": "True_shock_60",
+        "true_label": "toxic_shock",
+        "correct": true,
+        "winner": "toxic_shock",
+        "delta_cm_hat": 0.14,
+        "bic_common_drift": 18413.4,
+        "bic_toxic_shock": 479.7,
+        "delta_bic": -17933.7,
+        "alk_shift_pred_if_tox": 0.885,
+        "alk_shift_measured": 0.391
+      },
+      {
+        "id": "True_shock_45",
+        "true_label": "toxic_shock",
+        "correct": true,
+        "winner": "toxic_shock",
+        "delta_cm_hat": 0.013,
+        "bic_common_drift": 9704.1,
+        "bic_toxic_shock": 643.6,
+        "delta_bic": -9060.4,
+        "alk_shift_pred_if_tox": 0.573,
+        "alk_shift_measured": 0.161
+      }
+    ],
+    "DO_plus_R5_Alk": [
+      {
+        "id": "CM_const_p050",
+        "true_label": "common_drift",
+        "correct": true,
+        "winner": "common_drift",
+        "delta_cm_hat": 0.46,
+        "bic_common_drift": 665.5,
+        "bic_toxic_shock": 15710.1,
+        "delta_bic": 15044.6,
+        "alk_shift_pred_if_tox": 0.486,
+        "alk_shift_measured": -0.006
+      },
+      {
+        "id": "CM_const_p080",
+        "true_label": "common_drift",
+        "correct": true,
+        "winner": "common_drift",
+        "delta_cm_hat": 0.764,
+        "bic_common_drift": 713.9,
+        "bic_toxic_shock": 42559.0,
+        "delta_bic": 41845.2,
+        "alk_shift_pred_if_tox": 0.764,
+        "alk_shift_measured": -0.006
+      },
+      {
+        "id": "CM_ramp_p060",
+        "true_label": "common_drift",
+        "correct": true,
+        "winner": "common_drift",
+        "delta_cm_hat": 0.414,
+        "bic_common_drift": 4683.0,
+        "bic_toxic_shock": 15726.6,
+        "delta_bic": 11043.6,
+        "alk_shift_pred_if_tox": 0.579,
+        "alk_shift_measured": -0.004
+      },
+      {
+        "id": "CM_ramp_p090",
+        "true_label": "common_drift",
+        "correct": true,
+        "winner": "common_drift",
+        "delta_cm_hat": 0.633,
+        "bic_common_drift": 10087.9,
+        "bic_toxic_shock": 35777.4,
+        "delta_bic": 25689.5,
+        "alk_shift_pred_if_tox": 0.854,
+        "alk_shift_measured": 0.001
+      },
+      {
+        "id": "True_shock_60",
+        "true_label": "toxic_shock",
+        "correct": true,
+        "winner": "toxic_shock",
+        "delta_cm_hat": 0.14,
+        "bic_common_drift": 26263.4,
+        "bic_toxic_shock": 679.8,
+        "delta_bic": -25583.6,
+        "alk_shift_pred_if_tox": 0.901,
+        "alk_shift_measured": 0.391
+      },
+      {
+        "id": "True_shock_45",
+        "true_label": "toxic_shock",
+        "correct": true,
+        "winner": "toxic_shock",
+        "delta_cm_hat": 0.013,
+        "bic_common_drift": 11445.0,
+        "bic_toxic_shock": 802.5,
+        "delta_bic": -10642.5,
+        "alk_shift_pred_if_tox": 0.552,
+        "alk_shift_measured": 0.161
+      }
+    ]
+  }
+}

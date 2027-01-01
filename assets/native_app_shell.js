@@ -319,12 +319,12 @@
       vi: {
         pill: "🔬 Học viên Cao học / NCS",
         title: "Không gian Nghiên cứu & Công nghệ Nâng cao",
-        sub: "Báo cáo Nghiên cứu Mở (PINN-ASM1 & BSM1), động học phản ứng, màng MBR, UF-RO-AOP, UASB & Deep RAG."
+        sub: "Báo cáo Nghiên cứu Mở (#01–#02: PINN-ASM1, Sốc độc & N₂O), màng MBR, UF-RO-AOP, UASB & Deep RAG."
       },
       en: {
         pill: "🔬 MSc / PhD",
         title: "Advanced Kinetics & Research Workspace",
-        sub: "Open Research Notes (PINN-ASM1 & BSM1), membrane fouling, UF-RO-AOP reuse, UASB & Deep RAG."
+        sub: "Open Research Notes (#01–#02: PINN-ASM1, Tropical Shocks & N₂O), MBR, UF-RO-AOP, UASB & Deep RAG."
       },
       es: {
         pill: "🔬 MSc / PhD",
@@ -357,14 +357,14 @@
       ],
       actions: [
         {
-          vi: "📄 Nghiên cứu Mở (#01)",
-          en: "📄 Open Research (#01)",
-          es: "📄 Investigación (#01)",
-          ja: "📄 研究ノート (#01)",
-          zh: "📄 开放科研 (#01)",
-          ar: "📄 البحث المفتوح (#01)",
+          vi: "📄 Nghiên cứu Mở (#01–#02)",
+          en: "📄 Open Research (#01–#02)",
+          es: "📄 Investigación (#01–#02)",
+          ja: "📄 研究ノート (#01–#02)",
+          zh: "📄 开放科研 (#01–#02)",
+          ar: "📄 البحث المفتوح (#01–#02)",
           kind: "primary",
-          target: "page:assets/research/index.html"
+          target: "page:assets/research/index.html?note=02"
         },
         {
           vi: "🤖 Tra cứu Deep RAG",
@@ -403,8 +403,44 @@
   /* Extensible Open Research Notes registry surfaced inside MSc / PhD (100% offline via Hybrid OTA) */
   var RESEARCH_NOTES = [
     {
+      id: "note02",
+      href: "assets/research/index.html?note=02",
+      thumb: "assets/research/note02/fig6_carbon_n2o_control.png?v=1",
+      searchTags: "research note02 tropical toxic shock inverse pinn mhe fault isolation biofouling alkalinity n2o ghg carbon footprint nghien cuu bao cao 02 soc doc khi nha kinh",
+      vi: {
+        badge: "🧪 Nghiên cứu Mở · Báo cáo #02 · Mới · Offline",
+        title: "Nhận dạng sốc độc nhiệt đới (+10h), Cách ly lỗi DO & Tự kiểm toán Carbon N₂O",
+        desc: "Bản sao số 160-ODE BSM1-Tropical-GHG (28°C), cảnh báo sốc độc sớm +10h (0 cảm biến NH₄), tách lỗi 91,7% và kiểm toán bẫy phát thải N₂O trên lưới điện VN/US/EU."
+      },
+      en: {
+        badge: "🧪 Open Research · Note #02 · Latest · Offline",
+        title: "Tropical Toxic-Shock Early Warning (+10h), Fault Isolation & N₂O Carbon Audit",
+        desc: "160-ODE BSM1-Tropical-GHG (28°C), +10h causal shock warning (0 NH₄ meters), 91.7% fault isolation, and honest Note #01 N₂O carbon-swapping audit across EU/US/VN grids."
+      },
+      es: {
+        badge: "🧪 Investigación Abierta · Nota #02 · Nuevo",
+        title: "Alerta Temprana de Choque Tóxico (+10h), Aislamiento de Fallos y Auditoría N₂O",
+        desc: "Gemelo 160-EDO BSM1-Tropical-GHG (28°C), alerta causal +10h, aislamiento 91,7% y frontera de carbono N₂O+electricidad en redes EU/US/VN."
+      },
+      ja: {
+        badge: "🧪 オープン研究 · ノート #02 · 最新",
+        title: "熱帯毒性ショック早期警報(+10h)・異常分離・N₂Oカーボン監査",
+        desc: "160-ODE BSM1-Tropical-GHG(28°C)、+10h因果警報、91.7%異常分離、EU/US/VN電力網でのN₂O・電力トレードオフ対話解析。"
+      },
+      zh: {
+        badge: "🧪 开放科研 · 报告 #02 · 最新",
+        title: "热带毒性冲击预警(+10h)、多区故障隔离与 N₂O 碳足迹自审计",
+        desc: "160-ODE 热带 BSM1-GHG (28°C)、+10h 因果预警、91.7% 故障隔离及 EU/US/VN 电网 N₂O 污染转移交互式前沿。"
+      },
+      ar: {
+        badge: "🧪 البحث المفتوح · تقرير #02 · جديد",
+        title: "إنذار الصدمة السامة (+10 ساعات)، عزل الأعطال وتدقيق البصمة الكربونية N₂O",
+        desc: "نموذج 160-ODE الاستوائي (28°م)، إنذار مبكر +10 ساعات، عزل أعطال 91.7% ومستكشف تفاعلي لانبعاثات N₂O والكهرباء."
+      }
+    },
+    {
       id: "note01",
-      href: "assets/research/index.html",
+      href: "assets/research/index.html?note=01",
       thumb: "assets/research/note01/fig3_conformal_aeration_control.png?v=1",
       searchTags: "research pinn asm1 bsm1 conformal aeration drift minimal scada uci nghien cuu bao cao khoa hoc cam bien ao suc khi",
       vi: {

@@ -6,15 +6,15 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <title>WaterTech Open Research — Physics-Informed Digital Twins &amp; Scientific Notes</title>
-  <meta name="description" content="Open, reproducible computational research in water and wastewater process engineering: Physics-Informed Neural Networks (PINN-ASM1), self-calibrating DO soft-sensors, Conformal risk-controlled aeration on IWA BSM1, and real full-scale plant validation." />
+  <title>WaterTech Open Research — Technical Notes #01 &amp; #02 (PINN-ASM1, Tropical Toxic Shocks &amp; N₂O Control)</title>
+  <meta name="description" content="Open, reproducible computational research in wastewater process engineering: Note #02 on 160-ODE Tropical BSM1-GHG, +10h causal toxic-shock early warning, multi-zone fault isolation, and N2O carbon-swapping audit; Note #01 on PINN-ASM1 and Conformal aeration." />
   <link rel="canonical" href="https://watertechexplained.tech/research.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="WaterTech Explained" />
   <meta property="og:url" content="https://watertechexplained.tech/research.html" />
-  <meta property="og:title" content="WaterTech Open Research — Note #01: PINN-ASM1 &amp; Conformal Aeration Control" />
-  <meta property="og:description" content="Validated 145-ODE IWA BSM1 benchmark, sparse-lab PINN soft-sensing, unlabeled storm ODE adaptation, DO drift self-calibration, and Tapered De-Ox Conformal-ABAC with full limitations and raw JSON data." />
-  <meta property="og:image" content="https://watertechexplained.tech/assets/research/note01/fig3_conformal_aeration_control.png?v=1" />
+  <meta property="og:title" content="WaterTech Open Research — Notes #01 &amp; #02: Tropical Inverse Kinetics, Fault Isolation &amp; N₂O Audit" />
+  <meta property="og:description" content="160-ODE BSM1-Tropical-GHG verified to 7.09e-9, +10h causal toxic-shock warning with zero NH4 meters, 91.7% fault isolation, and honest carbon-footprint self-audit across EU/US/VN grids." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/research/note02/fig6_carbon_n2o_control.png?v=1" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
   <link rel="manifest" href="manifest.webmanifest" />
@@ -146,6 +146,7 @@
       display: grid;
       gap: 6px;
     }
+    .toc-list[hidden] { display: none !important; }
     .toc-list a {
       display: block;
       color: var(--muted);
@@ -166,6 +167,64 @@
     }
     .series-item strong { color: var(--ink); display: block; font-weight: 600; }
     .series-item.current strong { color: var(--accent); }
+    .series-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-left: 3px solid transparent;
+      padding: 6px 8px 6px 10px;
+      margin: 6px 0;
+      border-radius: 0 6px 6px 0;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: var(--text-sm);
+      line-height: 1.4;
+      color: var(--muted);
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+    .series-btn:hover { background: var(--surface-2); }
+    .series-btn strong { color: var(--ink); display: block; font-weight: 600; margin-bottom: 2px; }
+    .series-btn[aria-current="page"] {
+      background: var(--accent-soft);
+      border-left-color: var(--accent);
+    }
+    .series-btn[aria-current="page"] strong { color: var(--accent); }
+    .series-nav {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 6px;
+      margin: 0 0 20px;
+      padding-bottom: 2px;
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+    .series-nav::-webkit-scrollbar { display: none; }
+    .series-nav-btn {
+      position: relative;
+      flex: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 9px 14px 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 150ms ease;
+    }
+    .series-nav-btn:hover { color: var(--ink); }
+    .series-nav-btn[aria-current="page"] { color: var(--accent); }
+    .series-nav-btn[aria-current="page"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px 0;
+      border-bottom: 3px solid var(--accent);
+    }
+    .note-panel { /* Zero padding/border/margin on hidden="until-found" panel per Modern Web Guidance */ }
     .toc-details > summary {
       display: none;
       list-style: none;
@@ -680,7 +739,16 @@
       <details class="toc-details" id="toc-details" open>
         <summary data-i18n="tocMobileToggle">Contents &amp; Open Research Series</summary>
         <div class="toc-heading" data-i18n="tocTitle">Contents</div>
-        <ul class="toc-list">
+        <ul class="toc-list" id="toc-list-02">
+          <li><a href="#n2-abstract" data-i18n="n2TocAbstract">Abstract and Self-Audit</a></li>
+          <li><a href="#n2-sim" data-i18n="n2TocSim">1. 160-ODE Tropical GHG Twin</a></li>
+          <li><a href="#n2-exp22" data-i18n="n2TocExp22">2. Causal Toxic-Shock Warning</a></li>
+          <li><a href="#n2-exp23" data-i18n="n2TocExp23">3. Multi-Zone Fault Isolation</a></li>
+          <li><a href="#n2-exp24" data-i18n="n2TocExp24">4. N₂O Self-Audit &amp; Grid Pareto</a></li>
+          <li><a href="#n2-limitations" data-i18n="n2TocLim">5. Honest Limits &amp; Guardrails</a></li>
+          <li><a href="#n2-repro" data-i18n="n2TocRepro">6. Raw Data &amp; OpenAlex Refs</a></li>
+        </ul>
+        <ul class="toc-list" id="toc-list-01" hidden>
           <li><a href="#abstract" data-i18n="tocAbstract">Abstract and Charter</a></li>
           <li><a href="#sec-benchmark" data-i18n="tocBench">1. BSM1 Digital Twin Validation</a></li>
           <li><a href="#sec-method" data-i18n="tocMethod">2. PINN-ASM1 and Drift Calibration</a></li>
@@ -692,15 +760,15 @@
 
         <div class="toc-series">
           <div class="toc-heading" data-i18n="seriesTitle">Open Research Series</div>
-          <div class="series-item current">
+          <button type="button" class="series-btn" data-switch-note="02" aria-current="page">
+            <strong data-i18n="note2Title">Note #02 (Jan 2027 · Latest)</strong>
+            <span data-i18n="note2Sub">Tropical toxic-shock early warning (+10h), fault isolation &amp; N₂O carbon self-audit</span>
+          </button>
+          <button type="button" class="series-btn" data-switch-note="01">
             <strong data-i18n="note1Title">Note #01 (Jan 2027)</strong>
             <span data-i18n="note1Sub">PINN-ASM1 soft-sensing, DO drift detection, and Tapered Conformal-ABAC</span>
-          </div>
-          <div class="series-item">
-            <strong data-i18n="note2Title">Note #02 (Planned)</strong>
-            <span data-i18n="note2Sub">Inverse kinetic identification under tropical industrial toxic shocks and N₂O trade-offs</span>
-          </div>
-          <div class="series-item">
+          </button>
+          <div class="series-item" style="padding-left:10px;">
             <strong data-i18n="note3Title">Note #03 (Planned)</strong>
             <span data-i18n="note3Sub">Small-sample river heavy metal soft-sensing (USGS WQP and Saigon River)</span>
           </div>
@@ -709,6 +777,212 @@
     </aside>
 
     <main class="paper-article">
+      <nav class="series-nav" aria-label="Switch Open Research Technical Note">
+        <button type="button" class="series-nav-btn" data-switch-note="02" aria-current="page" data-i18n="navNote02">Note #02 · Tropical &amp; N₂O (Latest)</button>
+        <button type="button" class="series-nav-btn" data-switch-note="01" data-i18n="navNote01">Note #01 · PINN-ASM1 &amp; BSM1</button>
+      </nav>
+
+      <!-- ===================== TECHNICAL NOTE #02 (LATEST) ===================== -->
+      <div class="note-panel" id="note-panel-02">
+        <header class="paper-masthead" id="n2-abstract">
+          <div class="paper-meta-line">
+            <span data-i18n="n2MetaSeries">WaterTech Open Research · Technical Note #02</span>
+            <span data-i18n="n2MetaDate">Published January 1, 2027</span>
+            <span data-i18n="n2MetaDomain">Tropical Activated Sludge, Fault Isolation &amp; Process GHG</span>
+          </div>
+          <h1 class="paper-title" data-i18n="n2Title">Inverse Kinetic Identification, Multi-Zone Fault Isolation, and Carbon-Footprint (N₂O + Electricity) Control in Tropical Activated Sludge Systems</h1>
+          <p class="paper-authors" data-i18n="n2Authors"><strong>Nguyen Ngoc Huy</strong> · WaterTech Explained Applied Research (Independent computational study on 160-ODE BSM1-Tropical-GHG; direct follow-up &amp; self-audit of Note #01)</p>
+
+          <div class="lang-bar-inline">
+            <div class="seg-control" role="group" aria-label="Article reading language">
+              <button type="button" class="art-lang-btn" data-art-lang="en" aria-pressed="true">English Monograph</button>
+              <button type="button" class="art-lang-btn" data-art-lang="vi" aria-pressed="false">Bản Tiếng Việt</button>
+            </div>
+            <a href="assets/research/note02/exp2_4_results.json" target="_blank" rel="noopener" style="font-size:var(--text-sm);font-weight:600;" data-i18n="n2AuditJsonLink">Inspect Note #02 audit JSON →</a>
+          </div>
+          <p class="lang-fallback-note" id="n2-lang-fallback-note" hidden></p>
+
+          <div class="abstract-box">
+            <p data-i18n="n2AbstractP1">Technical Note #01 left two critical real-world blind spots (Limitation #5): fixed 15 °C temperate kinetics that break down when tropical industrial parks (28 °C) suffer unmeasured nitrification-poisoning shocks, and electricity-only aeration optimization that ignores direct biological nitrous oxide (N₂O, GWP₁₀₀ = 273) emissions. We build and verify a 160-ODE BSM1-Tropical-GHG simulator (IWA BSM2 Arrhenius scaling, two-pathway AOB + heterotrophic N₂O kinetics, and advected industrial toxicant transport; 7.09 × 10⁻⁹ backward-compatibility parity with MATLAB BSM1 at 15 °C) and discover an unexpected stiffness failure (J<sub>O,R1</sub> ≈ −18,800 d⁻¹) in explicit RK2 observers, resolved cleanly via an A-stable 10-state Crank-Nicolson-Patankar Numba kernel (~10.5 ms/update on CPU).</p>
+            <p data-i18n="n2AbstractP2">Across three rigorous experiments we show: (1) strictly causal Inverse-PINN-MHE tracks unmeasured nitrification activity α<sub>tox</sub>(t) to 0.018–0.029 MAE, cuts shock ammonia RMSE by 82%–88% vs. frozen baselines, and raises alarms +9.25 to +10.0 hours before effluent breaches 4.0 mg/L with zero online ammonia or toxicity meters; (2) multi-zone physics hypothesis testing isolates single-probe DO biofouling from toxic shocks and compound faults with 100% (12/12) probe localization and 91.7% (22/24) 4-class accuracy when adding a single cheap R5 alkalinity/pH channel (plus 6/6 separation on ramp-onset common-mode 3-probe fouling); and (3) an honest self-audit exposes that Note #01's Ultra-Eco controller causes severe "carbon pollution swapping" at 28 °C (−30.5% electricity yet +22.3% EU and +12.9% Vietnam net CO₂e via a +28% N₂O surge), resolved by a front-loaded Carbon-Aware GHG-Tapered profile dominating PI-DO2.0 across all three grids.</p>
+          </div>
+
+          <div class="charter-box" data-i18n="n2CharterText">
+            <strong>Self-Audit &amp; Scientific Integrity Charter:</strong> This note audits our own Note #01 controller ruthlessly—publishing the exact regime where Note #01's electricity hero worsens total greenhouse gas emissions by +1,665 to +2,326 kg CO₂e/d—and documents two honest operational failure boundaries (storm washout false alarms requiring a Q &gt; 1.8·Q<sub>dry</sub> interlock, and negative R5 DO zero-clamping censoring). All external kinetic foundations were verified via OpenAlex primary literature DOIs.
+          </div>
+
+          <div class="kpi-grid" aria-label="Primary Note #02 outcomes">
+            <div class="kpi-item">
+              <strong>+10.0 h lead</strong>
+              <span data-i18n="n2Kpi1">Strictly causal toxic-shock warning before 4 mg/L breach (α MAE 0.022, −84% S<sub>NH</sub> RMSE, ~10.5 ms/hr CPU)</span>
+            </div>
+            <div class="kpi-item">
+              <strong>91.7% (22/24)</strong>
+              <span data-i18n="n2Kpi2">4-class fault isolation with DO + R5 Alk (100% 12/12 probe localization; 6/6 common-mode separation)</span>
+            </div>
+            <div class="kpi-item">
+              <strong>+12.9% to +22.3%</strong>
+              <span data-i18n="n2Kpi3">Hidden net CO₂e penalty exposed in Note #01 Ultra-Eco at 28 °C despite −30.5% power savings</span>
+            </div>
+            <div class="kpi-item">
+              <strong>−10% to −43% N₂O</strong>
+              <span data-i18n="n2Kpi4">Carbon-Aware GHG-Tapered cuts N₂O &amp; net CO₂e across EU, US, and Vietnam grids simultaneously</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- NOTE #02 SECTION 1 -->
+        <section class="paper-section" id="n2-sim">
+          <h2 data-i18n="n2S1Title">1. 160-ODE BSM1-Tropical-GHG Benchmark &amp; Anoxic Stiffness Discovery</h2>
+          <p data-i18n="n2S1P1">Extending the validated 145-ODE BSM1 into realistic Southeast Asian industrial operation adds 15 coupled differential states across Reactors 1–5: non-competitive toxicant concentration S<sub>tox,1..5</sub> (reducing autotrophic μ<sub>A</sub> via α<sub>A</sub> = 1/(1 + S<sub>tox</sub>) and heterotrophs 10× less), transient nitrite S<sub>NO2,1..5</sub> (capturing NOB's lower O₂ affinity K<sub>O,NOB</sub> = 1.0 mg/L vs. AOB K<sub>OA</sub> = 0.4 mg/L and milder temperature scaling), and dissolved N₂O S<sub>N2O,1..5</sub> driven by AOB nitrifier denitrification, AOB hydroxylamine oxidation, heterotrophic incomplete denitrification (oxygen-sensitive N₂O-reductase K<sub>IO2,N2OR</sub> = 0.10 mg/L), and Henry-law air stripping.</p>
+          <p data-i18n="n2S1P2">At 15.0 °C with S<sub>tox,in</sub> = 0, the 160-ODE solver reproduces the reference MATLAB BSM1 steady state to 7.09 × 10⁻⁹ maximum relative error (TSS error 6.87 × 10⁻⁹). At tropical 28.0 °C, oxygen saturation drops −22.4% (8.000 → 6.210 mg/L), μ<sub>A</sub> accelerates 3.58× (0.50 → 1.788 d⁻¹), and open-loop N₂O emission factor rises from 1.08% to 2.92% of influent TKN—matching full-scale literature ranges.</p>
+
+          <div class="eq-block">
+            α<sub>A,k</sub>(t) = 1 / (1 + S<sub>tox,k</sub>(t)) &nbsp;&nbsp;|&nbsp;&nbsp;
+            CO₂e<sub>total</sub> = (44/28)·273·M<sub>N2O-N</sub> + EF<sub>grid</sub>·(AE + PE + ME)<br />
+            Grid Factors (kg CO₂e/kWh): &nbsp; EU Clean = 0.200 &nbsp;·&nbsp; US eGRID = 0.380 &nbsp;·&nbsp; Vietnam MONRE = 0.6592
+          </div>
+
+          <p data-i18n="n2S1P3"><strong>Critical Numerical Discovery (Anoxic Oxygen-Scavenging Stiffness):</strong> While building the online causal observer at 28 °C, explicit RK2 integration suffered severe numerical oscillation in Anoxic Reactor 1 (spurious S<sub>O,1</sub> spikes up to 1.75 mg/L vs. true 0.014 mg/L) because the tropical heterotrophic Monod oxygen Jacobian reaches J<sub>O,R1</sub> ≈ −18,800 d⁻¹. Reformulating the observer as an unconditionally A-stable, positivity-preserving 10-state Crank-Nicolson-Patankar Numba kernel (6 solubles + 4 active particulates [X<sub>S</sub>, X<sub>BH</sub>, X<sub>BA</sub>, X<sub>ND</sub>] + 1-stage RAS lag) eliminated oscillation completely (max R1 DO = 0.0064 mg/L) and accelerated 25-step MHE rollouts by &gt;150× (~10.5 ms per hourly SCADA update on CPU).</p>
+        </section>
+
+        <!-- NOTE #02 SECTION 2 (EXP 2.2) -->
+        <section class="paper-section" id="n2-exp22">
+          <h2 data-i18n="n2S2Title">2. Experiment 2.2: Strictly Causal Toxic-Shock Tracking &amp; +10 h Early Warning</h2>
+          <p data-i18n="n2S2P1">When an unannounced electroplating, phenol, or solvent slug hits a tropical plant, nitrification collapses while blower airflow stays fixed—causing dissolved oxygen to surge anomalously across R3→R4→R5 hours before high ammonia finishes transiting the clarifier. Purely data-driven models trained on healthy weather misread high DO as "clean water", under-predicting effluent ammonia during the exact emergency! Our strictly causal Inverse-PINN-MHE solves a 6-hour moving-horizon Trust-Region Gauss-Newton problem every hour (zero future leakage, zero online ammonia/toxicity meters, 24h causal burn-in, 1.0h alarm debounce at α̂ &lt; 0.78).</p>
+
+          <div class="seg-control" id="n2-exp22-tabs" role="group" aria-label="Select Experiment 2.2 table view" style="margin:12px 0 4px;">
+            <button type="button" data-n22="full" aria-pressed="true" data-i18n="n22TabFull">Full SCADA (5 Regimes, 28 °C)</button>
+            <button type="button" data-n22="minimal" aria-pressed="false" data-i18n="n22TabMin">Minimal SCADA (0 Influent Sensors)</button>
+          </div>
+
+          <div tabindex="0" role="region" aria-labelledby="cap-n22" class="table-wrapper">
+            <table class="sci-table" id="n22-table">
+              <caption id="cap-n22">Loading Experiment 2.2 results...</caption>
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="muted-note" id="n22-takeaway"></p>
+
+          <figure class="sci-figure">
+            <button type="button" class="fig-trigger" data-fig-src="assets/research/note02/fig4_inverse_kinetics_shock.png?v=1" data-fig-title="Figure 4 — Online Strictly Causal Inverse Kinetic Identification & Early Toxic-Shock Warning (28 °C)">
+              <img src="assets/research/note02/fig4_inverse_kinetics_shock.png?v=1" alt="Four-panel scientific figure showing Shock A and Shock B effluent ammonia reconstruction, strictly causal online recovery of unmeasured nitrification inhibition alpha_tox(t), +10h early warning lead time, and cross-regime RMSE bars including Minimal-SCADA ablation." loading="lazy" />
+            </button>
+            <figcaption data-i18n="fig4Cap"><strong>Figure 4.</strong> Strictly causal online toxic-shock tracking at 28 °C (σ<sub>DO</sub> = 0.05 mg/L, zero online NH₄⁺/toxicity meters). (a) Acute 18h slug (−70% μ<sub>A</sub>): BB-MLP (RMSE 5.35) and Fixed-PINN (5.83) miss the ammonia spike completely, while Inverse-PINN-MHE tracks S<sub>NH,5</sub> to 0.94 mg/L (r = 0.991) and fires a causal alarm +10.0 hours before effluent exceeds 4.0 mg/L. (b) Unmeasured α<sub>tox</sub>(t) recovery (MAE 0.018–0.022). (c) Sustained 48h Shock B (−87% RMSE). (d) 5-regime benchmark &amp; Minimal-SCADA ablation (click to enlarge to 300 DPI).</figcaption>
+          </figure>
+        </section>
+
+        <!-- NOTE #02 SECTION 3 (EXP 2.3) -->
+        <section class="paper-section" id="n2-exp23">
+          <h2 data-i18n="n2S3Title">3. Experiment 2.3: Multi-Zone Fault Isolation &amp; Common-Mode Observability Boundary</h2>
+          <p data-i18n="n2S3P1">In real plants, an operator seeing elevated DO faces a high-stakes diagnostic dilemma: is it harmless optical-probe biofouling (clean the sensor) or an incoming biological toxic shock (divert influent to emergency storage)? Across a balanced 24-case 4-class benchmark (Normal/Rain/Storm, Single-Probe Drift on R3/R4/R5, Toxic Shock −35% to −80%, and Compound Shock+Drift), our physics-calibrated multi-hypothesis likelihood selector evaluates six mechanistic hypotheses simultaneously (H₀, H<sub>drift,3..5</sub>, H<sub>tox</sub>, H<sub>both</sub>).</p>
+
+          <div class="seg-control" id="n2-exp23-tabs" role="group" aria-label="Select Experiment 2.3 table view" style="margin:12px 0 4px;">
+            <button type="button" data-n23="fourclass" aria-pressed="true" data-i18n="n23Tab4c">24-Case 4-Class Benchmark</button>
+            <button type="button" data-n23="common" aria-pressed="false" data-i18n="n23TabCm">Common-Mode 3-Probe Observability (6 Cases)</button>
+          </div>
+
+          <div tabindex="0" role="region" aria-labelledby="cap-n23" class="table-wrapper">
+            <table class="sci-table" id="n23-table">
+              <caption id="cap-n23">Loading Experiment 2.3 results...</caption>
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="muted-note" id="n23-takeaway"></p>
+
+          <figure class="sci-figure">
+            <button type="button" class="fig-trigger" data-fig-src="assets/research/note02/fig5_fault_isolation_observability.png?v=1" data-fig-title="Figure 5 — Multi-Zone Physics Fault Isolation & Common-Mode 3-Probe Observability Boundary">
+              <img src="assets/research/note02/fig5_fault_isolation_observability.png?v=1" alt="Four-panel fault isolation figure comparing 4-class confusion matrices for DO-only (79.2%) vs DO plus R5 Alkalinity (91.7%), per-probe bias recovery across 12 biofouled cases exposing negative R5 zero-clamping, and common-mode 3-probe delta-BIC observability separation." loading="lazy" />
+            </button>
+            <figcaption data-i18n="fig5Cap"><strong>Figure 5.</strong> (a, b) Adding a single inexpensive R5 alkalinity/pH channel raises 4-class accuracy from 79.2% (19/24) to 91.7% (22/24, Macro-F1 0.919) while localizing 12/12 (100%) fouled probes cleanly. (c) Probe bias recovery (MAE 0.124 mg/L) explicitly exposes negative R5 zero-clamping censoring (orange bars). (d) Adversarial common-mode 3-probe fouling (including ramp-onset timed identically to a toxic shock) is separated 6/6 via spatial+diurnal OUR asymmetry and reinforced by the orthogonal alkalinity stoichiometric lock (ΔAlk = 0.00 vs. +0.49 to +0.85 mol/m³ predicted under toxicity).</figcaption>
+          </figure>
+        </section>
+
+        <!-- NOTE #02 SECTION 4 (EXP 2.4 + INTERACTIVE CARBON PARETO EXPLORER) -->
+        <section class="paper-section" id="n2-exp24">
+          <h2 data-i18n="n2S4Title">4. Experiment 2.4: Honest Carbon Self-Audit of Note #01 &amp; Grid-Aware N₂O Control</h2>
+          <p data-i18n="n2S4P1">Re-auditing Note #01's controllers inside the 160-ODE BSM1-Tropical-GHG simulator uncovered our most consequential engineering warning. At tropical 28 °C Dry, Note #01's electricity-minimizing Tapered Ultra-Eco cuts blower power by −30.5% vs. PI-DO2.0 (3,274 vs. 4,713 kWh/d) with 0.0% ammonia and TN violations—yet starving R3/R4 DO (0.65 mg/L floor) suppresses NOB relative to AOB, triggering a +28.0% N₂O surge (21.78 → 27.88 kg N/d). Because 1 kg N₂O-N equals 429 kg CO₂e (GWP₁₀₀ = 273), Scope 1 N₂O dominates 70%–94% of total plant carbon—causing Ultra-Eco to worsen Net CO₂e by +22.3% (+2,326 kg/d) on an EU clean grid AND still +12.9% (+1,665 kg/d) on Vietnam's coal-heavy grid!</p>
+          <p data-i18n="n2S4P2">Conversely, front-loading an anti-N₂O DO floor (2.35–2.85 mg/L) in R3/R4 while retaining a strict R5 de-oxygenation cap (≤ 1.35 mg/L to protect Anoxic R1 N₂O-reductase from O₂ recycle via Q<sub>a</sub>) breaks both emission pathways simultaneously—strictly dominating PI-DO2.0 on electricity, compliance, N₂O, and net CO₂e across all three power grids at 28 °C, and slashing 15 °C N₂O by −36.9% to −43.0% while cutting ammonia violations from 58.0% to 23.8%.</p>
+
+          <div class="workbench" id="n2-carbon-workbench" aria-label="Interactive Grid-Aware N2O and Electricity Carbon Pareto Explorer">
+            <div class="workbench-controls">
+              <div class="seg-control" id="n2-carbon-regime-tabs" role="group" aria-label="Select climate temperature regime">
+                <button type="button" data-creg="trop28_dry" aria-pressed="true" data-i18n="n2Reg28">Tropical 28 °C Dry</button>
+                <button type="button" data-creg="temp15_dry" aria-pressed="false" data-i18n="n2Reg15">Temperate 15 °C Dry</button>
+              </div>
+              <div class="seg-control" id="n2-carbon-grid-tabs" role="group" aria-label="Select electricity grid carbon intensity">
+                <button type="button" data-grid="vn" aria-pressed="true" data-i18n="n2GridVn">Vietnam (0.659)</button>
+                <button type="button" data-grid="us" aria-pressed="false" data-i18n="n2GridUs">US Avg (0.380)</button>
+                <button type="button" data-grid="eu" aria-pressed="false" data-i18n="n2GridEu">EU Clean (0.200)</button>
+              </div>
+              <div class="slider-group">
+                <label for="n2-carbon-slider">
+                  <span data-i18n="n2SliderLabel">Anti-N₂O R3/R4 DO Floor (R5 capped ≤ 1.35 mg/L)</span>
+                  <span id="n2-carbon-point-name" style="color:var(--accent);">DO ≥ 2.35 mg/L</span>
+                </label>
+                <input id="n2-carbon-slider" type="range" min="0" max="7" step="1" value="5" />
+              </div>
+            </div>
+
+            <div class="pareto-grid">
+              <div class="pareto-svg-wrap">
+                <svg id="n2-carbon-svg" viewBox="0 0 480 280" style="width:100%;height:auto;display:block;" role="img" aria-label="Interactive Aeration Electricity vs Total Net CO2e Frontier"></svg>
+              </div>
+              <div class="pareto-readout" id="n2-carbon-readout"></div>
+            </div>
+          </div>
+
+          <figure class="sci-figure">
+            <button type="button" class="fig-trigger" data-fig-src="assets/research/note02/fig6_carbon_n2o_control.png?v=1" data-fig-title="Figure 6 — Honest Carbon-Footprint Self-Audit of Note #01 & Carbon-Aware N₂O Control">
+              <img src="assets/research/note02/fig6_carbon_n2o_control.png?v=1" alt="Four-panel carbon footprint figure showing Note #01 Ultra-Eco pollution swapping at 28C, R5 de-oxygenation N2O savings at 15C, 8-point DO-floor carbon frontier across Vietnam, US, and EU grids, and closed-loop N2O emissions under toxic shock." loading="lazy" />
+            </button>
+            <figcaption data-i18n="fig6Cap"><strong>Figure 6.</strong> Closed-loop 160-ODE GHG evaluation (Days 7–14, GWP₁₀₀ = 273). (a) At 28 °C Dry, Note #01 Ultra-Eco saves 30.5% electricity yet drives Net CO₂e +12.9% higher on Vietnam's grid (+22.3% EU) via a +28% N₂O surge; Note #02 Carbon-Opt cuts both kWh (−7.0%) and Net CO₂e (−9.5% to −10.3%). (b) At 15 °C Dry, capping R5 DO slashes N₂O −43% while dropping S<sub>NH</sub> violations from 58% to 23.8%. (c) Raising the R3/R4 DO floor monotonically reduces Net CO₂e across all 3 grids. (d) Closed-loop toxic shock N₂O dynamics (click to enlarge).</figcaption>
+          </figure>
+        </section>
+
+        <!-- NOTE #02 SECTION 5 -->
+        <section class="paper-section" id="n2-limitations">
+          <h2 data-i18n="n2S5Title">5. Honest Limitations, Negative Results &amp; SCADA Deployment Guardrails</h2>
+          <p data-i18n="n2S5Intro">Consistent with our Scientific Integrity Charter, five concrete failure boundaries and practical engineering guardrails must accompany any field deployment:</p>
+          <div class="limitation-box">
+            <ul>
+              <li data-i18n="n2Lim1"><strong>Note #01 electricity-only tuning is unsafe for carbon accounting:</strong> Optimizing kWh alone under tropical 28 °C conditions (Note #01 Ultra-Eco) increases total CO₂e by +12.9% to +22.3% via low-DO N₂O stripping. Carbon-aware WWTP control must always account for Scope 1 biological N₂O alongside Scope 2 electricity.</li>
+              <li data-i18n="n2Lim2"><strong>Extreme storm washout false alarm (Q<sub>in</sub> &gt; 55,000 m³/d):</strong> Both Exp 2.2 (healthy_storm) and Exp 2.3 (N6_storm_w2) triggered a false toxic-inhibition alarm during 3× storm washout because our 1-parameter RAS thickening ratio omits the 10-layer Takács clarifier sludge-blanket dynamics. <em>Actionable SCADA guardrail:</em> gate automatic toxicity alarms with a flow-surge interlock (Q<sub>in</sub> &lt; 1.8·Q<sub>dry</sub>) or embed a 2-layer dynamic blanket state.</li>
+              <li data-i18n="n2Lim3"><strong>Negative DO probe bias censoring on low-DO basins:</strong> On Reactor 5 (nominal DO 0.3–1.2 mg/L), a −0.50 to −0.60 mg/L biofouling offset clamps sensor readings at 0.0 mg/L for ~50% of the day, attenuating the apparent bias to −0.22 mg/L and causing one compound miss (C6_sh60_R5m05).</li>
+              <li data-i18n="n2Lim4"><strong>Aeration alone cannot rescue a −70% poisoned biomass:</strong> In Exp 2.4's 28 °C toxic shock, even cranking all three aerobic basins to 3.6 mg/L (Note #01 Uniform) only reduced effluent ammonia violation from 9.5% to 6.2% while raising GHG. The decisive value of Exp 2.2's +10.0 h causal early warning is buying time to divert toxic slugs to an equalization tank or activate chemical/sludge backup.</li>
+              <li data-i18n="n2Lim5"><strong>Site-specific N₂O kinetics require off-gas calibration:</strong> While our two-pathway N₂O sub-model uses published peer-reviewed constants (yielding realistic 1.0%–2.9% TKN emission factors), real plants vary widely in microbial community and diffuser α-factors; absolute N₂O fluxes should be calibrated against field hood/off-gas measurements before carbon-credit claiming.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- NOTE #02 SECTION 6 -->
+        <section class="paper-section" id="n2-repro">
+          <h2 data-i18n="n2S6Title">6. Raw Audit Data &amp; OpenAlex-Verified Primary References</h2>
+          <p data-i18n="n2S6P1">Every table, chart, and interactive Carbon-Grid Pareto curve in Technical Note #02 is traceable directly to the unmodified JSON experiment outputs below:</p>
+          <div class="artifact-links">
+            <a href="assets/research/note02/exp2_2_results.json" target="_blank" rel="noopener">exp2_2_results.json (Causal Inverse Kinetics &amp; Minimal-SCADA)</a>
+            <a href="assets/research/note02/exp2_3_results.json" target="_blank" rel="noopener">exp2_3_results.json (24-Case Fault Isolation &amp; Common-Mode Lock)</a>
+            <a href="assets/research/note02/exp2_4_results.json" target="_blank" rel="noopener">exp2_4_results.json (160-ODE N₂O Self-Audit &amp; Grid Pareto)</a>
+            <a href="simulations/custom_process_builder.html" data-i18n="tryBuilderLink">Try interactive Process Builder Simulator →</a>
+          </div>
+
+          <h3 data-i18n="n2RefsHeading">Primary Literature References (Verified via OpenAlex)</h3>
+          <ol class="ref-list">
+            <li>Pocquet, M., Wu, Z., Queinnec, I., &amp; Spérandio, M. (2016). A two pathway model for N₂O emissions by ammonium oxidizing bacteria supported by the NO/N₂O variation. <em>Water Research</em>, 88, 94–106. <a href="https://doi.org/10.1016/j.watres.2015.11.029" target="_blank" rel="noopener">https://doi.org/10.1016/j.watres.2015.11.029</a></li>
+            <li>Flores-Alsina, X., Corominas, L., Snip, L., &amp; Vanrolleghem, P. A. (2011). Including greenhouse gas emissions during benchmarking of wastewater treatment plant control strategies. <em>Water Research</em>, 45(16), 4700–4710. <a href="https://doi.org/10.1016/j.watres.2011.04.040" target="_blank" rel="noopener">https://doi.org/10.1016/j.watres.2011.04.040</a></li>
+            <li>Guo, L., &amp; Vanrolleghem, P. A. (2014). Calibration and validation of an activated sludge model for greenhouse gases no. 1 (ASMG1): prediction of temperature-dependent N₂O emission dynamics. <em>Bioprocess and Biosystems Engineering</em>, 37(2), 151–163. <a href="https://doi.org/10.1007/s00449-013-0978-3" target="_blank" rel="noopener">https://doi.org/10.1007/s00449-013-0978-3</a></li>
+            <li>Hiatt, W. C., &amp; Grady, C. P. L. (2008). An Updated Process Model for Carbon Oxidation, Nitrification, and Denitrification. <em>Water Environment Research</em>, 80(11), 2145–2156. <a href="https://doi.org/10.2175/106143008x304776" target="_blank" rel="noopener">https://doi.org/10.2175/106143008x304776</a></li>
+            <li>Jeppsson, U., Pons, M.-N., Nopens, I., et al. (2007). Benchmark simulation model no 2: general protocol and exploratory case studies. <em>Water Science &amp; Technology</em>, 56(8), 67–78. <a href="https://doi.org/10.2166/wst.2007.604" target="_blank" rel="noopener">https://doi.org/10.2166/wst.2007.604</a></li>
+            <li>Gernaey, K. V., Jeppsson, U., Vanrolleghem, P. A., &amp; Copp, J. B. (2014). <em>Benchmarking of Control Strategies for Wastewater Treatment Plants</em> (IWA STR No. 23). IWA Publishing. <a href="https://doi.org/10.2166/9781780401171" target="_blank" rel="noopener">https://doi.org/10.2166/9781780401171</a></li>
+            <li>Zenodo (2026). Electricity vs. N₂O Decarbonization Tradeoffs in Biological Nutrient Removal Benchmarking. <a href="https://doi.org/10.5281/zenodo.22734848" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.22734848</a></li>
+          </ol>
+        </section>
+      </div>
+
+      <!-- ===================== TECHNICAL NOTE #01 ===================== -->
+      <div class="note-panel" id="note-panel-01" hidden="until-found">
       <header class="paper-masthead" id="abstract">
         <div class="paper-meta-line">
           <span data-i18n="metaSeries">WaterTech Open Research · Technical Note #01</span>
@@ -951,6 +1225,7 @@
           <li>Poch, M., Bejar, J., &amp; Cortes, U. (1993). <em>Water Treatment Plant Dataset (527 daily operational records)</em>. UCI Machine Learning Repository, University of California, Irvine.</li>
         </ol>
       </section>
+      </div>
     </main>
   </div>
 
@@ -1052,6 +1327,74 @@
         }
       };
 
+      /* Exact verified Note #02 data (synced 1:1 with assets/research/note02/exp2_{2,3,4}_results.json) */
+      const DATA_N2 = {
+        exp22: {
+          full: [
+            { row: "Healthy Dry (28 °C)", rowVi: "Mùa khô khỏe (28 °C)", ridge: "0.81", bb: "1.21 (0.92)", fix: "0.67", our: "1.32 (FA!)", inv: "0.55 (0.977)", amae: "0.041", lead: "— (0 FA)", hl: false },
+            { row: "Healthy Storm* (3× Q)", rowVi: "Bão khỏe* (3× Q)", ridge: "1.55", bb: "1.62 (0.86)", fix: "1.46", our: "2.85 (FA!)", inv: "1.61 (0.910)", amae: "0.126", lead: "FA* (gate Q)", leadVi: "FA* (khóa Q)", hl: false, warn: true },
+            { row: "Shock A (−70% μ_A, 18h)", rowVi: "Sốc A (−70% μ_A, 18h)", ridge: "5.69", bb: "5.35 (0.32)", fix: "5.83", our: "12.05", inv: "0.94 (0.991)", amae: "0.022", lead: "+10.00 h ★", hl: true },
+            { row: "Shock B (−60% μ_A, 48h)", rowVi: "Sốc B (−60% μ_A, 48h)", ridge: "7.45", bb: "7.03 (0.31)", fix: "7.51", our: "9.52", inv: "0.91 (0.984)", amae: "0.018", lead: "+9.25 h ★", hl: true },
+            { row: "Shock C (−35% μ_A, 24h)", rowVi: "Sốc C (−35% μ_A, 24h)", ridge: "1.82", bb: "1.66 (0.77)", fix: "2.23", our: "1.40", inv: "0.65 (0.983)", amae: "0.029", lead: "+2.50 h ★", hl: true }
+          ],
+          minimal: [
+            { row: "Full SCADA · BB-MLP (for ref.)", rowVi: "Đủ SCADA · BB-MLP (đối chiếu)", snhShock: "5.35", snhAll: "3.36", amae: "0.297 (const 1)", lead: "None", hl: false },
+            { row: "Full SCADA · Fixed-PINN (ref.)", rowVi: "Đủ SCADA · Fixed-PINN (đối chiếu)", snhShock: "5.83", snhAll: "3.60", amae: "0.297 (const 1)", lead: "None", hl: false },
+            { row: "Minimal SCADA · DO Probes Only", rowVi: "Minimal SCADA · Chỉ đầu dò DO", snhShock: "3.71", snhAll: "2.59", amae: "0.080", lead: "+9.00 h ★", hl: true },
+            { row: "Minimal SCADA · DO + R5 Alk", rowVi: "Minimal SCADA · DO + Kiềm R5", snhShock: "3.55", snhAll: "2.50", amae: "0.074", lead: "+9.00 h ★", hl: true }
+          ]
+        },
+        exp23: {
+          fourclass: [
+            { row: "DO Probes Only (R3, R4, R5)", rowVi: "Chỉ đầu dò DO (R3, R4, R5)", acc: "79.2% (19/24)", f1: "0.797", fpr: "33.3% (2/6)", loc: "100% (12/12)", mae: "0.124 mg/L", misses: "N5/N6 storm, D6 storm, C2/C6 R5 neg.", hl: false },
+            { row: "DO + Cheap R5 Alkalinity/pH", rowVi: "DO + Cảm biến Kiềm/pH bể R5", acc: "91.7% (22/24) ★", f1: "0.919 ★", fpr: "16.7% (1/6)", loc: "100% (12/12) ★", mae: "0.127 mg/L", misses: "N6_storm_w2, C6_R5m05 (0-clamped)", hl: true }
+          ],
+          common: [
+            { row: "CM_const (+0.50 all 3)", rowVi: "Trôi đều (+0.50 cả 3 đầu)", trueC: "Common Drift", doWin: "Common (+14.4k)", alkWin: "Common (+15.0k) ★", alkShift: "−0.01 vs +0.49", hl: false },
+            { row: "CM_const (+0.80 all 3)", rowVi: "Trôi đều (+0.80 cả 3 đầu)", trueC: "Common Drift", doWin: "Common (+40.1k)", alkWin: "Common (+41.8k) ★", alkShift: "−0.01 vs +0.76", hl: false },
+            { row: "CM_ramp (0→+0.60 at Day 9)", rowVi: "Trôi dốc (0→+0.60 Ngày 9)", trueC: "Common Drift", doWin: "Common (+10.0k)", alkWin: "Common (+11.0k) ★", alkShift: "0.00 vs +0.58", hl: true },
+            { row: "CM_ramp (0→+0.90 at Day 9)", rowVi: "Trôi dốc (0→+0.90 Ngày 9)", trueC: "Common Drift", doWin: "Common (+23.7k)", alkWin: "Common (+25.7k) ★", alkShift: "0.00 vs +0.85", hl: true },
+            { row: "True_shock (−60% μ_A)", rowVi: "Sốc độc thật (−60% μ_A)", trueC: "Toxic Shock", doWin: "Toxic (−17.9k)", alkWin: "Toxic (−25.6k) ★", alkShift: "+0.39 vs +0.90", hl: true },
+            { row: "True_shock (−45% μ_A)", rowVi: "Sốc độc thật (−45% μ_A)", trueC: "Toxic Shock", doWin: "Toxic (−9.1k)", alkWin: "Toxic (−10.6k) ★", alkShift: "+0.16 vs +0.55", hl: false }
+          ]
+        },
+        exp24: {
+          grids: {
+            vn: { ef: 0.6592, labelEn: "Vietnam Grid (0.659 kg CO₂e/kWh)", labelVi: "Lưới điện VN (0,659 kg CO₂e/kWh)" },
+            us: { ef: 0.380, labelEn: "US eGRID Avg (0.380 kg CO₂e/kWh)", labelVi: "Lưới điện Mỹ (0,380 kg CO₂e/kWh)" },
+            eu: { ef: 0.200, labelEn: "EU Clean Grid (0.200 kg CO₂e/kWh)", labelVi: "Lưới điện EU (0,200 kg CO₂e/kWh)" }
+          },
+          trop28_dry: {
+            pi:  { AE: 4712.9, snhV: 0.0, tnV: 0.0, n2o: 21.78, s1: 9345, eu: 10413, us: 11375, vn: 12866 },
+            eco: { AE: 3273.9, snhV: 0.0, tnV: 0.0, n2o: 27.88, s1: 11958, eu: 12739, us: 13441, vn: 14531 },
+            sweep: [
+              { fl: 0.65, AE: 3370.7, n2o: 24.07, ef: 2.40, s1: 10325, snhV: 0.0, tnV: 0.0, eu: 11125, us: 11845, vn: 12961 },
+              { fl: 1.00, AE: 3576.7, n2o: 22.95, ef: 2.29, s1: 9846, snhV: 0.0, tnV: 0.0, eu: 10687, us: 11444, vn: 12618 },
+              { fl: 1.35, AE: 3845.6, n2o: 22.20, ef: 2.21, s1: 9524, snhV: 0.0, tnV: 0.0, eu: 10419, us: 11224, vn: 12473 },
+              { fl: 1.70, AE: 4061.4, n2o: 21.66, ef: 2.16, s1: 9293, snhV: 0.0, tnV: 0.0, eu: 10231, us: 11075, vn: 12385 },
+              { fl: 2.05, AE: 4235.6, n2o: 20.31, ef: 2.02, s1: 8711, snhV: 0.0, tnV: 0.0, eu: 9684, us: 10559, vn: 11917 },
+              { fl: 2.35, AE: 4399.9, n2o: 19.42, ef: 1.94, s1: 8331, snhV: 0.0, tnV: 0.0, eu: 9337, us: 10242, vn: 11646 },
+              { fl: 2.65, AE: 4504.6, n2o: 18.76, ef: 1.87, s1: 8050, snhV: 0.0, tnV: 0.0, eu: 9076, us: 10000, vn: 11433 },
+              { fl: 3.00, AE: 4668.7, n2o: 18.40, ef: 1.83, s1: 7892, snhV: 0.0, tnV: 0.0, eu: 8952, us: 9905, vn: 11384 }
+            ]
+          },
+          temp15_dry: {
+            pi:  { AE: 3786.7, snhV: 58.0, tnV: 5.8, n2o: 15.90, s1: 6821, eu: 7704, us: 8499, vn: 9732 },
+            eco: { AE: 3418.7, snhV: 89.2, tnV: 5.2, n2o: 10.58, s1: 4540, eu: 5349, us: 6077, vn: 7207 },
+            sweep: [
+              { fl: 0.65, AE: 3728.7, n2o: 10.76, ef: 1.07, s1: 4616, snhV: 60.0, tnV: 2.2, eu: 5488, us: 6272, vn: 7488 },
+              { fl: 1.00, AE: 3801.3, n2o: 10.71, ef: 1.07, s1: 4593, snhV: 51.3, tnV: 1.6, eu: 5479, us: 6277, vn: 7513 },
+              { fl: 1.35, AE: 3869.6, n2o: 10.62, ef: 1.06, s1: 4557, snhV: 41.5, tnV: 1.5, eu: 5456, us: 6266, vn: 7521 },
+              { fl: 1.70, AE: 3949.4, n2o: 10.65, ef: 1.06, s1: 4568, snhV: 35.4, tnV: 3.4, eu: 5484, us: 6308, vn: 7586 },
+              { fl: 2.05, AE: 4040.6, n2o: 10.36, ef: 1.03, s1: 4444, snhV: 29.6, tnV: 5.0, eu: 5378, us: 6218, vn: 7522 },
+              { fl: 2.35, AE: 4120.8, n2o: 9.97, ef: 0.99, s1: 4277, snhV: 26.9, tnV: 5.9, eu: 5227, us: 6082, vn: 7408 },
+              { fl: 2.65, AE: 4195.7, n2o: 9.55, ef: 0.95, s1: 4097, snhV: 25.4, tnV: 6.8, eu: 5061, us: 5930, vn: 7277 },
+              { fl: 3.00, AE: 4333.9, n2o: 9.09, ef: 0.91, s1: 3901, snhV: 23.9, tnV: 7.7, eu: 4893, us: 5787, vn: 7172 }
+            ]
+          }
+        }
+      };
+
       /* Bilingual Scientific Copy (EN + VI) */
       const I18N = {
         en: {
@@ -1067,10 +1410,96 @@
           seriesTitle: "Open Research Series",
           note1Title: "Note #01 (Jan 2027)",
           note1Sub: "PINN-ASM1 soft-sensing, DO drift detection, and Tapered Conformal-ABAC",
-          note2Title: "Note #02 (Planned)",
-          note2Sub: "Inverse kinetic identification under tropical industrial toxic shocks and N₂O trade-offs",
+          note2Title: "Note #02 (Jan 2027 · Latest)",
+          note2Sub: "Tropical toxic-shock early warning (+10h), fault isolation & N₂O carbon self-audit",
           note3Title: "Note #03 (Planned)",
           note3Sub: "Small-sample river heavy metal soft-sensing (USGS WQP and Saigon River)",
+          navNote02: "Note #02 · Tropical & N₂O (Latest)",
+          navNote01: "Note #01 · PINN-ASM1 & BSM1",
+          n2TocAbstract: "Abstract and Self-Audit",
+          n2TocSim: "1. 160-ODE Tropical GHG Twin",
+          n2TocExp22: "2. Causal Toxic-Shock Warning",
+          n2TocExp23: "3. Multi-Zone Fault Isolation",
+          n2TocExp24: "4. N₂O Self-Audit & Grid Pareto",
+          n2TocLim: "5. Honest Limits & Guardrails",
+          n2TocRepro: "6. Raw Data & OpenAlex Refs",
+          n2MetaSeries: "WaterTech Open Research · Technical Note #02",
+          n2MetaDate: "Published January 1, 2027",
+          n2MetaDomain: "Tropical Activated Sludge, Fault Isolation & Process GHG",
+          n2Title: "Inverse Kinetic Identification, Multi-Zone Fault Isolation, and Carbon-Footprint (N₂O + Electricity) Control in Tropical Activated Sludge Systems",
+          n2Authors: "<strong>Nguyen Ngoc Huy</strong> · WaterTech Explained Applied Research (Independent computational study on 160-ODE BSM1-Tropical-GHG; direct follow-up &amp; self-audit of Note #01)",
+          n2AuditJsonLink: "Inspect Note #02 audit JSON →",
+          n2AbstractP1: "Technical Note #01 left two critical real-world blind spots (Limitation #5): fixed 15 °C temperate kinetics that break down when tropical industrial parks (28 °C) suffer unmeasured nitrification-poisoning shocks, and electricity-only aeration optimization that ignores direct biological nitrous oxide (N₂O, GWP₁₀₀ = 273) emissions. We build and verify a 160-ODE BSM1-Tropical-GHG simulator (IWA BSM2 Arrhenius scaling, two-pathway AOB + heterotrophic N₂O kinetics, and advected industrial toxicant transport; 7.09 × 10⁻⁹ backward-compatibility parity with MATLAB BSM1 at 15 °C) and discover an unexpected stiffness failure (J<sub>O,R1</sub> ≈ −18,800 d⁻¹) in explicit RK2 observers, resolved cleanly via an A-stable 10-state Crank-Nicolson-Patankar Numba kernel (~10.5 ms/update on CPU).",
+          n2AbstractP2: "Across three rigorous experiments we show: (1) strictly causal Inverse-PINN-MHE tracks unmeasured nitrification activity α<sub>tox</sub>(t) to 0.018–0.029 MAE, cuts shock ammonia RMSE by 82%–88% vs. frozen baselines, and raises alarms +9.25 to +10.0 hours before effluent breaches 4.0 mg/L with zero online ammonia or toxicity meters; (2) multi-zone physics hypothesis testing isolates single-probe DO biofouling from toxic shocks and compound faults with 100% (12/12) probe localization and 91.7% (22/24) 4-class accuracy when adding a single cheap R5 alkalinity/pH channel (plus 6/6 separation on ramp-onset common-mode 3-probe fouling); and (3) an honest self-audit exposes that Note #01's Ultra-Eco controller causes severe &ldquo;carbon pollution swapping&rdquo; at 28 °C (−30.5% electricity yet +22.3% EU and +12.9% Vietnam net CO₂e via a +28% N₂O surge), resolved by a front-loaded Carbon-Aware GHG-Tapered profile dominating PI-DO2.0 across all three grids.",
+          n2CharterText: "<strong>Self-Audit &amp; Scientific Integrity Charter:</strong> This note audits our own Note #01 controller ruthlessly—publishing the exact regime where Note #01's electricity hero worsens total greenhouse gas emissions by +1,665 to +2,326 kg CO₂e/d—and documents two honest operational failure boundaries (storm washout false alarms requiring a Q &gt; 1.8·Q<sub>dry</sub> interlock, and negative R5 DO zero-clamping censoring). All external kinetic foundations were verified via OpenAlex primary literature DOIs.",
+          n2Kpi1: "Strictly causal toxic-shock warning before 4 mg/L breach (α MAE 0.022, −84% S<sub>NH</sub> RMSE, ~10.5 ms/hr CPU)",
+          n2Kpi2: "4-class fault isolation with DO + R5 Alk (100% 12/12 probe localization; 6/6 common-mode separation)",
+          n2Kpi3: "Hidden net CO₂e penalty exposed in Note #01 Ultra-Eco at 28 °C despite −30.5% power savings",
+          n2Kpi4: "Carbon-Aware GHG-Tapered cuts N₂O &amp; net CO₂e across EU, US, and Vietnam grids simultaneously",
+          n2S1Title: "1. 160-ODE BSM1-Tropical-GHG Benchmark & Anoxic Stiffness Discovery",
+          n2S1P1: "Extending the validated 145-ODE BSM1 into realistic Southeast Asian industrial operation adds 15 coupled differential states across Reactors 1–5: non-competitive toxicant concentration S<sub>tox,1..5</sub> (reducing autotrophic μ<sub>A</sub> via α<sub>A</sub> = 1/(1 + S<sub>tox</sub>) and heterotrophs 10× less), transient nitrite S<sub>NO2,1..5</sub> (capturing NOB's lower O₂ affinity K<sub>O,NOB</sub> = 1.0 mg/L vs. AOB K<sub>OA</sub> = 0.4 mg/L and milder temperature scaling), and dissolved N₂O S<sub>N2O,1..5</sub> driven by AOB nitrifier denitrification, AOB hydroxylamine oxidation, heterotrophic incomplete denitrification (oxygen-sensitive N₂O-reductase K<sub>IO2,N2OR</sub> = 0.10 mg/L), and Henry-law air stripping.",
+          n2S1P2: "At 15.0 °C with S<sub>tox,in</sub> = 0, the 160-ODE solver reproduces the reference MATLAB BSM1 steady state to 7.09 × 10⁻⁹ maximum relative error (TSS error 6.87 × 10⁻⁹). At tropical 28.0 °C, oxygen saturation drops −22.4% (8.000 → 6.210 mg/L), μ<sub>A</sub> accelerates 3.58× (0.50 → 1.788 d⁻¹), and open-loop N₂O emission factor rises from 1.08% to 2.92% of influent TKN—matching full-scale literature ranges.",
+          n2S1P3: "<strong>Critical Numerical Discovery (Anoxic Oxygen-Scavenging Stiffness):</strong> While building the online causal observer at 28 °C, explicit RK2 integration suffered severe numerical oscillation in Anoxic Reactor 1 (spurious S<sub>O,1</sub> spikes up to 1.75 mg/L vs. true 0.014 mg/L) because the tropical heterotrophic Monod oxygen Jacobian reaches J<sub>O,R1</sub> ≈ −18,800 d⁻¹. Reformulating the observer as an unconditionally A-stable, positivity-preserving 10-state Crank-Nicolson-Patankar Numba kernel (6 solubles + 4 active particulates [X<sub>S</sub>, X<sub>BH</sub>, X<sub>BA</sub>, X<sub>ND</sub>] + 1-stage RAS lag) eliminated oscillation completely (max R1 DO = 0.0064 mg/L) and accelerated 25-step MHE rollouts by &gt;150× (~10.5 ms per hourly SCADA update on CPU).",
+          n2S2Title: "2. Experiment 2.2: Strictly Causal Toxic-Shock Tracking & +10 h Early Warning",
+          n2S2P1: "When an unannounced electroplating, phenol, or solvent slug hits a tropical plant, nitrification collapses while blower airflow stays fixed—causing dissolved oxygen to surge anomalously across R3→R4→R5 hours before high ammonia finishes transiting the clarifier. Purely data-driven models trained on healthy weather misread high DO as &ldquo;clean water&rdquo;, under-predicting effluent ammonia during the exact emergency! Our strictly causal Inverse-PINN-MHE solves a 6-hour moving-horizon Trust-Region Gauss-Newton problem every hour (zero future leakage, zero online ammonia/toxicity meters, 24h causal burn-in, 1.0h alarm debounce at α̂ &lt; 0.78).",
+          n22TabFull: "Full SCADA (5 Regimes, 28 °C)",
+          n22TabMin: "Minimal SCADA (0 Influent Sensors)",
+          fig4Cap: "<strong>Figure 4.</strong> Strictly causal online toxic-shock tracking at 28 °C (σ<sub>DO</sub> = 0.05 mg/L, zero online NH₄⁺/toxicity meters). (a) Acute 18h slug (−70% μ<sub>A</sub>): BB-MLP (RMSE 5.35) and Fixed-PINN (5.83) miss the ammonia spike completely, while Inverse-PINN-MHE tracks S<sub>NH,5</sub> to 0.94 mg/L (r = 0.991) and fires a causal alarm +10.0 hours before effluent exceeds 4.0 mg/L. (b) Unmeasured α<sub>tox</sub>(t) recovery (MAE 0.018–0.022). (c) Sustained 48h Shock B (−87% RMSE). (d) 5-regime benchmark &amp; Minimal-SCADA ablation (click to enlarge to 300 DPI).",
+          n2S3Title: "3. Experiment 2.3: Multi-Zone Fault Isolation & Common-Mode Observability Boundary",
+          n2S3P1: "In real plants, an operator seeing elevated DO faces a high-stakes diagnostic dilemma: is it harmless optical-probe biofouling (clean the sensor) or an incoming biological toxic shock (divert influent to emergency storage)? Across a balanced 24-case 4-class benchmark (Normal/Rain/Storm, Single-Probe Drift on R3/R4/R5, Toxic Shock −35% to −80%, and Compound Shock+Drift), our physics-calibrated multi-hypothesis likelihood selector evaluates six mechanistic hypotheses simultaneously (H₀, H<sub>drift,3..5</sub>, H<sub>tox</sub>, H<sub>both</sub>).",
+          n23Tab4c: "24-Case 4-Class Benchmark",
+          n23TabCm: "Common-Mode 3-Probe Observability (6 Cases)",
+          fig5Cap: "<strong>Figure 5.</strong> (a, b) Adding a single inexpensive R5 alkalinity/pH channel raises 4-class accuracy from 79.2% (19/24) to 91.7% (22/24, Macro-F1 0.919) while localizing 12/12 (100%) fouled probes cleanly. (c) Probe bias recovery (MAE 0.124 mg/L) explicitly exposes negative R5 zero-clamping censoring (orange bars). (d) Adversarial common-mode 3-probe fouling (including ramp-onset timed identically to a toxic shock) is separated 6/6 via spatial+diurnal OUR asymmetry and reinforced by the orthogonal alkalinity stoichiometric lock (ΔAlk = 0.00 vs. +0.49 to +0.85 mol/m³ predicted under toxicity).",
+          n2S4Title: "4. Experiment 2.4: Honest Carbon Self-Audit of Note #01 & Grid-Aware N₂O Control",
+          n2S4P1: "Re-auditing Note #01's controllers inside the 160-ODE BSM1-Tropical-GHG simulator uncovered our most consequential engineering warning. At tropical 28 °C Dry, Note #01's electricity-minimizing Tapered Ultra-Eco cuts blower power by −30.5% vs. PI-DO2.0 (3,274 vs. 4,713 kWh/d) with 0.0% ammonia and TN violations—yet starving R3/R4 DO (0.65 mg/L floor) suppresses NOB relative to AOB, triggering a +28.0% N₂O surge (21.78 → 27.88 kg N/d). Because 1 kg N₂O-N equals 429 kg CO₂e (GWP₁₀₀ = 273), Scope 1 N₂O dominates 70%–94% of total plant carbon—causing Ultra-Eco to worsen Net CO₂e by +22.3% (+2,326 kg/d) on an EU clean grid AND still +12.9% (+1,665 kg/d) on Vietnam's coal-heavy grid!",
+          n2S4P2: "Conversely, front-loading an anti-N₂O DO floor (2.35–2.85 mg/L) in R3/R4 while retaining a strict R5 de-oxygenation cap (≤ 1.35 mg/L to protect Anoxic R1 N₂O-reductase from O₂ recycle via Q<sub>a</sub>) breaks both emission pathways simultaneously—strictly dominating PI-DO2.0 on electricity, compliance, N₂O, and net CO₂e across all three power grids at 28 °C, and slashing 15 °C N₂O by −36.9% to −43.0% while cutting ammonia violations from 58.0% to 23.8%.",
+          n2Reg28: "Tropical 28 °C Dry",
+          n2Reg15: "Temperate 15 °C Dry",
+          n2GridVn: "Vietnam (0.659)",
+          n2GridUs: "US Avg (0.380)",
+          n2GridEu: "EU Clean (0.200)",
+          n2SliderLabel: "Anti-N₂O R3/R4 DO Floor (R5 capped ≤ 1.35 mg/L)",
+          fig6Cap: "<strong>Figure 6.</strong> Closed-loop 160-ODE GHG evaluation (Days 7–14, GWP₁₀₀ = 273). (a) At 28 °C Dry, Note #01 Ultra-Eco saves 30.5% electricity yet drives Net CO₂e +12.9% higher on Vietnam's grid (+22.3% EU) via a +28% N₂O surge; Note #02 Carbon-Opt cuts both kWh (−7.0%) and Net CO₂e (−9.5% to −10.3%). (b) At 15 °C Dry, capping R5 DO slashes N₂O −43% while dropping S<sub>NH</sub> violations from 58% to 23.8%. (c) Raising the R3/R4 DO floor monotonically reduces Net CO₂e across all 3 grids. (d) Closed-loop toxic shock N₂O dynamics (click to enlarge).",
+          n2S5Title: "5. Honest Limitations, Negative Results & SCADA Deployment Guardrails",
+          n2S5Intro: "Consistent with our Scientific Integrity Charter, five concrete failure boundaries and practical engineering guardrails must accompany any field deployment:",
+          n2Lim1: "<strong>Note #01 electricity-only tuning is unsafe for carbon accounting:</strong> Optimizing kWh alone under tropical 28 °C conditions (Note #01 Ultra-Eco) increases total CO₂e by +12.9% to +22.3% via low-DO N₂O stripping. Carbon-aware WWTP control must always account for Scope 1 biological N₂O alongside Scope 2 electricity.",
+          n2Lim2: "<strong>Extreme storm washout false alarm (Q<sub>in</sub> &gt; 55,000 m³/d):</strong> Both Exp 2.2 (healthy_storm) and Exp 2.3 (N6_storm_w2) triggered a false toxic-inhibition alarm during 3× storm washout because our 1-parameter RAS thickening ratio omits the 10-layer Takács clarifier sludge-blanket dynamics. <em>Actionable SCADA guardrail:</em> gate automatic toxicity alarms with a flow-surge interlock (Q<sub>in</sub> &lt; 1.8·Q<sub>dry</sub>) or embed a 2-layer dynamic blanket state.",
+          n2Lim3: "<strong>Negative DO probe bias censoring on low-DO basins:</strong> On Reactor 5 (nominal DO 0.3–1.2 mg/L), a −0.50 to −0.60 mg/L biofouling offset clamps sensor readings at 0.0 mg/L for ~50% of the day, attenuating the apparent bias to −0.22 mg/L and causing one compound miss (C6_sh60_R5m05).",
+          n2Lim4: "<strong>Aeration alone cannot rescue a −70% poisoned biomass:</strong> In Exp 2.4's 28 °C toxic shock, even cranking all three aerobic basins to 3.6 mg/L (Note #01 Uniform) only reduced effluent ammonia violation from 9.5% to 6.2% while raising GHG. The decisive value of Exp 2.2's +10.0 h causal early warning is buying time to divert toxic slugs to an equalization tank or activate chemical/sludge backup.",
+          n2Lim5: "<strong>Site-specific N₂O kinetics require off-gas calibration:</strong> While our two-pathway N₂O sub-model uses published peer-reviewed constants (yielding realistic 1.0%–2.9% TKN emission factors), real plants vary widely in microbial community and diffuser α-factors; absolute N₂O fluxes should be calibrated against field hood/off-gas measurements before carbon-credit claiming.",
+          n2S6Title: "6. Raw Audit Data & OpenAlex-Verified Primary References",
+          n2S6P1: "Every table, chart, and interactive Carbon-Grid Pareto curve in Technical Note #02 is traceable directly to the unmodified JSON experiment outputs below:",
+          n2RefsHeading: "Primary Literature References (Verified via OpenAlex)",
+          n22: {
+            full: {
+              cap: "Table 3A. Experiment 2.2: Strictly Causal Online Toxic-Shock Tracking at 28 °C (σ_DO = 0.05 mg/L, 0 NH₄/Toxicity Meters)",
+              cols: ["Scenario (28 °C)", "Ridge", "BB-MLP (r)", "Fixed-PINN", "MHE-OUR", "Inverse-PINN-MHE (r)", "α_tox MAE", "Causal Lead"],
+              takeaway: "Inverse-PINN-MHE slashes shock-window ammonia RMSE by 82%–88% vs. BB-MLP/Fixed-PINN and recovers α_tox to 0.018–0.029 MAE in ~10.5 ms/hr on CPU, raising +10.0 h (Shock A) and +9.25 h (Shock B) early warnings with zero false alarms on healthy dry weather. Classical MHE-OUR suffers Day 8.20 pre-shock false alarms; *healthy_storm requires a Q > 1.8·Q_dry SCADA interlock."
+            },
+            minimal: {
+              cap: "Table 3B. Minimal-SCADA Ablation on Acute Shock A (−70% μ_A): ZERO Influent COD/NH₄ Sensors (Flat Constant Boundary)",
+              cols: ["Configuration", "Shock S_NH RMSE", "Days 8–14 RMSE", "α_tox MAE", "Causal Lead Time"],
+              takeaway: "Even after stripping ALL influent quality sensors (flat dry-mean boundary), Inverse-PINN-MHE still tracks the toxic slug to 0.074–0.080 α MAE, beats Full-SCADA BB-MLP/Fixed-PINN (3.55 vs. 5.35–5.83 mg/L), and preserves +9.0 hours of causal early warning!"
+            }
+          },
+          n23: {
+            fourclass: {
+              cap: "Table 4A. Experiment 2.3: 24-Case 4-Class Multi-Zone Fault Isolation (Normal/Storm, Single-Probe Drift, Toxic Shock, Compound)",
+              cols: ["Sensor Suite", "4-Class Acc.", "Macro-F1", "Normal FPR", "Probe Loc.", "Bias MAE", "Honest Misses"],
+              takeaway: "Multi-zone DO physics alone achieves 100% (12/12) fouled-probe localization and 0.124 mg/L bias MAE; adding a single cheap R5 alkalinity/pH channel jumps 4-class accuracy from 79.2% to 91.7% (22/24), leaving only storm washout (N6) and negative R5 zero-clamping (C6)."
+            },
+            common: {
+              cap: "Table 4B. Adversarial Common-Mode 3-Probe Simultaneous Biofouling vs. Biological Toxic Shock (6 Cases)",
+              cols: ["Test Case", "True Class", "DO-Only (ΔBIC)", "DO + R5 Alk (ΔBIC)", "ΔAlk Meas. vs. Tox Pred."],
+              takeaway: "Even when all 3 DO probes foul simultaneously in a Day-9.0 ramp mimicking a toxic wave, spatial+diurnal OUR asymmetry separates 6/6 cases—and R5 alkalinity provides an orthogonal stoichiometric lock (0.00 vs. +0.49 to +0.85 mol/m³ predicted under toxicity)."
+            }
+          },
+          n2CarbonLabels: {
+            ae: "Aeration Energy (AE)", n2o: "Stripped N₂O Flux", s1: "Scope 1 Direct N₂O", s2: "Scope 2 Grid Power",
+            tot: "Total Net GHG (Scope 1+2)", vsPi: "Net CO₂e vs. PI-DO2.0", vsEco: "Net CO₂e vs. Note #01 Ultra-Eco",
+            viol: "Effluent S_NH / TN Viol.",
+            axX: "Aeration Energy AE (kWh/d) [R3/R4 DO floor 0.65→3.00]", axY: "Total Net GHG (t CO₂e / day) ← lower"
+          },
           metaSeries: "WaterTech Open Research · Technical Note #01",
           metaDate: "Published January 1, 2027",
           metaDomain: "Wastewater Process Engineering and Scientific ML",
@@ -1168,10 +1597,96 @@
           seriesTitle: "Chuỗi Nghiên cứu Mở",
           note1Title: "Báo cáo #01 (01/2027)",
           note1Sub: "Cảm biến ảo PINN-ASM1, tự hiệu chuẩn trôi DO và điều khiển sục khí phân tầng Conformal-ABAC",
-          note2Title: "Báo cáo #02 (Dự kiến)",
-          note2Sub: "Nhận dạng ngược hệ số động học khi sốc độc chất KCN nhiệt đới và cân bằng phát thải N₂O",
+          note2Title: "Báo cáo #02 (01/2027 · Mới nhất)",
+          note2Sub: "Nhận dạng sốc độc nhiệt đới (+10h), cách ly lỗi đầu dò DO & tự kiểm toán phát thải N₂O",
           note3Title: "Báo cáo #03 (Dự kiến)",
           note3Sub: "Cảm biến ảo kim loại nặng sông ngòi cỡ mẫu nhỏ (USGS WQP và sông Sài Gòn)",
+          navNote02: "Báo cáo #02 · Nhiệt đới & N₂O (Mới)",
+          navNote01: "Báo cáo #01 · PINN-ASM1",
+          n2TocAbstract: "Tóm tắt & Tự kiểm toán",
+          n2TocSim: "1. Bản sao số 160-ODE nhiệt đới",
+          n2TocExp22: "2. Cảnh báo sốc độc sớm +10h",
+          n2TocExp23: "3. Cách ly lỗi đa vùng DO",
+          n2TocExp24: "4. Kiểm toán N₂O & Pareto điện",
+          n2TocLim: "5. Giới hạn & Rào chắn SCADA",
+          n2TocRepro: "6. Dữ liệu gốc & Tham khảo OpenAlex",
+          n2MetaSeries: "WaterTech Open Research · Báo cáo Khoa học #02",
+          n2MetaDate: "Công bố ngày 01/01/2027",
+          n2MetaDomain: "Bùn hoạt tính nhiệt đới, Cách ly lỗi SCADA & Phát thải N₂O",
+          n2Title: "Nhận dạng ngược động học khi sốc độc chất, Cách ly lỗi đa vùng DO và Điều khiển sục khí cân bằng phát thải N₂O + Điện năng trong hệ Bùn hoạt tính nhiệt đới",
+          n2Authors: "<strong>Nguyễn Ngọc Huy</strong> · Nghiên cứu Ứng dụng WaterTech Explained (Thực nghiệm độc lập trên mô hình 160-ODE BSM1-Tropical-GHG; kế thừa và tự kiểm toán trực tiếp Báo cáo #01)",
+          n2AuditJsonLink: "Xem dữ liệu kiểm toán JSON Báo cáo #02 →",
+          n2AbstractP1: "Báo cáo #01 còn bỏ ngỏ hai điểm mù sống còn ngoài thực tế (Giới hạn #5): hằng số động học ôn đới cố định 15 °C sẽ sụp đổ khi trạm XLNT khu công nghiệp nhiệt đới (28 °C) hứng cú sốc độc chất không đo được làm chết vi sinh nitrat hóa, và bài toán tối ưu chỉ tính điện năng sục khí đã bỏ qua phát thải khí nhà kính sinh học trực tiếp N₂O (GWP₁₀₀ = 273). Chúng tôi xây dựng và kiểm định bộ mô phỏng 160 phương trình vi phân BSM1-Tropical-GHG (chuẩn hiệu chỉnh nhiệt độ IWA BSM2, động học 2 nhánh phát thải N₂O và lan truyền chất độc công nghiệp; khớp nghiệm chuẩn MATLAB BSM1 ở 15 °C tới sai số 7,09 × 10⁻⁹), đồng thời phát hiện lỗi cứng số học ở bể thiếu khí R1 (J<sub>O,R1</sub> ≈ −18.800 ngày⁻¹) làm RK2 hiện dao động và xử lý triệt để bằng nhân Numba Crank-Nicolson-Patankar 10 trạng thái ổn định tuyệt đối (~10,5 ms/giờ trên CPU).",
+          n2AbstractP2: "Ba nhóm thí nghiệm chứng minh: (1) bộ quan sát nhân quả tuyệt đối Inverse-PINN-MHE phục hồi hoạt tính nitrat hóa α<sub>tox</sub>(t) với sai số MAE chỉ 0,018–0,029, giảm 82%–88% lỗi Amoni khi sốc độc và phát cảnh báo sớm +9,25 đến +10,0 giờ trước khi nước thải sau lắng vượt 4,0 mg/L mà không cần máy đo NH₄⁺ hay độc tố online; (2) cơ chế so khớp đa giả thuyết vật lý tách biệt lỗi bám bẩn đầu dò DO khỏi sốc độc và lỗi kép với độ chính xác định vị đầu dò 100% (12/12) và phân loại 4 lớp đạt 91,7% (22/24) khi thêm 1 kênh độ kiềm/pH bể R5 (đồng thời tách 6/6 tình huống 3 đầu dò DO cùng trôi đồng thời); và (3) tự kiểm toán trung thực phơi bày bẫy &ldquo;đánh đổi ô nhiễm carbon&rdquo; của chính cấu hình Ultra-Eco trong Báo cáo #01 ở 28 °C (tiết kiệm −30,5% điện nhưng đẩy tổng CO₂e tăng vọt +22,3% trên lưới EU và +12,9% ngay cả trên lưới điện than Việt Nam do N₂O tăng +28%), và giải quyết bằng cấu hình Carbon-Aware GHG-Tapered áp đảo PI-DO2.0 trên cả 3 lưới điện.",
+          n2CharterText: "<strong>Cam kết Tự kiểm toán &amp; Liêm chính Khoa học:</strong> Báo cáo này tự kiểm toán khắt khe chính bộ điều khiển của Báo cáo #01 — công bố nguyên vẹn vùng vận hành nơi cấu hình tiết kiệm điện nhất của chúng tôi lại làm xấu tổng phát thải CO₂e thêm +1.665 đến +2.326 kg/ngày — đồng thời chỉ rõ 2 ranh giới thất bại thực tế (báo động giả khi bão tăng 3× lưu lượng cần khóa liên động Q &gt; 1,8·Q<sub>dry</sub>, và hiệu ứng kẹp mốc 0 mg/L của lỗi trôi âm tại bể R5). Mọi cơ sở động học đều được đối chiếu DOI trực tiếp qua cơ sở dữ liệu học thuật OpenAlex.",
+          n2Kpi1: "Cảnh báo sốc độc sớm theo thời gian thực trước khi xả thải vượt 4 mg/L (α MAE 0,022, giảm 84% lỗi S<sub>NH</sub>, ~10,5 ms/giờ)",
+          n2Kpi2: "Phân loại 4 dạng lỗi khi ghép DO + Kiềm R5 (định vị đúng 12/12 đầu dò; tách 6/6 lỗi trôi đồng thời 3 đầu dò)",
+          n2Kpi3: "Bẫy tăng tổng CO₂e bị phơi bày ở Note #01 Ultra-Eco tại 28 °C dù tiết kiệm −30,5% điện sục khí",
+          n2Kpi4: "Carbon-Aware GHG-Tapered giảm đồng thời N₂O và tổng CO₂e trên cả 3 lưới điện EU, Mỹ và Việt Nam",
+          n2S1Title: "1. Mô hình 160-ODE BSM1-Tropical-GHG & Phát hiện độ cứng số học bể thiếu khí",
+          n2S1P1: "Mở rộng từ chuẩn 145-ODE BSM1 sang bối cảnh trạm XLNT khu công nghiệp Đông Nam Á bằng cách bổ sung 15 biến trạng thái vi phân ghép nối qua 5 bể: nồng độ chất độc ức chế không cạnh tranh S<sub>tox,1..5</sub> (làm suy giảm μ<sub>A</sub> tự dưỡng theo α<sub>A</sub> = 1/(1 + S<sub>tox</sub>) và ảnh hưởng dị dưỡng nhẹ hơn 10 lần), nitrit tích lũy S<sub>NO2,1..5</sub> (phản ánh ái lực oxy kém hơn của NOB K<sub>O,NOB</sub> = 1,0 mg/L so với AOB K<sub>OA</sub> = 0,4 mg/L ở vùng nhiệt đới), và N₂O hòa tan S<sub>N2O,1..5</sub> phát sinh từ 2 nhánh AOB + khử nitrat thiếu khí dở dang (enzyme khử N₂O nhạy cảm mạnh với oxy K<sub>IO2,N2OR</sub> = 0,10 mg/L) cùng quá trình thổi tách khí theo định luật Henry.",
+          n2S1P2: "Tại 15,0 °C (S<sub>tox,in</sub> = 0), bộ giải 160-ODE tái lập chính xác nghiệm chuẩn MATLAB BSM1 với sai số tương đối cực đại 7,09 × 10⁻⁹ (TSS sai số 6,87 × 10⁻⁹). Khi lên nhiệt độ nhiệt đới 28,0 °C, nồng độ oxy bão hòa giảm −22,4% (8,000 → 6,210 mg/L), tốc độ nitrat hóa μ<sub>A</sub> tăng 3,58× (0,50 → 1,788 ngày⁻¹), và hệ số phát thải N₂O tăng từ 1,08% lên 2,92% tổng TKN đầu vào — khớp sát biên độ đo thực tế tại các nhà máy trên thế giới.",
+          n2S1P3: "<strong>Phát hiện Số học Quan trọng (Độ cứng tiêu thụ oxy tại bể thiếu khí R1):</strong> Khi chạy bộ quan sát trực tuyến ở 28 °C, sơ đồ RK2 hiện bị dao động giả tại bể thiếu khí R1 (S<sub>O,1</sub> nhảy lên 1,75 mg/L so với thực tế 0,014 mg/L) vì đạo hàm Jacobian tiêu thụ oxy Monod dị dưỡng đạt J<sub>O,R1</sub> ≈ −18.800 ngày⁻¹. Chuyển sang nhân Numba Crank-Nicolson-Patankar 10 trạng thái ổn định tuyệt đối và bảo toàn tính dương (6 chất tan + 4 sinh khối hạt [X<sub>S</sub>, X<sub>BH</sub>, X<sub>BA</sub>, X<sub>ND</sub>] + độ trễ hoàn lưu RAS 1 bậc) đã triệt tiêu hoàn toàn dao động (max R1 DO = 0,0064 mg/L) và tăng tốc vòng tối ưu MHE hơn 150× (~10,5 ms/giờ trên CPU thường).",
+          n2S2Title: "2. Thí nghiệm 2.2: Theo dõi sốc độc nhân quả & Cảnh báo sớm +10 giờ",
+          n2S2P1: "Khi dòng xả trộm xi mạ, phenol hay dung môi công nghiệp lọt vào trạm nhiệt đới, vi sinh nitrat hóa bị tê liệt đột ngột trong khi máy thổi khí vẫn cấp khí đều — khiến nồng độ DO tại cụm R3→R4→R5 tăng bất thường nhiều giờ trước khi khối Amoni cao kịp đi qua bể lắng ra cửa xả. Mạng AI thuần dữ liệu huấn luyện lúc trạm khỏe sẽ hiểu nhầm DO cao là &ldquo;nước sạch&rdquo; và dự báo Amoni tụt thấp đúng lúc đang vỡ xả thải! Bộ quan sát nhân quả Inverse-PINN-MHE tối ưu ngược trên cửa sổ trượt 6 giờ mỗi tiếng một lần (tuyệt đối không nhìn trước tương lai, 0 máy đo NH₄⁺ hay độc tố, chạy khởi động 24h, lọc trễ cảnh báo 1,0 giờ tại ngưỡng α̂ &lt; 0,78).",
+          n22TabFull: "Đủ SCADA (5 Kịch bản, 28 °C)",
+          n22TabMin: "Minimal SCADA (0 Cảm biến đầu vào)",
+          fig4Cap: "<strong>Hình 4.</strong> Theo dõi sốc độc trực tuyến nhân quả tại 28 °C (nhiễu DO σ = 0,05 mg/L, 0 cảm biến NH₄⁺/độc tố). (a) Sốc cấp 18h (−70% μ<sub>A</sub>): BB-MLP (RMSE 5,35) và Fixed-PINN (5,83) bỏ lọt hoàn toàn đỉnh Amoni, trong khi Inverse-PINN-MHE bám sát S<sub>NH,5</sub> ở 0,94 mg/L (r = 0,991) và phát cảnh báo sớm +10,0 giờ trước khi đầu ra vượt 4,0 mg/L. (b) Phục hồi α<sub>tox</sub>(t) chưa đo (MAE 0,018–0,022). (c) Sốc kéo dài 48h (−87% lỗi). (d) Đối chiếu 5 kịch bản &amp; thử nghiệm Minimal-SCADA (nhấn để phóng to 300 DPI).",
+          n2S3Title: "3. Thí nghiệm 2.3: Cách ly lỗi đa vùng (Bám bẩn DO vs. Sốc độc) & Ranh giới quan sát",
+          n2S3P1: "Ngoài thực tế, khi thấy chỉ số DO tăng bất thường, kỹ sư vận hành đứng trước quyết định sống còn: đầu dò DO chỉ bị bám bẩn (rửa đầu dò) hay trạm đang dính sốc độc sinh học (phải xả chuyển hướng sang bể sự cố)? Trên bộ kiểm chuẩn cân bằng 24 ca chia 4 lớp (Bình thường/Mưa/Bão, Trôi 1 đầu dò R3/R4/R5, Sốc độc −35% đến −80%, và Lỗi kép vừa Sốc độc vừa Trôi đầu dò), bộ chọn giả thuyết vật lý chấm điểm đồng thời 6 mô hình cơ chế (H₀, H<sub>drift,3..5</sub>, H<sub>tox</sub>, H<sub>both</sub>).",
+          n23Tab4c: "Bộ chuẩn 24 ca · 4 Lớp lỗi",
+          n23TabCm: "Thử thách 3 đầu dò trôi đồng thời (6 ca)",
+          fig5Cap: "<strong>Hình 5.</strong> (a, b) Bổ sung duy nhất 1 kênh độ kiềm/pH giá rẻ tại bể R5 nâng độ chính xác phân loại 4 lớp từ 79,2% (19/24) lên 91,7% (22/24, Macro-F1 0,919) và định vị đúng 100% (12/12) đầu dò hỏng. (c) Khôi phục độ lệch trôi DO (MAE 0,124 mg/L), phơi bày rõ hiệu ứng kẹp mốc 0 mg/L khi bể R5 trôi âm (cột cam). (d) Ngay cả khi cả 3 đầu dò DO cùng trôi dốc đúng thời điểm Ngày 9,0 như cú sốc độc, bất đối xứng OUR đa bể kết hợp khóa hóa lượng độ kiềm (ΔAlk = 0,00 so với +0,49–0,85 mol/m³ nếu là sốc độc thật) tách chính xác 6/6 tình huống.",
+          n2S4Title: "4. Thí nghiệm 2.4: Tự kiểm toán Carbon Báo cáo #01 & Điều khiển sục khí giảm N₂O",
+          n2S4P1: "Tự kiểm toán lại các bộ điều khiển của Báo cáo #01 trong mô hình 160-ODE BSM1-Tropical-GHG đã hé lộ một cảnh báo kỹ thuật cực kỳ giá trị. Ở mùa khô nhiệt đới 28 °C, cấu hình tiết kiệm điện nhất của Báo cáo #01 (Tapered Ultra-Eco) giảm −30,5% điện thổi khí so với PI-DO2.0 (3.274 so với 4.713 kWh/ngày) với 0,0% vi phạm NH₄⁺ và TN — nhưng việc hạ sàn DO bể R3/R4 xuống 0,65 mg/L làm vi sinh NOB hụt oxy mạnh hơn AOB, tích tụ nitrit và kích nổ phát thải N₂O tăng +28,0% (21,78 → 27,88 kg N/ngày). Do 1 kg N₂O-N tương đương 429 kg CO₂e (GWP₁₀₀ = 273), phát thải trực tiếp Scope 1 chiếm tới 70%–94% tổng dấu chân carbon — khiến Ultra-Eco làm tổng CO₂e TỆ HƠN +22,3% (+2.326 kg/ngày) trên lưới điện sạch EU và vẫn TỆ HƠN +12,9% (+1.665 kg/ngày) ngay cả trên lưới điện nhiều nhiệt điện than của Việt Nam!",
+          n2S4P2: "Ngược lại, nâng sàn DO chống N₂O ở cụm đầu R3/R4 (2,35–2,85 mg/L) đồng thời giữ chặt trần khử oxy ở bể cuối R5 (≤ 1,35 mg/L để bảo vệ enzyme khử N₂O bể thiếu khí R1 khỏi oxy hoàn lưu qua dòng Q<sub>a</sub>) chặn đứng cả hai nhánh phát thải cùng lúc — áp đảo hoàn toàn PI-DO2.0 về cả điện năng, chuẩn xả thải, N₂O lẫn tổng CO₂e trên cả 3 lưới điện ở 28 °C, đồng thời cắt giảm −36,9% đến −43,0% N₂O ở 15 °C và giảm vi phạm Amoni từ 58,0% xuống 23,8%.",
+          n2Reg28: "Nhiệt đới 28 °C (Khô)",
+          n2Reg15: "Ôn đới 15 °C (Khô)",
+          n2GridVn: "Việt Nam (0,659)",
+          n2GridUs: "Mỹ TB (0,380)",
+          n2GridEu: "EU Sạch (0,200)",
+          n2SliderLabel: "Sàn DO chống N₂O bể R3/R4 (bể R5 kẹp ≤ 1,35 mg/L)",
+          fig6Cap: "<strong>Hình 6.</strong> Đánh giá phát thải khí nhà kính vòng kín 160-ODE (Ngày 7–14, GWP₁₀₀ = 273). (a) Ở 28 °C, Note #01 Ultra-Eco tiết kiệm 30,5% điện nhưng đẩy tổng CO₂e tăng +12,9% trên lưới VN (+22,3% EU) do N₂O vọt +28%; Note #02 Carbon-Opt giảm đồng thời điện (−7,0%) và tổng CO₂e (−9,5% đến −10,3%). (b) Ở 15 °C, kẹp trần DO bể R5 giảm 43% N₂O và hạ vi phạm S<sub>NH</sub> từ 58% xuống 23,8%. (c) Nâng sàn DO bể R3/R4 kéo tổng CO₂e đi xuống đều trên cả 3 lưới điện. (d) Diễn biến N₂O vòng kín khi sốc độc (nhấn để phóng to).",
+          n2S5Title: "5. Giới hạn Trung thực, Kết quả Âm tính & Rào chắn Triển khai SCADA",
+          n2S5Intro: "Đúng tinh thần Cam kết Liêm chính Khoa học, năm giới hạn thực tế và rào chắn vận hành dưới đây bắt buộc phải đi kèm khi ứng dụng tại nhà máy:",
+          n2Lim1: "<strong>Chỉnh bộ điều khiển chỉ theo kWh điện tiềm ẩn rủi ro carbon nghiêm trọng:</strong> Tối ưu kWh đơn lẻ ở nhiệt độ nhiệt đới 28 °C (Note #01 Ultra-Eco) làm tổng CO₂e tăng +12,9% đến +22,3% vì kích nổ N₂O ở vùng DO thấp. Mọi chiến lược tiết kiệm điện thổi khí cần đồng thời tính tới Scope 1 N₂O.",
+          n2Lim2: "<strong>Báo động giả khi bão cực đoan (Q<sub>in</sub> &gt; 55.000 m³/ngày):</strong> Cả Exp 2.2 (healthy_storm) lẫn Exp 2.3 (N6_storm_w2) đều báo nhầm ức chế độc chất trong đỉnh bão tăng 3× lưu lượng vì tỷ số cô đặc bùn 1 tham số chưa mô tả đủ động học tầng bùn 10 lớp bể lắng Takács. <em>Rào chắn SCADA thực dụng:</em> khóa liên động báo động sốc độc khi lưu lượng vượt ngưỡng bão (Q<sub>in</sub> &lt; 1,8·Q<sub>dry</sub>) hoặc ghép thêm trạng thái tầng bùn 2 lớp.",
+          n2Lim3: "<strong>Hiệu ứng kẹp mốc 0 mg/L khi đầu dò DO bể cuối trôi âm:</strong> Tại bể R5 (DO thực chỉ 0,3–1,2 mg/L), độ lệch âm −0,50 đến −0,60 mg/L bị đầu dò kẹp cứng ở 0,0 mg/L gần nửa ngày, làm độ lệch quan sát bị co về −0,22 mg/L và gây 1 ca phân loại sót lỗi kép (C6_sh60_R5m05).",
+          n2Lim4: "<strong>Riêng sục khí không thể cứu sinh khối đã bị ngộ độc −70%:</strong> Trong thử nghiệm sốc độc 28 °C (Exp 2.4), kể cả thổi tối đa 3,6 mg/L ở cả 3 bể (Note #01 Uniform) cũng chỉ giảm vi phạm S<sub>NH</sub> từ 9,5% xuống 6,2% mà tốn thêm nhiều khí nhà kính. Giá trị lớn nhất của cảnh báo sớm +10,0 giờ ở Exp 2.2 là giành thời gian xả chuyển hướng nước thải độc sang bể sự cố hoặc kích hoạt phương án bổ sung bùn/hóa chất.",
+          n2Lim5: "<strong>Hệ số động học N₂O cần hiệu chuẩn đo khí thải thực địa:</strong> Dù mô hình 2 nhánh N₂O sử dụng hằng số chuẩn từ tạp chí uy tín (cho hệ số phát thải thực tế 1,0%–2,9% TKN), mỗi nhà máy thực có hệ vi sinh và hệ số α đĩa thổi khí khác nhau; cần đo kiểm đối chứng khí thoát bề mặt (off-gas hood) trước khi tính toán tín chỉ carbon.",
+          n2S6Title: "6. Dữ liệu Kiểm toán Gốc & Tài liệu Tham khảo (Xác thực qua OpenAlex)",
+          n2S6P1: "Mọi bảng số liệu, biểu đồ và đường biên Carbon theo lưới điện trong Báo cáo #02 đều lấy nguyên bản từ 3 tệp JSON thực nghiệm gốc dưới đây:",
+          n2RefsHeading: "Tài liệu tham khảo khoa học chính (Xác thực DOI qua OpenAlex)",
+          n22: {
+            full: {
+              cap: "Bảng 3A. Thí nghiệm 2.2: Theo dõi sốc độc nhân quả tại 28 °C (σ_DO = 0,05 mg/L, 0 máy đo NH₄/độc tố)",
+              cols: ["Kịch bản (28 °C)", "Ridge", "BB-MLP (r)", "Fixed-PINN", "MHE-OUR", "Inverse-PINN-MHE (r)", "α_tox MAE", "Cảnh báo sớm"],
+              takeaway: "Inverse-PINN-MHE giảm 82%–88% sai số Amoni lúc sốc so với BB-MLP/Fixed-PINN, khôi phục α_tox sai số chỉ 0,018–0,029 trong ~10,5 ms/giờ trên CPU, phát cảnh báo sớm +10,0 giờ (Sốc A) và +9,25 giờ (Sốc B) với 0 báo động giả ở mùa khô khỏe. Bộ lọc OUR cổ điển dính báo động giả sớm từ Ngày 8,20; *bão khỏe cần khóa liên động Q > 1,8·Q_dry."
+            },
+            minimal: {
+              cap: "Bảng 3B. Thử nghiệm Minimal-SCADA trên Sốc cấp A (−70% μ_A): Cắt bỏ 100% cảm biến COD/NH₄ đầu vào",
+              cols: ["Cấu hình SCADA", "RMSE S_NH lúc sốc", "RMSE Ngày 8–14", "α_tox MAE", "Cảnh báo sớm"],
+              takeaway: "Ngay cả khi bỏ sạch toàn bộ cảm biến chất lượng đầu vào (gán biên hằng số), Inverse-PINN-MHE vẫn theo dõi sát mức ngộ độc (α MAE 0,074–0,080), thắng BB-MLP/Fixed-PINN đủ SCADA (3,55 so với 5,35–5,83 mg/L) và giữ nguyên thời gian cảnh báo sớm +9,0 giờ!"
+            }
+          },
+          n23: {
+            fourclass: {
+              cap: "Bảng 4A. Thí nghiệm 2.3: Phân loại 4 lớp lỗi đa vùng trên 24 ca (Bình thường/Bão, Trôi DO, Sốc độc, Lỗi kép)",
+              cols: ["Cấu hình cảm biến", "Chính xác 4 lớp", "Macro-F1", "Báo nhầm (FPR)", "Định vị đầu dò", "Sai số trôi", "Các ca nhầm trung thực"],
+              takeaway: "Riêng vật lý đa vùng DO đã định vị chuẩn 100% (12/12) đầu dò hỏng với sai số độ lệch 0,124 mg/L; thêm duy nhất 1 cảm biến Kiềm/pH giá rẻ tại R5 đẩy độ chính xác 4 lớp từ 79,2% lên 91,7% (22/24), chỉ còn 2 ca biên (bão N6 và trôi âm kẹp 0 mg/L ở R5)."
+            },
+            common: {
+              cap: "Bảng 4B. Thử thách 3 đầu dò DO trôi đồng thời vs. Sốc độc sinh học (6 ca đối kháng)",
+              cols: ["Tình huống kiểm thử", "Nhãn thực", "Chỉ DO (ΔBIC)", "DO + Kiềm R5 (ΔBIC)", "ΔAlk đo vs. dự báo độc"],
+              takeaway: "Ngay cả khi cả 3 đầu dò DO cùng trôi dốc đúng thời điểm Ngày 9,0 như cú sốc độc, bất đối xứng OUR theo từng bể và theo chu kỳ ngày-đêm tách chuẩn 6/6 ca — và độ kiềm R5 tạo khóa hóa lượng trực giao (0,00 so với +0,49–0,85 mol/m³ nếu là sốc độc thật)."
+            }
+          },
+          n2CarbonLabels: {
+            ae: "Điện năng sục khí (AE)", n2o: "Lượng N₂O thổi tách khí", s1: "Phát thải Scope 1 (N₂O)", s2: "Phát thải Scope 2 (Điện lưới)",
+            tot: "Tổng phát thải ròng (Scope 1+2)", vsPi: "Chênh lệch CO₂e vs. PI-DO2.0", vsEco: "Chênh lệch CO₂e vs. Note #01 Ultra-Eco",
+            viol: "Vi phạm đầu ra S_NH / TN",
+            axX: "Điện sục khí AE (kWh/ngày) [Sàn DO R3/R4 0,65→3,00]", axY: "Tổng CO₂e ròng (tấn/ngày) ← thấp hơn tốt hơn"
+          },
           metaSeries: "WaterTech Open Research · Báo cáo Khoa học #01",
           metaDate: "Công bố ngày 01/01/2027",
           metaDomain: "Kỹ thuật Xử lý Nước thải & Học máy Khoa học",
@@ -1260,9 +1775,61 @@
 
       let curSiteLang = "en";
       let curPaperLang = "en";
+      let curNote = "02";
       let curRegime = "sparse";
       let curWeather = "dry";
       let curSliderIdx = 5;
+      let curN22Tab = "full";
+      let curN23Tab = "fourclass";
+      let curN2Regime = "trop28_dry";
+      let curN2Grid = "vn";
+      let curN2SliderIdx = 5;
+
+      function detectInitialNote() {
+        const q = (new URLSearchParams(location.search).get("note") || "").toLowerCase();
+        if (q === "1" || q === "01" || q === "note01") return "01";
+        if (q === "2" || q === "02" || q === "note02") return "02";
+        const h = (location.hash || "").toLowerCase();
+        if (h && !h.startsWith("#n2-") && (h.startsWith("#sec-") || h === "#abstract")) return "01";
+        return "02";
+      }
+
+      function switchNote(noteId, opts) {
+        const target = noteId === "01" ? "01" : "02";
+        curNote = target;
+        const p01 = document.getElementById("note-panel-01");
+        const p02 = document.getElementById("note-panel-02");
+        const toc01 = document.getElementById("toc-list-01");
+        const toc02 = document.getElementById("toc-list-02");
+        if (p01) {
+          if (target === "01") p01.removeAttribute("hidden");
+          else p01.setAttribute("hidden", "until-found");
+        }
+        if (p02) {
+          if (target === "02") p02.removeAttribute("hidden");
+          else p02.setAttribute("hidden", "until-found");
+        }
+        if (toc01) toc01.hidden = target !== "01";
+        if (toc02) toc02.hidden = target !== "02";
+
+        document.querySelectorAll("[data-switch-note]").forEach((btn) => {
+          const isCur = btn.getAttribute("data-switch-note") === target;
+          if (isCur) btn.setAttribute("aria-current", "page");
+          else btn.removeAttribute("aria-current");
+        });
+
+        if (opts && opts.updateUrl) {
+          try {
+            const url = new URL(location.href);
+            url.searchParams.set("note", target);
+            url.hash = "";
+            history.replaceState(null, "", url.pathname + url.search);
+          } catch (_) {}
+        }
+        if (opts && opts.scrollTop) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
 
       function detectInitialLang() {
         const q = (new URLSearchParams(location.search).get("lang") || "").toLowerCase();
@@ -1289,20 +1856,24 @@
           if (dict[k] !== undefined) el.innerHTML = dict[k];
         });
 
-        const fb = document.getElementById("lang-fallback-note");
-        if (fb) {
+        ["lang-fallback-note", "n2-lang-fallback-note"].forEach((id) => {
+          const fb = document.getElementById(id);
+          if (!fb) return;
           if (curSiteLang !== "en" && curSiteLang !== "vi") {
             fb.textContent = dict.fallbackNote;
             fb.hidden = false;
           } else {
             fb.hidden = true;
           }
-        }
+        });
 
         const btnEn = document.getElementById("art-lang-en");
         const btnVi = document.getElementById("art-lang-vi");
         if (btnEn) btnEn.setAttribute("aria-pressed", String(curPaperLang === "en"));
         if (btnVi) btnVi.setAttribute("aria-pressed", String(curPaperLang === "vi"));
+        document.querySelectorAll(".art-lang-btn[data-art-lang]").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b.getAttribute("data-art-lang") === curPaperLang));
+        });
 
         document.querySelectorAll(".lang-btn[data-set-lang]").forEach((b) => {
           b.classList.toggle("active", b.getAttribute("data-set-lang") === curSiteLang);
@@ -1310,6 +1881,139 @@
 
         renderExp1Table();
         renderPareto();
+        renderN22Table();
+        renderN23Table();
+        renderN2CarbonPareto();
+      }
+
+      function renderN22Table() {
+        const dict = I18N[curPaperLang].n22[curN22Tab];
+        const rows = DATA_N2.exp22[curN22Tab];
+        const tbl = document.getElementById("n22-table");
+        if (!tbl || !dict || !rows) return;
+        document.getElementById("cap-n22").textContent = dict.cap;
+        tbl.querySelector("thead").innerHTML = "<tr>" + dict.cols.map((c) => `<th>${c}</th>`).join("") + "</tr>";
+        const keyOrder = curN22Tab === "full"
+          ? ["row", "ridge", "bb", "fix", "our", "inv", "amae", "lead"]
+          : ["row", "snhShock", "snhAll", "amae", "lead"];
+        tbl.querySelector("tbody").innerHTML = rows.map((r) => {
+          const cells = keyOrder.map((k, idx) => {
+            const val = (curPaperLang === "vi" && r[k + "Vi"]) ? r[k + "Vi"] : r[k];
+            if (idx === 0) return `<th>${val}</th>`;
+            let cls = "";
+            if ((k === "inv" || k === "amae" || k === "lead") && r.hl) cls = ' class="cell-good"';
+            else if (r.warn && k === "lead") cls = ' class="cell-warn"';
+            else if (curN22Tab === "full" && k === "our" && (String(val).includes("FA") || parseFloat(val) > 9)) cls = ' class="cell-bad"';
+            return `<td data-label="${dict.cols[idx]}"${cls}>${val}</td>`;
+          }).join("");
+          return `<tr${r.hl ? ' class="row-highlight"' : ""}>${cells}</tr>`;
+        }).join("");
+        document.getElementById("n22-takeaway").textContent = dict.takeaway;
+      }
+
+      function renderN23Table() {
+        const dict = I18N[curPaperLang].n23[curN23Tab];
+        const rows = DATA_N2.exp23[curN23Tab];
+        const tbl = document.getElementById("n23-table");
+        if (!tbl || !dict || !rows) return;
+        document.getElementById("cap-n23").textContent = dict.cap;
+        tbl.querySelector("thead").innerHTML = "<tr>" + dict.cols.map((c) => `<th>${c}</th>`).join("") + "</tr>";
+        const keyOrder = curN23Tab === "fourclass"
+          ? ["row", "acc", "f1", "fpr", "loc", "mae", "misses"]
+          : ["row", "trueC", "doWin", "alkWin", "alkShift"];
+        tbl.querySelector("tbody").innerHTML = rows.map((r) => {
+          const cells = keyOrder.map((k, idx) => {
+            const val = (curPaperLang === "vi" && r[k + "Vi"]) ? r[k + "Vi"] : r[k];
+            if (idx === 0) return `<th>${val}</th>`;
+            let cls = "";
+            if (String(val).includes("★") || k === "alkShift") cls = ' class="cell-good"';
+            return `<td data-label="${dict.cols[idx]}"${cls}>${val}</td>`;
+          }).join("");
+          return `<tr${r.hl ? ' class="row-highlight"' : ""}>${cells}</tr>`;
+        }).join("");
+        document.getElementById("n23-takeaway").textContent = dict.takeaway;
+      }
+
+      function renderN2CarbonPareto() {
+        const reg = DATA_N2.exp24[curN2Regime];
+        const gMeta = DATA_N2.exp24.grids[curN2Grid];
+        const L = I18N[curPaperLang].n2CarbonLabels;
+        const slider = document.getElementById("n2-carbon-slider");
+        if (!reg || !slider) return;
+        const pt = reg.sweep[curN2SliderIdx] || reg.sweep[5];
+        document.getElementById("n2-carbon-point-name").textContent = `DO ≥ ${pt.fl.toFixed(2)} mg/L`;
+
+        const totPt = pt[curN2Grid];
+        const totPi = reg.pi[curN2Grid];
+        const totEco = reg.eco[curN2Grid];
+        const s2Pt = totPt - pt.s1;
+        const dPi = totPt - totPi;
+        const dPiPct = (100 * dPi / totPi).toFixed(1);
+        const dEco = totPt - totEco;
+        const dEcoPct = (100 * dEco / totEco).toFixed(1);
+        const unitAe = curPaperLang === "vi" ? "kWh/ngày" : "kWh/d";
+        const unitKg = curPaperLang === "vi" ? "kg CO₂e/ngày" : "kg CO₂e/d";
+
+        document.getElementById("n2-carbon-readout").innerHTML = `
+          <div class="readout-row"><span>${L.ae}</span><strong>${pt.AE.toFixed(1)} ${unitAe}</strong></div>
+          <div class="readout-row"><span>${L.n2o}</span><strong>${pt.n2o.toFixed(2)} kg N/d (${pt.ef.toFixed(2)}% TKN)</strong></div>
+          <div class="readout-row"><span>${L.s1}</span><strong>${pt.s1.toLocaleString()} ${unitKg} (${(100 * pt.s1 / totPt).toFixed(1)}%)</strong></div>
+          <div class="readout-row"><span>${L.s2}</span><strong>${s2Pt.toLocaleString()} ${unitKg}</strong></div>
+          <div class="readout-row"><span>${L.tot}</span><strong class="cell-good">${totPt.toLocaleString()} ${unitKg}</strong></div>
+          <div class="readout-row"><span>${L.vsPi}</span><strong class="${dPi <= 0 ? "cell-good" : "cell-bad"}">${dPi > 0 ? "+" : ""}${dPi.toLocaleString()} (${dPi > 0 ? "+" : ""}${dPiPct}%)</strong></div>
+          <div class="readout-row"><span>${L.vsEco}</span><strong class="${dEco <= 0 ? "cell-good" : "cell-warn"}">${dEco > 0 ? "+" : ""}${dEco.toLocaleString()} (${dEco > 0 ? "+" : ""}${dEcoPct}%)</strong></div>
+          <div class="readout-row"><span>${L.viol}</span><strong>${pt.snhV.toFixed(1)}% / ${pt.tnV.toFixed(1)}%</strong></div>
+        `;
+
+        const svg = document.getElementById("n2-carbon-svg");
+        const pad = { l: 56, r: 22, t: 24, b: 44 };
+        const W = 480, H = 280;
+        const allAE = reg.sweep.map((p) => p.AE).concat([reg.pi.AE, reg.eco.AE]);
+        const allT = reg.sweep.map((p) => p[curN2Grid] / 1000).concat([totPi / 1000, totEco / 1000]);
+        const minAE = Math.floor((Math.min(...allAE) - 120) / 100) * 100;
+        const maxAE = Math.ceil((Math.max(...allAE) + 120) / 100) * 100;
+        const minT = Math.floor((Math.min(...allT) - 0.5) * 2) / 2;
+        const maxT = Math.ceil((Math.max(...allT) + 0.6) * 2) / 2;
+        const sx = (v) => pad.l + ((v - minAE) / (maxAE - minAE)) * (W - pad.l - pad.r);
+        const sy = (v) => H - pad.b - ((v - minT) / (maxT - minT)) * (H - pad.t - pad.b);
+
+        let grid = "";
+        for (let ae = minAE + 200; ae < maxAE; ae += 300) {
+          const x = sx(ae);
+          grid += `<line x1="${x}" y1="${pad.t}" x2="${x}" y2="${H - pad.b}" stroke="var(--border)" stroke-dasharray="3 3" />`;
+          grid += `<text x="${x}" y="${H - pad.b + 16}" text-anchor="middle" font-size="10" fill="var(--dim)">${ae}</text>`;
+        }
+        const tStep = (maxT - minT) > 4 ? 1.0 : 0.5;
+        for (let tv = minT; tv <= maxT + 0.01; tv += tStep) {
+          const y = sy(tv);
+          grid += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="var(--border)" stroke-dasharray="3 3" />`;
+          grid += `<text x="${pad.l - 8}" y="${y + 3}" text-anchor="end" font-size="10" fill="var(--dim)">${tv.toFixed(1)}t</text>`;
+        }
+
+        const polyPts = reg.sweep.map((p) => `${sx(p.AE).toFixed(1)},${sy(p[curN2Grid] / 1000).toFixed(1)}`).join(" ");
+        const dots = reg.sweep.map((p, idx) => {
+          const active = idx === curN2SliderIdx;
+          return `<circle cx="${sx(p.AE).toFixed(1)}" cy="${sy(p[curN2Grid] / 1000).toFixed(1)}" r="${active ? 7 : 4.2}" fill="${active ? "var(--emerald)" : "var(--accent)"}" stroke="var(--surface)" stroke-width="${active ? 2.5 : 1.2}" />`;
+        }).join("");
+
+        const piX = sx(reg.pi.AE), piY = sy(totPi / 1000);
+        const ecoX = sx(reg.eco.AE), ecoY = sy(totEco / 1000);
+        const gTitle = curPaperLang === "vi" ? gMeta.labelVi : gMeta.labelEn;
+
+        svg.innerHTML = `
+          ${grid}
+          <line x1="${pad.l}" y1="${H - pad.b}" x2="${W - pad.r}" y2="${H - pad.b}" stroke="var(--border-hi)" />
+          <line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H - pad.b}" stroke="var(--border-hi)" />
+          <polyline fill="none" stroke="var(--accent)" stroke-width="2.4" points="${polyPts}" />
+          ${dots}
+          <polygon points="${piX},${piY - 7} ${piX + 7},${piY + 6} ${piX - 7},${piY + 6}" fill="var(--amber)" />
+          <text x="${Math.min(W - pad.r - 4, piX)}" y="${Math.max(pad.t + 10, piY - 10)}" text-anchor="end" font-size="10" font-weight="700" fill="var(--amber)">PI-DO2.0 (${(totPi / 1000).toFixed(2)}t)</text>
+          <rect x="${ecoX - 5}" y="${ecoY - 5}" width="10" height="10" fill="var(--danger)" />
+          <text x="${ecoX + 9}" y="${ecoY + 4}" font-size="10" font-weight="700" fill="var(--danger)">N1 Ultra-Eco (${(totEco / 1000).toFixed(2)}t)</text>
+          <text x="${pad.l + 4}" y="${pad.t - 8}" font-size="10" font-weight="600" fill="var(--muted)">${gTitle}</text>
+          <text x="${(pad.l + W - pad.r) / 2}" y="${H - 8}" text-anchor="middle" font-size="10" fill="var(--muted)">${L.axX}</text>
+          <text x="14" y="${(pad.t + H - pad.b) / 2}" text-anchor="middle" font-size="10" fill="var(--muted)" transform="rotate(-90 14 ${(pad.t + H - pad.b) / 2})">${L.axY}</text>
+        `;
       }
 
       function renderExp1Table() {
@@ -1550,6 +2254,76 @@
         });
       }
 
+      // Wire Note #01 <-> Note #02 switcher & find-in-page beforematch sync
+      document.querySelectorAll("[data-switch-note]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          switchNote(btn.getAttribute("data-switch-note"), { updateUrl: true, scrollTop: true });
+          const td = document.getElementById("toc-details");
+          if (td && window.innerWidth <= 980) td.open = false;
+        });
+      });
+      const panel01 = document.getElementById("note-panel-01");
+      const panel02 = document.getElementById("note-panel-02");
+      if (panel01) panel01.addEventListener("beforematch", () => switchNote("01", { updateUrl: true }));
+      if (panel02) panel02.addEventListener("beforematch", () => switchNote("02", { updateUrl: true }));
+
+      // Wire Note #02 interactive tables & Carbon-Grid Pareto workbench
+      const n22Tabs = document.getElementById("n2-exp22-tabs");
+      if (n22Tabs) {
+        n22Tabs.addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-n22]");
+          if (!btn) return;
+          curN22Tab = btn.getAttribute("data-n22");
+          n22Tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          renderN22Table();
+        });
+      }
+      const n23Tabs = document.getElementById("n2-exp23-tabs");
+      if (n23Tabs) {
+        n23Tabs.addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-n23]");
+          if (!btn) return;
+          curN23Tab = btn.getAttribute("data-n23");
+          n23Tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          renderN23Table();
+        });
+      }
+      const n2RegTabs = document.getElementById("n2-carbon-regime-tabs");
+      if (n2RegTabs) {
+        n2RegTabs.addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-creg]");
+          if (!btn) return;
+          curN2Regime = btn.getAttribute("data-creg");
+          n2RegTabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          renderN2CarbonPareto();
+        });
+      }
+      const n2GridTabs = document.getElementById("n2-carbon-grid-tabs");
+      if (n2GridTabs) {
+        n2GridTabs.addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-grid]");
+          if (!btn) return;
+          curN2Grid = btn.getAttribute("data-grid");
+          n2GridTabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          renderN2CarbonPareto();
+        });
+      }
+      const n2Slider = document.getElementById("n2-carbon-slider");
+      if (n2Slider) {
+        n2Slider.addEventListener("input", (e) => {
+          curN2SliderIdx = parseInt(e.target.value, 10) || 0;
+          renderN2CarbonPareto();
+        });
+      }
+      document.querySelectorAll(".art-lang-btn[data-art-lang]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const picked = btn.getAttribute("data-art-lang");
+          applyLanguage(picked);
+          window.dispatchEvent(new CustomEvent("watertech:langchange", { detail: { lang: picked } }));
+        });
+      });
+
+      switchNote(detectInitialNote(), { updateUrl: false, scrollTop: false });
       applyLanguage(detectInitialLang());
     })();
   </script>

@@ -1,0 +1,253 @@
+{
+  "meta": {
+    "temp_c": 28.0,
+    "do_noise_std_mg_l": 0.05,
+    "train_window_days": [
+      0.0,
+      8.0
+    ],
+    "observer_burnin_days": [
+      7.0,
+      8.0
+    ],
+    "test_window_days": [
+      8.0,
+      14.0
+    ],
+    "lab_samples_train": 17,
+    "alarm_rule": "Causal mean aerobic alpha_hat < 0.78 sustained for >= 4 consecutive 15-min steps (1.0h debounce) on Test Days 8.0-14.0",
+    "total_elapsed_s": 64.6
+  },
+  "scenarios": {
+    "healthy_dry": {
+      "label": "Healthy Dry (No Shock \u2014 False Alarm Check)",
+      "runtime_s": 1.55,
+      "true_min_alpha_R5": 1.0,
+      "est_min_alpha_R345_invpinn": 0.769,
+      "est_min_alpha_R345_mhe_our": 0.535,
+      "true_max_SNH_R5": 8.069,
+      "true_max_SNH_eff": 6.325,
+      "t_breach_4mgL_day": null,
+      "t_alarm_inverse_pinn_day": null,
+      "t_alarm_mhe_our_day": 8.1979,
+      "lead_time_inverse_pinn_hours": null,
+      "lead_time_mhe_our_hours": null,
+      "false_alarm_inverse_pinn": false,
+      "false_alarm_mhe_our": true,
+      "shock_window_SNH_R5_RMSE": {
+        "Ridge": 0.806,
+        "HistGBR": 1.318,
+        "BB_MLP": 1.21,
+        "Fixed_PINN": 0.669,
+        "MHE_OUR": 1.316,
+        "Inverse_PINN_MHE": 0.552
+      },
+      "all_days_8_14_SNH_R5_RMSE": {
+        "Ridge": 0.807,
+        "HistGBR": 1.293,
+        "BB_MLP": 1.115,
+        "Fixed_PINN": 0.618,
+        "MHE_OUR": 1.319,
+        "Inverse_PINN_MHE": 0.581
+      },
+      "shock_window_SNH_R5_corr": {
+        "BB_MLP": 0.918,
+        "Fixed_PINN": 0.976,
+        "MHE_OUR": 0.943,
+        "Inverse_PINN_MHE": 0.977
+      },
+      "alpha_R345_MAE_shock": {
+        "Fixed_PINN_const1": 0.0,
+        "MHE_OUR": 0.0827,
+        "Inverse_PINN_MHE": 0.041
+      }
+    },
+    "healthy_storm": {
+      "label": "Healthy Storm Surge (No Shock \u2014 False Alarm Check)",
+      "runtime_s": 1.57,
+      "true_min_alpha_R5": 1.0,
+      "est_min_alpha_R345_invpinn": 0.272,
+      "est_min_alpha_R345_mhe_our": 0.147,
+      "true_max_SNH_R5": 9.49,
+      "true_max_SNH_eff": 7.662,
+      "t_breach_4mgL_day": null,
+      "t_alarm_inverse_pinn_day": 8.9062,
+      "t_alarm_mhe_our_day": 8.2188,
+      "lead_time_inverse_pinn_hours": null,
+      "lead_time_mhe_our_hours": null,
+      "false_alarm_inverse_pinn": true,
+      "false_alarm_mhe_our": true,
+      "shock_window_SNH_R5_RMSE": {
+        "Ridge": 1.546,
+        "HistGBR": 2.331,
+        "BB_MLP": 1.62,
+        "Fixed_PINN": 1.46,
+        "MHE_OUR": 2.854,
+        "Inverse_PINN_MHE": 1.61
+      },
+      "all_days_8_14_SNH_R5_RMSE": {
+        "Ridge": 1.451,
+        "HistGBR": 2.181,
+        "BB_MLP": 1.489,
+        "Fixed_PINN": 1.336,
+        "MHE_OUR": 2.653,
+        "Inverse_PINN_MHE": 1.497
+      },
+      "shock_window_SNH_R5_corr": {
+        "BB_MLP": 0.857,
+        "Fixed_PINN": 0.88,
+        "MHE_OUR": 0.853,
+        "Inverse_PINN_MHE": 0.91
+      },
+      "alpha_R345_MAE_shock": {
+        "Fixed_PINN_const1": 0.0,
+        "MHE_OUR": 0.1612,
+        "Inverse_PINN_MHE": 0.1264
+      }
+    },
+    "shock_A_acute": {
+      "label": "Shock A: Acute 18h Industrial Slug (-70% mu_A, Days 9.0-9.75)",
+      "runtime_s": 1.56,
+      "true_min_alpha_R5": 0.332,
+      "est_min_alpha_R345_invpinn": 0.328,
+      "est_min_alpha_R345_mhe_our": 0.08,
+      "true_max_SNH_R5": 13.523,
+      "true_max_SNH_eff": 12.517,
+      "t_breach_4mgL_day": 9.5417,
+      "t_alarm_inverse_pinn_day": 9.125,
+      "t_alarm_mhe_our_day": 8.2188,
+      "lead_time_inverse_pinn_hours": 10.0,
+      "lead_time_mhe_our_hours": 31.75,
+      "false_alarm_inverse_pinn": false,
+      "false_alarm_mhe_our": false,
+      "shock_window_SNH_R5_RMSE": {
+        "Ridge": 5.693,
+        "HistGBR": 6.14,
+        "BB_MLP": 5.348,
+        "Fixed_PINN": 5.831,
+        "MHE_OUR": 12.047,
+        "Inverse_PINN_MHE": 0.939
+      },
+      "all_days_8_14_SNH_R5_RMSE": {
+        "Ridge": 3.542,
+        "HistGBR": 3.891,
+        "BB_MLP": 3.355,
+        "Fixed_PINN": 3.603,
+        "MHE_OUR": 7.443,
+        "Inverse_PINN_MHE": 0.712
+      },
+      "shock_window_SNH_R5_corr": {
+        "BB_MLP": 0.322,
+        "Fixed_PINN": 0.446,
+        "MHE_OUR": 0.656,
+        "Inverse_PINN_MHE": 0.991
+      },
+      "alpha_R345_MAE_shock": {
+        "Fixed_PINN_const1": 0.2966,
+        "MHE_OUR": 0.2017,
+        "Inverse_PINN_MHE": 0.0216
+      }
+    },
+    "shock_B_chronic": {
+      "label": "Shock B: Sustained 48h Plating/Phenol Discharge (-60% mu_A, Days 9.0-11.0)",
+      "runtime_s": 1.4,
+      "true_min_alpha_R5": 0.411,
+      "est_min_alpha_R345_invpinn": 0.405,
+      "est_min_alpha_R345_mhe_our": 0.08,
+      "true_max_SNH_R5": 15.86,
+      "true_max_SNH_eff": 14.921,
+      "t_breach_4mgL_day": 9.5521,
+      "t_alarm_inverse_pinn_day": 9.1667,
+      "t_alarm_mhe_our_day": 8.2188,
+      "lead_time_inverse_pinn_hours": 9.25,
+      "lead_time_mhe_our_hours": 32.0,
+      "false_alarm_inverse_pinn": false,
+      "false_alarm_mhe_our": false,
+      "shock_window_SNH_R5_RMSE": {
+        "Ridge": 7.445,
+        "HistGBR": 7.765,
+        "BB_MLP": 7.025,
+        "Fixed_PINN": 7.512,
+        "MHE_OUR": 9.524,
+        "Inverse_PINN_MHE": 0.906
+      },
+      "all_days_8_14_SNH_R5_RMSE": {
+        "Ridge": 5.504,
+        "HistGBR": 5.764,
+        "BB_MLP": 5.197,
+        "Fixed_PINN": 5.543,
+        "MHE_OUR": 7.067,
+        "Inverse_PINN_MHE": 0.794
+      },
+      "shock_window_SNH_R5_corr": {
+        "BB_MLP": 0.31,
+        "Fixed_PINN": 0.438,
+        "MHE_OUR": 0.77,
+        "Inverse_PINN_MHE": 0.984
+      },
+      "alpha_R345_MAE_shock": {
+        "Fixed_PINN_const1": 0.391,
+        "MHE_OUR": 0.1402,
+        "Inverse_PINN_MHE": 0.0183
+      }
+    },
+    "shock_C_mild": {
+      "label": "Shock C: Mild 24h Inhibition (-35% mu_A, Days 9.0-10.0)",
+      "runtime_s": 1.49,
+      "true_min_alpha_R5": 0.669,
+      "est_min_alpha_R345_invpinn": 0.642,
+      "est_min_alpha_R345_mhe_our": 0.59,
+      "true_max_SNH_R5": 9.185,
+      "true_max_SNH_eff": 7.516,
+      "t_breach_4mgL_day": 9.5625,
+      "t_alarm_inverse_pinn_day": 9.4583,
+      "t_alarm_mhe_our_day": 8.2083,
+      "lead_time_inverse_pinn_hours": 2.5,
+      "lead_time_mhe_our_hours": 32.5,
+      "false_alarm_inverse_pinn": false,
+      "false_alarm_mhe_our": false,
+      "shock_window_SNH_R5_RMSE": {
+        "Ridge": 1.824,
+        "HistGBR": 2.702,
+        "BB_MLP": 1.657,
+        "Fixed_PINN": 2.233,
+        "MHE_OUR": 1.397,
+        "Inverse_PINN_MHE": 0.649
+      },
+      "all_days_8_14_SNH_R5_RMSE": {
+        "Ridge": 1.274,
+        "HistGBR": 1.913,
+        "BB_MLP": 1.253,
+        "Fixed_PINN": 1.43,
+        "MHE_OUR": 1.257,
+        "Inverse_PINN_MHE": 0.59
+      },
+      "shock_window_SNH_R5_corr": {
+        "BB_MLP": 0.773,
+        "Fixed_PINN": 0.817,
+        "MHE_OUR": 0.962,
+        "Inverse_PINN_MHE": 0.983
+      },
+      "alpha_R345_MAE_shock": {
+        "Fixed_PINN_const1": 0.1543,
+        "MHE_OUR": 0.0836,
+        "Inverse_PINN_MHE": 0.0295
+      }
+    }
+  },
+  "minimal_scada_shock_A": {
+    "note": "ZERO influent COD/NH4 sensors; constant mean dry influent boundary assumed.",
+    "DO_only": {
+      "shock_SNH_R5_RMSE": 3.714,
+      "all_SNH_R5_RMSE": 2.592,
+      "alpha_R345_MAE_shock": 0.0795,
+      "lead_time_hours": 9.0
+    },
+    "DO_plus_R5_Alkalinity": {
+      "shock_SNH_R5_RMSE": 3.551,
+      "all_SNH_R5_RMSE": 2.504,
+      "alpha_R345_MAE_shock": 0.0742,
+      "lead_time_hours": 9.0
+    }
+  }
+}
