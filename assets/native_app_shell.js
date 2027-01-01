@@ -319,32 +319,32 @@
       vi: {
         pill: "🔬 Học viên Cao học / NCS",
         title: "Không gian Nghiên cứu & Công nghệ Nâng cao",
-        sub: "Báo cáo Nghiên cứu Mở (#01–#03: Kim loại nặng GeoChem-Tobit, Sốc độc N₂O & PINN-ASM1), MBR, UF-RO-AOP & Deep RAG."
+        sub: "Báo cáo Nghiên cứu Mở (#01–#04: Nghẹt màng MBR PI-MBR, Kim loại nặng GeoChem-Tobit, Sốc độc N₂O & PINN-ASM1), UF-RO-AOP & Deep RAG."
       },
       en: {
         pill: "🔬 MSc / PhD",
         title: "Advanced Kinetics & Research Workspace",
-        sub: "Open Research Notes (#01–#03: GeoChem-Tobit River Metals, Tropical N₂O & PINN-ASM1), MBR, UF-RO-AOP & Deep RAG."
+        sub: "Open Research Notes (#01–#04: PI-MBR Membrane Fouling, GeoChem-Tobit River Metals, Tropical N₂O & PINN-ASM1), UF-RO-AOP & Deep RAG."
       },
       es: {
         pill: "🔬 MSc / PhD",
         title: "Investigación y Cinética Avanzada",
-        sub: "Notas de Investigación Abierta (PINN-ASM1 y BSM1), membranas MBR, UF-RO-AOP, UASB y Deep RAG."
+        sub: "Notas de Investigación Abierta (#01–#04: Ensuciamiento MBR, Metales GeoChem-Tobit, N₂O y PINN-ASM1), UF-RO-AOP y Deep RAG."
       },
       ja: {
         pill: "🔬 修士・博士研究",
         title: "高度反応動力学・研究ワークスペース",
-        sub: "オープン研究ノート（PINN-ASM1・BSM1）、MBR膜、UF-RO-AOP、UASBおよびDeep RAGに特化。"
+        sub: "オープン研究ノート（#01–#04：PI-MBR膜ファウリング・重金属・N₂O・PINN-ASM1）、UF-RO-AOPおよびDeep RAGに特化。"
       },
       zh: {
         pill: "🔬 硕博科研",
         title: "高级动力学与科研空间",
-        sub: "开放科研报告（PINN-ASM1 与 BSM1）、膜污染、UF-RO-AOP 再生水、UASB 与 Deep RAG 文献溯源。"
+        sub: "开放科研报告（#01–#04：PI-MBR 膜污染、重金属 GeoChem-Tobit、N₂O 与 PINN-ASM1）、UF-RO-AOP 与 Deep RAG。"
       },
       ar: {
         pill: "🔬 باحث / دراسات عليا",
         title: "مساحة البحث والحركية المتقدمة",
-        sub: "تقارير البحث المفتوح (PINN-ASM1 وBSM1)، أغشية MBR، إعادة الاستخدام UF-RO-AOP وDeep RAG."
+        sub: "تقارير البحث المفتوح (#01–#04: اتساخ أغشية MBR، المعادن الثقيلة، N₂O وPINN-ASM1)، UF-RO-AOP وDeep RAG."
       },
       labs: [
         "simulations/cooling_tower_reuse_lab.html",
@@ -357,14 +357,14 @@
       ],
       actions: [
         {
-          vi: "📄 Nghiên cứu Mở (#01–#03)",
-          en: "📄 Open Research (#01–#03)",
-          es: "📄 Investigación (#01–#03)",
-          ja: "📄 研究ノート (#01–#03)",
-          zh: "📄 开放科研 (#01–#03)",
-          ar: "📄 البحث المفتوح (#01–#03)",
+          vi: "📄 Nghiên cứu Mở (#01–#04)",
+          en: "📄 Open Research (#01–#04)",
+          es: "📄 Investigación (#01–#04)",
+          ja: "📄 研究ノート (#01–#04)",
+          zh: "📄 开放科研 (#01–#04)",
+          ar: "📄 البحث المفتوح (#01–#04)",
           kind: "primary",
-          target: "page:assets/research/index.html?note=03"
+          target: "page:assets/research/index.html?note=04"
         },
         {
           vi: "🤖 Tra cứu Deep RAG",
@@ -403,37 +403,73 @@
   /* Extensible Open Research Notes registry surfaced inside MSc / PhD (100% offline via Hybrid OTA) */
   var RESEARCH_NOTES = [
     {
+      id: "note04",
+      href: "assets/research/index.html?note=04",
+      thumb: "assets/research/note04/fig12_180day_lifecycle_control.png?v=1",
+      searchTags: "research note04 mbr membrane fouling tmp jump nghẹt màng sợi rỗng pvdf air scour ceb cip naocl chlorine aging lifecycle cost eco mbr pi cho fane meng nghien cuu bao cao 04",
+      vi: {
+        badge: "🧪 Nghiên cứu Mở · Báo cáo #04 · Mới · Offline",
+        title: "Phân tách Trở kháng Màng MBR (PI-MBR), Cảnh báo Nhảy áp TMP & Tối ưu Vòng đời 180 ngày",
+        desc: "Tách bánh bùn R_c vs. bít lỗ EPS R_p (0 mẫu EPS lab), cảnh báo nhảy áp TMP sớm +5,4 ngày (−70% RUL MAE), phơi bày nghịch lý thổi khí & tối ưu Eco-MBR-PI (0 CIP, tuổi thọ PVDF 5,8–7,3 năm)."
+      },
+      en: {
+        badge: "🧪 Open Research · Note #04 · Latest · Offline",
+        title: "PI-MBR Resistance Decomposition, Sub-Critical TMP-Jump Warning & 180-Day Lifecycle Control",
+        desc: "Decomposes hidden cake R_c vs. pore EPS R_p (0 lab assays), warns +5.4 d ahead of EPS TMP jumps (−70% RUL MAE), exposes air-scour breakage, and cuts lifecycle cost with 0 emergency CIPs (5.8–7.3 yr PVDF life)."
+      },
+      es: {
+        badge: "🧪 Investigación Abierta · Nota #04 · Nuevo",
+        title: "Descomposición PI-MBR, Alerta de Salto TMP y Control de Ciclo de Vida 180 Días",
+        desc: "Separa torta R_c vs. poros EPS R_p sin ensayos, alerta +5,4 d antes de saltos TMP y logra 0 CIP de emergencia con vida útil PVDF de 5,8–7,3 años."
+      },
+      ja: {
+        badge: "🧪 オープン研究 · ノート #04 · 最新",
+        title: "PI-MBR 膜抵抗分離・TMP急上昇早期警報・180日ライフサイクル最適制御",
+        desc: "分析不要でケーキR_cと細孔EPS R_pを分離、+5.4日前にTMPジャンプを予知し、緊急CIP 0回・PVDF寿命5.8–7.3年を達成。"
+      },
+      zh: {
+        badge: "🧪 开放科研 · 报告 #04 · 最新",
+        title: "中空纤维 MBR 阻力物理分解 (PI-MBR)、跨膜压差跳变预警与 180 天全寿命优化",
+        desc: "零化验分离滤饼 R_c 与孔堵 R_p，提前 5.4 天预警 EPS 压差跳变，揭露过曝气碎絮悖论并实现 0 次紧急 CIP（PVDF 寿命 5.8–7.3 年）。"
+      },
+      ar: {
+        badge: "🧪 البحث المفتوح · تقرير #04 · جديد",
+        title: "تفكيك مقاومة أغشية MBR (PI-MBR)، الإنذار المبكر لقفزات TMP والتحكم طوال 180 يوماً",
+        desc: "فصل فوري بين الكعكة القابلة للإزالة وانسداد المسام بدون تحاليل مخبرية، إنذار مبكر قبل 5.4 أيام وتقليل تكلفة الدورة الكاملة مع 0 غسيل CIP طارئ."
+      }
+    },
+    {
       id: "note03",
       href: "assets/research/index.html?note=03",
       thumb: "assets/research/note03/fig9_transfer_conformal_screening.png?v=1",
       searchTags: "research note03 heavy metals kim loai nang geochem tobit olsen reml mdl censoring usgs saigon river qcvn 08 conformal icp ms screening transfer fe mn cu pb as zn nghien cuu bao cao 03",
       vi: {
-        badge: "🧪 Nghiên cứu Mở · Báo cáo #03 · Mới · Offline",
+        badge: "🧪 Nghiên cứu Mở · Báo cáo #03 · Offline",
         title: "Cảm biến ảo Kim loại nặng sông ngòi (GeoChem-Tobit) & Sàng lọc Conformal ICP-MS",
         desc: "2.738 mẫu thực USGS (2000–2023): Olsen-REML hạ −37% RMSE ở 70% &lt;MDL, chuyển giao xuyên 3.000 km đạt 92,8% Fac2 từ 10 mẫu, và sàng lọc Conformal bắt 100% ca vượt Pb ≥ 10 µg/L tiết kiệm 64% chi phí lab."
       },
       en: {
-        badge: "🧪 Open Research · Note #03 · Latest · Offline",
+        badge: "🧪 Open Research · Note #03 · Offline",
         title: "GeoChem-Tobit River Heavy-Metal Soft-Sensing & Split-Conformal ICP-MS Screening",
         desc: "2,738 real USGS records (2000–2023): Olsen-REML cuts −37% RMSE at 70% &lt;MDL, 3,000-km transfer hits 92.8% Fac2 from 10 grabs, and Conformal screening catches 100% Pb violations saving 64% lab cost."
       },
       es: {
-        badge: "🧪 Investigación Abierta · Nota #03 · Nuevo",
+        badge: "🧪 Investigación Abierta · Nota #03",
         title: "GeoChem-Tobit para Metales Pesados en Ríos y Cribado Conformal ICP-MS",
         desc: "2.738 registros reales USGS (2000–2023): −37% RMSE en 70% &lt;MDL, transferencia 3.000 km (92,8% Fac2 con 10 muestras) y cribado Conformal que ahorra 64% de ensayos ICP-MS."
       },
       ja: {
-        badge: "🧪 オープン研究 · ノート #03 · 最新",
+        badge: "🧪 オープン研究 · ノート #03",
         title: "河川重金属ソフトセンサ(GeoChem-Tobit)とConformal ICP-MSスクリーニング",
         desc: "USGS実測2,738件(2000–2023)：70%&lt;MDLでRMSE −37%、10試料で3,000km流域転移92.8% Fac2、Pb超過100%検知しつつICP-MS検査64%削減。"
       },
       zh: {
-        badge: "🧪 开放科研 · 报告 #03 · 最新",
+        badge: "🧪 开放科研 · 报告 #03",
         title: "河流重金属左删失软测量 (GeoChem-Tobit) 与 Conformal ICP-MS 筛查",
         desc: "2,738 条 USGS 实测记录 (2000–2023)：70% &lt;MDL 降误差 37%，10 个当地样本跨 3,000 km 迁移达 92.8% Fac2，Conformal 100% 捕获铅超标并节省 64% 实验室成本。"
       },
       ar: {
-        badge: "🧪 البحث المفتوح · تقرير #03 · جديد",
+        badge: "🧪 البحث المفتوح · تقرير #03",
         title: "الاستشعار الافتراضي للمعادن الثقيلة (GeoChem-Tobit) وفحص Conformal ICP-MS",
         desc: "2,738 سجل USGS حقيقي (2000–2023): تقليل RMSE بنسبة 37% عند 70% &lt;MDL، نقل عبر 3,000 كم بـ 10 عينات، وتوفير 64% من تحاليل ICP-MS مع رصد 100% لتجاوزات الرصاص."
       }

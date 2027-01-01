@@ -6,15 +6,15 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <title>WaterTech Open Research — Technical Notes #01–#03 (GeoChem-Tobit River Metals, Tropical N₂O &amp; PINN-ASM1)</title>
-  <meta name="description" content="Open, reproducible computational research in water &amp; wastewater engineering: Note #03 on Olsen-REML GeoChem-Tobit heavy-metal soft-sensing (2,738 USGS records) and Split-Conformal ICP-MS screening; Note #02 on 160-ODE Tropical BSM1-GHG (+10h toxic shock &amp; N2O audit); Note #01 on PINN-ASM1." />
+  <title>WaterTech Open Research — Technical Notes #01–#04 (PI-MBR Fouling, GeoChem-Tobit River Metals, Tropical N₂O &amp; PINN-ASM1)</title>
+  <meta name="description" content="Open, reproducible computational research in water &amp; wastewater engineering: Note #04 on PI-MBR membrane resistance decomposition, sub-critical TMP-jump warning &amp; 180-day lifecycle control; Note #03 on GeoChem-Tobit river heavy metals (2,738 USGS records); Note #02 on 160-ODE Tropical N2O; Note #01 on PINN-ASM1." />
   <link rel="canonical" href="https://watertechexplained.tech/research.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="WaterTech Explained" />
   <meta property="og:url" content="https://watertechexplained.tech/research.html" />
-  <meta property="og:title" content="WaterTech Open Research — Note #03: GeoChem-Tobit River Heavy Metals &amp; Conformal ICP-MS Screening" />
-  <meta property="og:description" content="2,738 real USGS river events (2000–2023): Olsen-REML left-censored soft-sensing (−37% RMSE at 70% <MDL), 3,000-km cross-basin transfer (93% Fac2 from 10 grabs), and Split-Conformal screening catching 100% Pb violations while saving 64% lab cost." />
-  <meta property="og:image" content="https://watertechexplained.tech/assets/research/note03/fig9_transfer_conformal_screening.png?v=1" />
+  <meta property="og:title" content="WaterTech Open Research — Note #04: PI-MBR Resistance Decomposition, TMP-Jump Warning &amp; 180-Day Lifecycle Control" />
+  <meta property="og:description" content="Zero-assay hollow-fiber MBR cake vs. pore resistance decomposition, +5.4 d causal EPS TMP-jump early warning (−70% RUL MAE), Meng air-scour floc-breakage paradox, and 180-day Eco-MBR-PI lifecycle optimization (0 emergency CIPs, 5.8–7.3 yr PVDF life)." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/research/note04/fig12_180day_lifecycle_control.png?v=1" />
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png" />
   <link rel="manifest" href="../../manifest.webmanifest" />
@@ -611,6 +611,11 @@
       border-radius: 8px;
       padding: 8px;
     }
+    .pareto-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
     .pareto-readout {
       display: grid;
       gap: 10px;
@@ -741,7 +746,16 @@
       <details class="toc-details" id="toc-details" open>
         <summary data-i18n="tocMobileToggle">Contents &amp; Open Research Series</summary>
         <div class="toc-heading" data-i18n="tocTitle">Contents</div>
-        <ul class="toc-list" id="toc-list-03">
+        <ul class="toc-list" id="toc-list-04">
+          <li><a href="#n4-abstract" data-i18n="n4TocAbstract">Abstract &amp; Provenance</a></li>
+          <li><a href="#n4-twin" data-i18n="n4TocTwin">1. Multi-Section PVDF Twin &amp; PI-MBR</a></li>
+          <li><a href="#n4-exp41" data-i18n="n4TocExp41">2. Hidden R_c/R_p &amp; TMP-Jump Warning</a></li>
+          <li><a href="#n4-exp42" data-i18n="n4TocExp42">3. Air-Scour Paradox &amp; Drift Guard</a></li>
+          <li><a href="#n4-exp43" data-i18n="n4TocExp43">4. 180-Day Lifecycle &amp; Pareto Explorer</a></li>
+          <li><a href="#n4-limits" data-i18n="n4TocLim">5. Honest Limits &amp; Field Protocol</a></li>
+          <li><a href="#n4-repro" data-i18n="n4TocRepro">6. Raw Data &amp; OpenAlex Refs</a></li>
+        </ul>
+        <ul class="toc-list" id="toc-list-03" hidden>
           <li><a href="#n3-abstract" data-i18n="n3TocAbstract">Abstract &amp; Saigon Lineage</a></li>
           <li><a href="#n3-data" data-i18n="n3TocData">1. USGS Multi-Basin Data &amp; Olsen-Tobit</a></li>
           <li><a href="#n3-exp31" data-i18n="n3TocExp31">2. Kd Partitioning &amp; 12-Target Audit</a></li>
@@ -771,8 +785,12 @@
 
         <div class="toc-series">
           <div class="toc-heading" data-i18n="seriesTitle">Open Research Series</div>
-          <button type="button" class="series-btn" data-switch-note="03" aria-current="page">
-            <strong data-i18n="note3Title">Note #03 (Jan 2027 · Latest)</strong>
+          <button type="button" class="series-btn" data-switch-note="04" aria-current="page">
+            <strong data-i18n="note4Title">Note #04 (Jan 2027 · Latest)</strong>
+            <span data-i18n="note4Sub">PI-MBR resistance decomposition, sub-critical TMP-jump warning &amp; 180-day PVDF lifecycle control</span>
+          </button>
+          <button type="button" class="series-btn" data-switch-note="03">
+            <strong data-i18n="note3Title">Note #03 (Jan 2027)</strong>
             <span data-i18n="note3Sub">GeoChem-Tobit river heavy metals (2,738 USGS records) &amp; Split-Conformal ICP-MS screening</span>
           </button>
           <button type="button" class="series-btn" data-switch-note="02">
@@ -784,8 +802,8 @@
             <span data-i18n="note1Sub">PINN-ASM1 soft-sensing, DO drift detection, and Tapered Conformal-ABAC</span>
           </button>
           <div class="series-item" style="padding-left:10px;">
-            <strong data-i18n="note4Title">Note #04 (Planned)</strong>
-            <span data-i18n="note4Sub">Physics-informed MBR transmembrane-pressure fouling &amp; backwash optimization</span>
+            <strong data-i18n="note5Title">Note #05 (Planned)</strong>
+            <span data-i18n="note5Sub">Anaerobic UASB/AD biogas instability, VFA/alkalinity early warning &amp; foaming control</span>
           </div>
         </div>
       </details>
@@ -793,13 +811,209 @@
 
     <main class="paper-article">
       <nav class="series-nav" aria-label="Switch Open Research Technical Note">
-        <button type="button" class="series-nav-btn" data-switch-note="03" aria-current="page" data-i18n="navNote03">Note #03 · River Metals (New)</button>
+        <button type="button" class="series-nav-btn" data-switch-note="04" aria-current="page" data-i18n="navNote04">Note #04 · MBR Fouling (New)</button>
+        <button type="button" class="series-nav-btn" data-switch-note="03" data-i18n="navNote03">Note #03 · River Metals</button>
         <button type="button" class="series-nav-btn" data-switch-note="02" data-i18n="navNote02">Note #02 · Tropical &amp; N₂O</button>
         <button type="button" class="series-nav-btn" data-switch-note="01" data-i18n="navNote01">Note #01 · PINN-ASM1</button>
       </nav>
 
-      <!-- ===================== TECHNICAL NOTE #03 (LATEST) ===================== -->
-      <div class="note-panel" id="note-panel-03">
+      <!-- ===================== TECHNICAL NOTE #04 (LATEST) ===================== -->
+      <div class="note-panel" id="note-panel-04">
+        <header class="paper-masthead" id="n4-abstract">
+          <div class="paper-meta-line">
+            <span data-i18n="n4MetaSeries">WaterTech Open Research · Technical Note #04</span>
+            <span data-i18n="n4MetaDate">Published January 1, 2027</span>
+            <span data-i18n="n4MetaDomain">Submerged Hollow-Fiber MBRs, Membrane Physics &amp; Lifecycle Control</span>
+          </div>
+          <h1 class="paper-title" data-i18n="n4Title">Physics-Informed Resistance Decomposition (PI-MBR), Early Warning of Sub-Critical TMP Jumps, and Lifecycle-Optimal Air-Scour + Chemical Cleaning (CEB/CIP) Scheduling in Submerged Hollow-Fiber MBRs</h1>
+          <p class="paper-authors" data-i18n="n4Authors"><strong>Nguyen Ngoc Huy</strong> · WaterTech Explained Applied Research (Peer-reviewed 5-section mechanistic PVDF hollow-fiber Digital Twin; 25,920-cycle 180-day closed-loop lifecycle audits)</p>
+
+          <div class="lang-bar-inline">
+            <div class="seg-control" role="group" aria-label="Article reading language">
+              <button type="button" class="art-lang-btn" data-art-lang="en" aria-pressed="true">English Monograph</button>
+              <button type="button" class="art-lang-btn" data-art-lang="vi" aria-pressed="false">Bản Tiếng Việt</button>
+            </div>
+            <a href="note04/exp4_3_results.json" target="_blank" rel="noopener" style="font-size:var(--text-sm);font-weight:600;" data-i18n="n4AuditJsonLink">Inspect Note #04 audit JSON →</a>
+          </div>
+          <p class="lang-fallback-note" id="n4-lang-fallback-note" hidden></p>
+
+          <div class="abstract-box">
+            <p data-i18n="n4AbstractP1">Submerged hollow-fiber Membrane Bioreactors (0.04 µm PVDF) are the workhorse of space-constrained coastal resorts, urban retrofits, and industrial wastewater reuse, yet routine SCADA logs only one lumped Transmembrane Pressure (TMP)—hiding whether fouling stems from hydraulically reversible sludge cake (R<sub>c</sub>) or tightly-bound EPS/SMP pore blocking (R<sub>p</sub>). Operators who crank coarse-bubble air-scour blowers to fight rising TMP often double blower electricity while shearing flocs into extra colloidal SMP (Meng et al., 2007), whereas waiting for static 28 kPa alarms leaves only 1.4–2.3 days before Cho–Fane Stage-3 TMP-jump runaway forces harsh 2,500 ppm NaOCl Recovery CIPs (10,000 ppm·h, 80× harsher PVDF aging than gentle 250 ppm CEBs).</p>
+            <p data-i18n="n4AbstractP2">We build and verify a Numba-accelerated 5-section mechanistic hollow-fiber MBR Digital Twin (reproducing emergent 14.7× Stage-3 TMP jumps and non-monotonic air-scour U-curves) and introduce a zero-training, strictly causal Cycle-Perturbation Observer (PI-MBR) that decomposes R<sub>c</sub> vs. R<sub>p</sub> from routine 10-minute filtration/backwash SCADA alone (zero lab EPS assays). Across 18 multi-week stress runs, PI-MBR slashes out-of-distribution f<sub>pore</sub> error by −23% to −91% vs. ML baselines (holding 0.035–0.040 MAE even under ±15% parameter mismatch) and cuts EPS-shock RUL error −70.3% (1.65 vs. 5.55 d, firing +5.39 d causal lead vs. 1.37 d for SCADA 28 kPa). In 180-day (25,920-cycle) closed-loop benchmarks across Municipal, Tropical Coastal Resort, and Industrial Shock-Prone plants, coupling PI-MBR with an analytical Feedforward Critical-Flux Air-Scour Floor (clamped &lt; 0.46 breakage ceiling) delivers the lowest Full Lifecycle Cost ($112–$132/1,000 m³) across all 3 scenarios with 0 emergency CIPs, −45% to −58% fewer CEBs than OEM 3-day schedules, and 5.8–7.3 yr PVDF lifespan—while exposing the catastrophic kWh-Only Low-Scour Trap (154–318 CIPs, &lt; 2-month membrane death).</p>
+          </div>
+
+          <div class="charter-box" data-i18n="n4CharterText">
+            <strong>Mechanistic Transparency &amp; Scientific Integrity Charter:</strong> Multi-month full-scale hollow-fiber MBR SCADA datasets paired with EPS/SMP assays and destructive PVDF chlorine-aging logs remain proprietary to OEMs (our open-data audit verified that public repositories such as MBR-Net restrict commercial plant logs). Rather than fabricating plant records, Technical Note #04 grounds every equation in 12 peer-reviewed canonical membrane papers verified via OpenAlex and discloses every failure boundary honestly: in-distribution ML RUL advantage on stationary plants, causal unpredictability of unannounced weekend resort surges, 4× sensor-drift error without our zero-cost J=0 relaxation auto-zero guard, and the brutal kWh-only low-scour failure mode.
+          </div>
+
+          <div class="kpi-grid" aria-label="Primary Note #04 outcomes">
+            <div class="kpi-item">
+              <strong>+5.39 d / −70%</strong>
+              <span data-i18n="n4Kpi1">Causal PI-MBR alarm lead before EPS-shock TMP jump (3.9× earlier than SCADA 28 kPa) with −70.3% RUL MAE vs. HistGBR</span>
+            </div>
+            <div class="kpi-item">
+              <strong>−39% to −50%</strong>
+              <span data-i18n="n4Kpi2">Blower kWh saved at identical 18 kPa TMP via R<sub>c</sub>/R<sub>p</sub> routing (0 Cl₂ on cake; +24% longer runtime on EPS pore shock)</span>
+            </div>
+            <div class="kpi-item">
+              <strong>0 CIP / #1 Cost</strong>
+              <span data-i18n="n4Kpi3">Feedforward Critical-Flux Eco-MBR-PI wins 180-day Full Lifecycle Cost ($112–$132/km³) across all 3 plant regimes with 0 emergency CIPs</span>
+            </div>
+            <div class="kpi-item">
+              <strong>99.4% Guard</strong>
+              <span data-i18n="n4Kpi4">Zero-cost J=0 relaxation pressure check eliminates 4× TMP gauge zero-drift error (0.564 → 0.142 × 10¹² m⁻¹ R<sub>p</sub> MAE)</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="paper-section" id="n4-twin">
+          <h2 data-i18n="n4S1Title">1. Multi-Section PVDF Digital Twin (MBR-MultiSec-PVDF) &amp; Cycle-Perturbation Observer</h2>
+          <p data-i18n="n4S1P1">To capture Cho–Fane (2002) sub-critical TMP jumps realistically without hand-coded jump switches, we partition a commercial 2,500 m² (~1,000 m³/d) submerged hollow-fiber cassette into N = 5 parallel air-scour shear zones (outer well-scoured 1.42× down to inner sludging dead zone 0.44×) coupled through a shared permeate header at constant imposed average flux J<sub>set</sub>(t) across 144 ten-minute filtration/backwash cycles per day. Local critical flux J<sub>crit,k</sub> scales with shear, MLSS, and viscosity (Ognier et al., 2003); exceeding SAD<sub>m</sub> = 0.46 Nm³/m²·h shears activated-sludge flocs and releases colloidal SMP (Meng et al., 2007); and cumulative NaOCl exposure tracks against a 350,000 ppm·h PVDF warranty ceiling (Rabuni et al., 2014; Gan et al., 2021). Unit verification confirms exact water viscosity parity, an emergent 14.7× Stage-3 TMP jump (0.78 → 11.44 kPa/d at Day 21.22), and a non-monotonic air-scour U-curve.</p>
+          <p data-i18n="n4S1P2"><strong>Zero-Training Cycle-Perturbation Physics Observer (PI-MBR):</strong> Every filtration-to-backwash cycle naturally perturbs the membrane 144 times daily. Normalizing noisy SCADA TMP<sub>start</sub> and TMP<sub>end</sub> (σ = 0.35 kPa) by Vogel–Fulcher–Tammann viscosity μ(T) and flux J separates hydraulically removable compressible cake R̂<sub>c</sub> from chemically removable EPS/pore resistance R̂<sub>p</sub> algebraically without lab EPS assays or training data—then forecasts remaining days to the Cho–Fane Stage-3 knee (~24.5 kPa at rolling 24h peak flux J<sub>peak</sub>).</p>
+
+          <figure class="sci-figure">
+            <button type="button" class="fig-trigger" data-fig-src="note04/fig10_mbr_observer_tmp_jump.png?v=1" data-fig-title="Figure 10 — Cycle-Perturbation Resistance Decomposition (PI-MBR) & Causal TMP-Jump Early Warning">
+              <img src="note04/fig10_mbr_observer_tmp_jump.png?v=1" alt="Figure 10: Four-panel plot showing emergent 3-stage TMP jump with +5.4 d PI-MBR causal early warning, real-time hidden Rc vs Rp tracking, OOD f_pore MAE across 6 regimes, and 7-day pre-jump RUL MAE." loading="lazy" />
+            </button>
+            <figcaption data-i18n="fig10Cap"><strong>Figure 10.</strong> Strictly causal PI-MBR resistance decomposition and TMP-jump early warning across 18 runs (σ<sub>TMP</sub> = 0.35 kPa, zero lab EPS assays). (a) Under an unmeasured Day-5 industrial EPS shock (+55 mg/L SMP), PI-MBR fires a causal alarm −5.39 d before 35 kPa (3.9× earlier than static SCADA 28 kPa at −1.37 d, 0 false alarms). (b) Hidden R<sub>p</sub>+R<sub>irr</sub> and diurnal reversible cake R<sub>c</sub> tracked in real time from routine SCADA alone. (c) Out-of-distribution f<sub>pore</sub> MAE across all 6 regimes: PI-MBR stays flat at 0.031–0.034 (0.035–0.040 under ±15% parameter mismatch), beating MLP by up to −90.7% on High-MLSS Cake and −81.4% on Cold Winter 14 °C. (d) 7-day pre-jump RUL MAE: PI-MBR cuts EPS-shock error −70.3% vs. HistGBR (1.65 vs. 5.55 d) while transparently noting HistGBR's in-distribution advantage on stationary municipal runs (click to enlarge 300 DPI).</figcaption>
+          </figure>
+        </section>
+
+        <section class="paper-section" id="n4-exp41">
+          <h2 data-i18n="n4S2Title">2. Experiment 4.1: Hidden Cake vs. Pore Decomposition &amp; Causal TMP-Jump Early Warning</h2>
+          <p data-i18n="n4S2P1">We benchmark zero-training PI-MBR (plus a ±15% parameter-mismatch audit) against supervised Ridge, HistGBR, and MLP baselines trained on 10 normal-municipal runs (with calendar day strictly excluded to prevent time leakage) and 3-day linear TMP extrapolation across 6 operating regimes (3 diurnal-phase seeds each = 18 runs):</p>
+
+          <div class="seg-control" role="group" aria-label="Experiment 4.1 view" id="n4-exp41-tabs" style="margin-bottom: 12px;">
+            <button type="button" data-n41="decomp" aria-pressed="true" data-i18n="n41TabDecomp">Hidden f_pore Decomposition (6 Regimes)</button>
+            <button type="button" data-n41="rul" aria-pressed="false" data-i18n="n41TabRul">7-Day Pre-Jump RUL &amp; Alarm Lead Time</button>
+          </div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-n41">
+            <table class="sci-table" id="n41-table">
+              <caption id="cap-n41"></caption>
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="muted-note" id="n41-takeaway" style="margin-top:10px;"></p>
+        </section>
+
+        <section class="paper-section" id="n4-exp42">
+          <h2 data-i18n="n4S3Title">3. Experiment 4.2: Air-Scour Floc-Breakage Paradox, Identical-TMP Dilemma &amp; Gauge Drift Guard</h2>
+          <p data-i18n="n4S3P1">Sweeping specific air-scour aeration demand SAD<sub>m</sub> from 0.18 to 0.84 Nm³/m²·h quantifies the Meng et al. (2007) floc-breakage trap: beyond 0.46 Nm³/m²·h, excess bubble shear releases +49 mg/L colloidal SMP, doubling blower power (0.625 → 1.141 kWh/m³) while cutting safe runtime on EPS shocks from 23.3 d back down to 17.7 d (−24%). Toggle below between the clinical Identical-TMP (18.0 kPa) actuator audit and our honest TMP pressure-transmitter zero-drift stress test:</p>
+
+          <div class="seg-control" role="group" aria-label="Experiment 4.2 view" id="n4-exp42-tabs" style="margin-bottom: 12px;">
+            <button type="button" data-n42="dilemma" aria-pressed="true" data-i18n="n42TabDil">Identical-TMP (18 kPa) Actuator Dilemma</button>
+            <button type="button" data-n42="drift" aria-pressed="false" data-i18n="n42TabDrift">TMP Gauge Zero-Drift &amp; J=0 Guard</button>
+          </div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-n42">
+            <table class="sci-table" id="n42-table">
+              <caption id="cap-n42"></caption>
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="muted-note" id="n42-takeaway" style="margin-top:10px;"></p>
+
+          <figure class="sci-figure">
+            <button type="button" class="fig-trigger" data-fig-src="note04/fig11_scour_paradox_diagnostics.png?v=1" data-fig-title="Figure 11 — Air-Scour Floc-Breakage Paradox, Identical-TMP Dilemma & TMP Gauge Drift Guardrail">
+              <img src="note04/fig11_scour_paradox_diagnostics.png?v=1" alt="Figure 11: Four-panel plot showing non-monotonic air-scour U-curve, blower energy vs colloidal SMP release, identical 18 kPa clinical actuator routing, and J=0 relaxation pressure auto-zero recovery." loading="lazy" />
+            </button>
+            <figcaption data-i18n="fig11Cap"><strong>Figure 11.</strong> (a, b) Air-Scour Floc-Breakage Paradox: operating above 0.46 Nm³/m²·h doubles blower energy and injects +49 mg/L sheared colloidal SMP, cutting safe runtime −24% to −43%. (c) Identical-TMP (18.0 kPa) clinical test: Plant A (cake, true f<sub>p</sub> = 0.35, PI = 0.32) receives mechanical scour restoration (0 Cl₂, −38.9% blower kWh vs. naive crank 0.72), whereas Plant B (EPS pore, true f<sub>p</sub> = 0.80, PI = 0.78) receives 1 gentle 250 ppm CEB + low scour (−50.0% blower kWh AND +24.3% longer safe runtime than cranking scour!). (d) Sensor-drift audit: an unguarded −2.0 kPa gauge shift inflates R<sub>p</sub> MAE 4× (0.141 → 0.564), while checking existing gauge pressure during each 1-min J=0 relaxation pause restores 99.4% accuracy (0.142) at zero hardware cost (click to enlarge 300 DPI).</figcaption>
+          </figure>
+        </section>
+
+        <section class="paper-section" id="n4-exp43">
+          <h2 data-i18n="n4S4Title">4. Experiment 4.3: 180-Day Full-Lifecycle Closed-Loop Optimization &amp; Interactive Explorer</h2>
+          <p data-i18n="n4S4P1">We close the control loop across 180 continuous operating days (25,920 ten-minute cycles per run) on three annual plant scenarios (Normal Municipal, Tropical Coastal Resort with weekend surges + holiday EPS spikes, and Industrial Shock-Prone with 4 unannounced EPS shock weeks), comparing 6 strategies on true <strong>Full Lifecycle Cost ($/1,000 m³)</strong> = Electricity ($0.11/kWh) + Chemicals ($18/CEB, $240/CIP) + PVDF Capital Amortization ($137,500 train, 350,000 ppm·h warranty) + Downtime Shortfall. During prototyping, feedback-only scour lagged behind rapid diurnal peaks and tripped 1–2 emergency CIPs; adding an analytical <strong>Feedforward Critical-Flux Air-Scour Floor</strong> (clamped ≤ 0.45 below floc breakage) eliminated every emergency CIP across all 3 regimes:</p>
+
+          <div class="seg-control" role="group" aria-label="180-day benchmark scenario" id="n4-exp43-tabs" style="margin-bottom: 12px;">
+            <button type="button" data-n43="Normal_Municipal" aria-pressed="true" data-i18n="n43ScenMun">Normal Municipal</button>
+            <button type="button" data-n43="Tropical_Coastal_Resort" aria-pressed="false" data-i18n="n43ScenRes">Tropical Coastal Resort</button>
+            <button type="button" data-n43="Industrial_Shock_Prone" aria-pressed="false" data-i18n="n43ScenInd">Industrial Shock-Prone</button>
+          </div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-n43">
+            <table class="sci-table" id="n43-table">
+              <caption id="cap-n43"></caption>
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="muted-note" id="n43-takeaway" style="margin-top:10px;"></p>
+
+          <p data-i18n="n4S4P2"><strong>Interactive 180-Day Lifecycle Cost, Energy &amp; PVDF Lifespan Explorer:</strong> Slide the irreversible pore-blocking CEB trigger threshold R<sub>p</sub>* (×10¹² m⁻¹) across all three plant regimes below to explore the live trade-off between chemical cleaning frequency, specific energy, cumulative NaOCl aging, projected PVDF lifespan, and total $/1,000 m³ cost vs. OEM 3-day calendar cleaning and reactive CIP:</p>
+
+          <div class="workbench" aria-label="Interactive 180-Day MBR Lifecycle Explorer">
+            <div class="workbench-controls">
+              <div class="seg-control" role="group" aria-label="MBR plant scenario" id="n4-pareto-scen-tabs">
+                <button type="button" data-n4sc="Normal_Municipal" aria-pressed="true" data-i18n="n43ScenMun">Normal Municipal</button>
+                <button type="button" data-n4sc="Tropical_Coastal_Resort" aria-pressed="false" data-i18n="n43ScenRes">Tropical Coastal Resort</button>
+                <button type="button" data-n4sc="Industrial_Shock_Prone" aria-pressed="false" data-i18n="n43ScenInd">Industrial Shock-Prone</button>
+              </div>
+              <div class="slider-group">
+                <label for="n4-pareto-slider">
+                  <span data-i18n="n4SliderLabel">Eco-MBR-PI Pore Trigger R<sub>p</sub>* (Lower = Frequent Gentle CEBs; Higher = Risk CIP)</span>
+                  <span id="n4-pareto-point-name">R_p* = 1.60 × 10¹² m⁻¹</span>
+                </label>
+                <input type="range" id="n4-pareto-slider" min="0" max="7" step="1" value="3" aria-valuetext="1.60e12 m-1" />
+              </div>
+            </div>
+            <div class="pareto-grid">
+              <div class="pareto-svg-wrap">
+                <svg id="n4-pareto-svg" viewBox="0 0 480 280" role="img" aria-label="Interactive 180-Day MBR Lifecycle Cost versus Irreversible Pore Trigger frontier"></svg>
+              </div>
+              <div class="pareto-readout" id="n4-pareto-readout"></div>
+            </div>
+          </div>
+
+          <figure class="sci-figure">
+            <button type="button" class="fig-trigger" data-fig-src="note04/fig12_180day_lifecycle_control.png?v=1" data-fig-title="Figure 12 — 180-Day Full-Lifecycle Closed-Loop MBR Optimization (25,920 Cycles × 3 Scenarios)">
+              <img src="note04/fig12_180day_lifecycle_control.png?v=1" alt="Figure 12: Four-panel plot showing 180-day total lifecycle cost across 3 scenarios, specific energy vs PVDF lifespan on industrial shocks, 180-day closed-loop TMP trajectories, and Rp trigger lifecycle cost valley." loading="lazy" />
+            </button>
+            <figcaption data-i18n="fig12Cap"><strong>Figure 12.</strong> 180-day (25,920-cycle) full-lifecycle closed-loop MBR evaluation. (a) Feedforward Critical-Flux Eco-MBR-PI achieves the #1 lowest Total Lifecycle Cost across all 3 scenarios ($112.15 Municipal, $131.67 Resort, $127.99 Industrial) with 0 emergency CIPs, cutting total cost −41% to −56% vs. reactive CIP and saving 45%–58% CEBs vs. OEM 3-day schedules—while exposing the off-scale kWh-Only Low-Scour Trap ($5,581–$14,888/km³, 154–318 CIPs). (b) Specific energy vs. projected PVDF lifespan on Industrial Shock-Prone: Eco-MBR-PI delivers the longest lifespan (5.8 yr) at 0.525 kWh/m³. (c) Stable daily TMP across 4 unannounced industrial EPS shock weeks. (d) Smooth lifecycle cost valley across the R<sub>p</sub>* trigger sweep (click to enlarge 300 DPI).</figcaption>
+          </figure>
+        </section>
+
+        <section class="paper-section" id="n4-limits">
+          <h2 data-i18n="n4S5Title">5. Honest Limitations, Negative Results &amp; Field Commissioning Protocol</h2>
+          <p data-i18n="n4S5Intro">Consistent with our Scientific Integrity Charter, five concrete boundaries and field commissioning steps govern real-world submerged hollow-fiber MBR deployment:</p>
+          <ol>
+            <li data-i18n="n4Lim1"><strong>Peer-reviewed mechanistic simulator vs. proprietary OEM SCADA logs:</strong> Because long-term commercial MBR logs paired with EPS assays and membrane autopsies are unpublished, absolute field thresholds (clean membrane R<sub>m</sub>, backwash efficiency η<sub>bw</sub>, and reference J<sub>crit,ref</sub>) MUST be calibrated during commissioning via a 1-day Le-Clech (2003) flux-step test and clean-water permeability check.</li>
+            <li data-i18n="n4Lim2"><strong>Supervised ML outperforms zero-shot PI-MBR inside stationary training distributions:</strong> On steady Standard Municipal and Tropical runs identical to training logs, HistGBR achieves tighter 7-day RUL MAE (0.31–0.84 d vs. 1.93–2.26 d). PI-MBR's practical advantage is zero-training resilience whenever seasons, MLSS, or industrial EPS shocks move out-of-distribution (−23% to −91% f<sub>pore</sub> error; −70.3% EPS-shock RUL MAE).</li>
+            <li data-i18n="n4Lim3"><strong>Unannounced future resort surges cannot be predicted strictly causally:</strong> On Coastal_Weekend_Surge, every causal predictor suffers 6.27–7.57 d RUL error because no sensor can observe Friday check-ins on Tuesday. Coastal resorts should pair PI-MBR with a simple occupancy/weekend calendar feedforward.</li>
+            <li data-i18n="n4Lim4"><strong>TMP transmitter zero-drift breaks unguarded observers:</strong> A −2.0 kPa pressure-gauge zero shift inflates unguarded R<sub>p</sub> MAE 4× (0.141 → 0.564 × 10¹² m⁻¹). Always enable the zero-cost J=0 relaxation auto-zero check in PLC logic (99.4% recovery) and verify differential suction transmitter lines quarterly.</li>
+            <li data-i18n="n4Lim5"><strong>Never optimize MBR blower kWh/m³ in isolation (the kWh-Only Trap):</strong> Throttling SAD<sub>m</sub> to 0.28 without critical-flux feedforward drops nominal power to 0.41–0.46 kWh/m³ yet triggers 154–318 emergency CIPs in 180 days, destroying PVDF cassettes in &lt; 2 months ($5,581–$14,888/km³). Always couple air-scour throttling with a Feedforward Critical-Flux Floor and track full $/1,000 m³ lifecycle cost.</li>
+          </ol>
+        </section>
+
+        <section class="paper-section" id="n4-repro">
+          <h2 data-i18n="n4S6Title">6. Raw Audit Data &amp; OpenAlex-Verified Primary References</h2>
+          <p data-i18n="n4S6P1">All tables, 300-DPI figures, and the interactive 180-Day MBR Lifecycle Explorer in Technical Note #04 trace deterministically to the unmodified experiment JSON outputs below:</p>
+          <div class="artifact-links">
+            <a href="note04/exp4_1_results.json" target="_blank" rel="noopener">exp4_1_results.json (18-Run Observer &amp; TMP-Jump Audit)</a>
+            <a href="note04/exp4_2_results.json" target="_blank" rel="noopener">exp4_2_results.json (Air-Scour Paradox &amp; Gauge Drift Guard)</a>
+            <a href="note04/exp4_3_results.json" target="_blank" rel="noopener">exp4_3_results.json (180-Day Lifecycle &amp; Pareto Sweep)</a>
+            <a href="../../simulations/mbr_fouling_lab.html" data-i18n="tryMbrLabLink">Open interactive 60fps MBR Fouling Lab →</a>
+          </div>
+          <h3 data-i18n="n4RefsHeading">Primary Literature References (12 Canonical DOIs Verified via OpenAlex)</h3>
+          <ol class="ref-list">
+            <li>Le-Clech, P., Chen, V., &amp; Fane, T. A. G. (2006). Fouling in membrane bioreactors used in wastewater treatment. <em>Journal of Membrane Science</em>, 284(1–2), 17–53. <a href="https://doi.org/10.1016/j.memsci.2006.08.019" target="_blank" rel="noopener">doi:10.1016/j.memsci.2006.08.019</a></li>
+            <li>Meng, F., Chae, S.-R., Drews, A., Kraume, M., Shin, H.-S., &amp; Yang, F. (2009). Recent advances in membrane bioreactors (MBRs): Membrane fouling and membrane material. <em>Water Research</em>, 43(6), 1489–1512. <a href="https://doi.org/10.1016/j.watres.2008.12.044" target="_blank" rel="noopener">doi:10.1016/j.watres.2008.12.044</a></li>
+            <li>Meng, F., Zhang, S., Oh, Y., Zhou, Z., Shin, H.-S., &amp; Chae, S.-R. (2017). Fouling in membrane bioreactors: An updated review. <em>Water Research</em>, 114, 151–180. <a href="https://doi.org/10.1016/j.watres.2017.02.006" target="_blank" rel="noopener">doi:10.1016/j.watres.2017.02.006</a></li>
+            <li>Drews, A. (2010). Membrane fouling in membrane bioreactors—Characterisation, contradictions, cause and cures. <em>Journal of Membrane Science</em>, 363(1–2), 1–28. <a href="https://doi.org/10.1016/j.memsci.2010.06.046" target="_blank" rel="noopener">doi:10.1016/j.memsci.2010.06.046</a></li>
+            <li>Lin, H., Zhang, M., Wang, F., Meng, F., Liao, B.-Q., Hong, H., Chen, J., &amp; Gao, W. (2014). A critical review of extracellular polymeric substances (EPSs) in membrane bioreactors: Characteristics, roles in membrane fouling and control strategies. <em>Journal of Membrane Science</em>, 460, 110–125. <a href="https://doi.org/10.1016/j.memsci.2014.02.034" target="_blank" rel="noopener">doi:10.1016/j.memsci.2014.02.034</a></li>
+            <li>Le-Clech, P., Jefferson, B., Chang, I. S., &amp; Judd, S. J. (2003). Critical flux determination by the flux-step method in a submerged membrane bioreactor. <em>Journal of Membrane Science</em>, 227(1–2), 81–93. <a href="https://doi.org/10.1016/j.memsci.2003.07.021" target="_blank" rel="noopener">doi:10.1016/j.memsci.2003.07.021</a></li>
+            <li>Cho, B. D., &amp; Fane, A. G. (2002). Fouling transients in nominally sub-critical flux operation of a membrane bioreactor. <em>Journal of Membrane Science</em>, 209(2), 391–403. <a href="https://doi.org/10.1016/s0376-7388(02)00321-6" target="_blank" rel="noopener">doi:10.1016/s0376-7388(02)00321-6</a></li>
+            <li>Ognier, S., Wisniewski, C., &amp; Grasmick, A. (2003). Membrane bioreactor fouling in sub-critical filtration conditions: a local critical flux concept. <em>Journal of Membrane Science</em>, 229(1–2), 171–177. <a href="https://doi.org/10.1016/j.memsci.2003.10.026" target="_blank" rel="noopener">doi:10.1016/j.memsci.2003.10.026</a></li>
+            <li>Meng, F., Yang, F., Shi, B., &amp; Zhang, H. (2007). A comprehensive study on membrane fouling in submerged membrane bioreactors operated under different aeration intensities. <em>Separation and Purification Technology</em>, 59(1), 91–100. <a href="https://doi.org/10.1016/j.seppur.2007.05.040" target="_blank" rel="noopener">doi:10.1016/j.seppur.2007.05.040</a></li>
+            <li>Li, X., &amp; Wang, X. (2005). Modelling of membrane fouling in a submerged membrane bioreactor. <em>Journal of Membrane Science</em>, 278(1–2), 151–161. <a href="https://doi.org/10.1016/j.memsci.2005.10.051" target="_blank" rel="noopener">doi:10.1016/j.memsci.2005.10.051</a></li>
+            <li>Rabuni, M. F., Nik Sulaiman, N. M., Aroua, M. K., &amp; Hashim, N. A. (2014). Impact of in situ physical and chemical cleaning on PVDF membrane properties and performances. <em>Chemical Engineering Science</em>, 122, 426–435. <a href="https://doi.org/10.1016/j.ces.2014.09.053" target="_blank" rel="noopener">doi:10.1016/j.ces.2014.09.053</a></li>
+            <li>Gan, X., Lin, T., Jiang, F., Zhang, X., &amp; Chen, W. (2021). Impacts on characteristics and effluent safety of PVDF ultrafiltration membranes aged by different chemical cleaning types. <em>Journal of Membrane Science</em>, 640, 119770. <a href="https://doi.org/10.1016/j.memsci.2021.119770" target="_blank" rel="noopener">doi:10.1016/j.memsci.2021.119770</a></li>
+          </ol>
+        </section>
+      </div>
+
+      <!-- ===================== TECHNICAL NOTE #03 ===================== -->
+      <div class="note-panel" id="note-panel-03" hidden="until-found">
         <header class="paper-masthead" id="n3-abstract">
           <div class="paper-meta-line">
             <span data-i18n="n3MetaSeries">WaterTech Open Research · Technical Note #03</span>
@@ -936,7 +1150,7 @@
             </div>
             <div class="pareto-grid">
               <div class="pareto-svg-wrap">
-                <svg id="n3-conf-svg" viewBox="0 0 480 280" width="100%" height="auto" role="img" aria-label="Interactive Split-Conformal ICP-MS Lab Cost Saved versus Regulatory Exceedance Recall frontier"></svg>
+                <svg id="n3-conf-svg" viewBox="0 0 480 280" role="img" aria-label="Interactive Split-Conformal ICP-MS Lab Cost Saved versus Regulatory Exceedance Recall frontier"></svg>
               </div>
               <div class="pareto-readout" id="n3-conf-readout"></div>
             </div>
@@ -1602,6 +1816,113 @@
         }
       };
 
+      /* Exact Verified Data for Technical Note #04 (exp4_1, exp4_2, exp4_3 JSON) */
+      const DATA_N4 = {
+        exp41: {
+          decomp: [
+            { row: "Standard Municipal (22 °C, ID)", rowVi: "Đô thị Chuẩn (22 °C, ID)", jd: "15.8 d", fix: "0.191", rid: "0.032", hgb: "0.009 ★", mlp: "0.029", pi: "0.031", mis: "0.037", vs: "Honest ID ML edge", vsVi: "Ưu thế ML trong phân bố", hl: false },
+            { row: "Tropical High-Temp (29 °C, Near-ID)", rowVi: "Nhiệt đới Nóng (29 °C, Gần ID)", jd: "21.8 d", fix: "0.231", rid: "0.044", hgb: "0.014 ★", mlp: "0.035", pi: "0.031", mis: "0.035", vs: "Honest ID ML edge", vsVi: "Ưu thế ML trong phân bố", hl: false },
+            { row: "Cold Winter Viscosity (14 °C, OOD)", rowVi: "Mùa đông Lạnh (14 °C, OOD)", jd: "16.2 d", fix: "0.178", rid: "0.038", hgb: "0.068", mlp: "0.167", pi: "0.031 ★", mis: "0.038", vs: "−54% HGB / −81% MLP ★", vsVi: "−54% HGB / −81% MLP ★", hl: true },
+            { row: "Coastal Weekend Surge (+22% J, OOD)", rowVi: "Resort Tăng tải Cuối tuần (OOD)", jd: "14.9 d", fix: "0.169", rid: "0.104", hgb: "0.068", mlp: "0.062", pi: "0.034 ★", mis: "0.039", vs: "−50% HGB / −45% MLP ★", vsVi: "−50% HGB / −45% MLP ★", hl: true },
+            { row: "Unmeasured EPS Shock (Day 5, OOD)", rowVi: "Sốc EPS Không đo (Ngày 5, OOD)", jd: "11.2 d", fix: "0.185", rid: "0.067", hgb: "0.044", mlp: "0.056", pi: "0.034 ★", mis: "0.040", vs: "−23% HGB / −39% MLP ★", vsVi: "−23% HGB / −39% MLP ★", hl: true },
+            { row: "High-MLSS Cake (11.5 g/L, OOD)", rowVi: "Bánh bùn MLSS cao (11,5 g/L, OOD)", jd: "27.4 d", fix: "0.172", rid: "0.093", hgb: "0.080", mlp: "0.353", pi: "0.033 ★", mis: "0.038", vs: "−59% HGB / −91% MLP ★", vsVi: "−59% HGB / −91% MLP ★", hl: true }
+          ],
+          rul: [
+            { row: "Standard Municipal (22 °C)", rowVi: "Đô thị Chuẩn (22 °C)", lin: "15.56 d", hgb: "0.31 d ★", mlp: "0.20 d", pi: "1.93 d", s28: "+2.29 d", lead: "+8.41 d (+8.41)", fa: "0 / 3", hl: false },
+            { row: "Tropical High-Temp (29 °C)", rowVi: "Nhiệt đới Nóng (29 °C)", lin: "15.70 d", hgb: "0.84 d ★", mlp: "0.98 d", pi: "2.26 d", s28: "+2.32 d", lead: "+9.49 d (+9.45)", fa: "1 / 3", hl: false },
+            { row: "Cold Winter (14 °C, OOD)", rowVi: "Mùa đông Lạnh (14 °C, OOD)", lin: "14.78 d", hgb: "0.95 d ★", mlp: "2.18 d", pi: "1.92 d", s28: "+2.31 d", lead: "+8.69 d (+9.28)", fa: "0 / 3", hl: false },
+            { row: "Coastal Weekend Surge (OOD)", rowVi: "Resort Tăng tải Cuối tuần (OOD)", lin: "26.10 d", hgb: "7.57 d", mlp: "7.42 d", pi: "6.27 d ★", s28: "+4.30 d", lead: "+9.30 d (+9.29)", fa: "2 / 3 (limit)", faVi: "2 / 3 (giới hạn)", warn: true, hl: false },
+            { row: "Unmeasured EPS Shock (OOD)", rowVi: "Sốc EPS Không đo (OOD)", lin: "10.64 d", hgb: "5.55 d", mlp: "5.04 d", pi: "1.65 d ★", s28: "+1.37 d", lead: "+5.39 d (+5.41) ★", fa: "0 / 3 ★", hl: true },
+            { row: "High-MLSS Cake (OOD)", rowVi: "Bánh bùn MLSS cao (OOD)", lin: "15.13 d", hgb: "1.07 d ★", mlp: "1.51 d", pi: "2.33 d", s28: "+2.88 d", lead: "+9.92 d (+9.92)", fa: "1 / 3 (HGB 3/3)", hl: false }
+          ]
+        },
+        exp42: {
+          dilemma: [
+            { row: "Plant A — Blower-Derated Cake (12.5 g/L)", rowVi: "Trạm A — Bánh bùn tụt khí (12,5 g/L)", fpT: "0.35", fpH: "0.32 ★", dn: "5.60 d", cr: "14.00 d (1.048)", pi: "14.00 d (0.640 / 0 Cl₂) ★", gain: "−38.9% kWh, 0 chemicals ★", gainVi: "−38,9% điện, 0 hóa chất ★", hl: true },
+            { row: "Plant B — Biological EPS/Pore (52 mg/L)", rowVi: "Trạm B — Bít lỗ EPS sinh học (52 mg/L)", fpT: "0.80", fpH: "0.78 ★", dn: "6.87 d", cr: "9.06 d (0.967)", pi: "11.26 d (0.484 / 1 CEB) ★", gain: "−50.0% kWh &amp; +24.3% run ★", gainVi: "−50,0% điện &amp; +24,3% thời gian ★", hl: true }
+          ],
+          drift: [
+            { row: "Baseline (No Transmitter Drift)", rowVi: "Chuẩn nền (Không trôi áp kế)", tb: "0.0 kPa", eb: "—", rp: "0.141", fp: "0.035", ver: "Reference accuracy", verVi: "Độ chính xác chuẩn", hl: false },
+            { row: "+2.5 kPa Positive Zero-Drift (Unguarded)", rowVi: "Trôi dương +2,5 kPa (Không bảo vệ)", tb: "+2.5 kPa", eb: "0.000", rp: "0.402", fp: "0.066", ver: "2.85× R_p error inflation", verVi: "Sai số R_p phình 2,85×", warn: true, hl: false },
+            { row: "+2.5 kPa + Relaxation J=0 Guard", rowVi: "+2,5 kPa + Tự chỉnh lúc nghỉ J=0", tb: "+2.5 kPa", eb: "+2.591 ★", rp: "0.142 ★", fp: "0.035 ★", ver: "99.6% accuracy recovered ★", verVi: "Khôi phục 99,6% độ chính xác ★", hl: true },
+            { row: "−2.0 kPa Negative Zero-Drift (Unguarded)", rowVi: "Trôi âm −2,0 kPa (Không bảo vệ)", tb: "−2.0 kPa", eb: "0.000", rp: "0.564", fp: "0.169", ver: "4.0× R_p / 4.8× f_p error!", verVi: "Sai số R_p 4,0× / f_p 4,8×!", warn: true, hl: false },
+            { row: "−2.0 kPa + Relaxation J=0 Guard", rowVi: "−2,0 kPa + Tự chỉnh lúc nghỉ J=0", tb: "−2.0 kPa", eb: "−1.909 ★", rp: "0.142 ★", fp: "0.035 ★", ver: "99.4% accuracy recovered ★", verVi: "Khôi phục 99,4% độ chính xác ★", hl: true }
+          ]
+        },
+        exp43: {
+          benchmarks: {
+            Normal_Municipal: [
+              { row: "Fixed High Scour (0.55) + CIP", rowVi: "Khí cố định cao (0,55) + CIP", tot: "$253.31", brk: "83.0 / 9.7 / 158.9", sec: "0.755", cln: "0 / 7", cl2: "70,000", life: "2.47 yr", hl: false },
+              { row: "Fixed Med Scour (0.38) + CIP", rowVi: "Khí cố định TB (0,38) + CIP", tot: "$402.45", brk: "57.8 / 19.6 / 321.5", sec: "0.525", cln: "0 / 14", cl2: "140,000", life: "1.23 yr", hl: false },
+              { row: "OEM Calendar CEB (Every 3 d)", rowVi: "Lịch OEM CEB định kỳ 3 ngày", tot: "$121.21", brk: "60.3 / 6.2 / 53.3", sec: "0.548", cln: "60 / 0", cl2: "7,500", life: "7.34 yr", hl: false },
+              { row: "Naive TMP ≥ 22 kPa CEB", rowVi: "Ngưỡng TMP ≥ 22 kPa ngây thơ", tot: "$213.56", brk: "57.5 / 10.7 / 143.1", sec: "0.523", cln: "23 / 6", cl2: "62,875", life: "2.75 yr", hl: false },
+              { row: "Energy-Only Low Scour (0.28) ⚠️", rowVi: "Chỉ tiết kiệm kWh (0,28) ⚠️", tot: "$14,887.71", brk: "48.2 / 846 / 13,852", sec: "0.438", cln: "0 / 318", cl2: "3,180,000", life: "0.05 yr", warn: true, hl: false },
+              { row: "Eco-MBR-PI (Default R_p*=1.55)", rowVi: "Eco-MBR-PI (Mặc định 1,55)", tot: "$112.15 ★", brk: "55.8 / 2.6 / 53.2", sec: "0.508 ★", cln: "25 / 0 ★", cl2: "3,125 ★", life: "7.32 yr ★", hl: true }
+            ],
+            Tropical_Coastal_Resort: [
+              { row: "Fixed High Scour (0.55) + CIP", rowVi: "Khí cố định cao (0,55) + CIP", tot: "$224.91", brk: "91.3 / 7.6 / 124.6", sec: "0.830", cln: "0 / 5", cl2: "50,000", life: "3.45 yr", hl: false },
+              { row: "Fixed Med Scour (0.38) + CIP", rowVi: "Khí cố định TB (0,38) + CIP", tot: "$305.43", brk: "63.4 / 13.8 / 225.8", sec: "0.576", cln: "0 / 9", cl2: "90,000", life: "1.92 yr", hl: false },
+              { row: "OEM Calendar CEB (Every 3 d)", rowVi: "Lịch OEM CEB định kỳ 3 ngày", tot: "$139.97", brk: "66.1 / 6.9 / 65.5", sec: "0.601", cln: "60 / 0", cl2: "7,500", life: "6.57 yr", hl: false },
+              { row: "Naive TMP ≥ 22 kPa CEB", rowVi: "Ngưỡng TMP ≥ 22 kPa ngây thơ", tot: "$134.35", brk: "63.0 / 2.5 / 68.1", sec: "0.573", cln: "22 / 0", cl2: "2,750", life: "6.28 yr", hl: false },
+              { row: "Energy-Only Low Scour (0.28) ⚠️", rowVi: "Chỉ tiết kiệm kWh (0,28) ⚠️", tot: "$5,581.36", brk: "50.6 / 315 / 5,162", sec: "0.460", cln: "0 / 154", cl2: "1,540,000", life: "0.11 yr", warn: true, hl: false },
+              { row: "Eco-MBR-PI (Default R_p*=1.55)", rowVi: "Eco-MBR-PI (Mặc định 1,55)", tot: "$131.67 ★", brk: "56.9 / 3.6 / 70.4", sec: "0.517 ★", cln: "32 / 0 ★", cl2: "4,000", life: "6.09 yr", hl: true }
+            ],
+            Industrial_Shock_Prone: [
+              { row: "Fixed High Scour (0.55) + CIP", rowVi: "Khí cố định cao (0,55) + CIP", tot: "$250.61", brk: "82.2 / 9.6 / 157.2", sec: "0.747", cln: "0 / 7", cl2: "70,000", life: "2.50 yr", hl: false },
+              { row: "Fixed Med Scour (0.38) + CIP", rowVi: "Khí cố định TB (0,38) + CIP", tot: "$298.82", brk: "57.1 / 13.8 / 225.6", sec: "0.519", cln: "0 / 10", cl2: "100,000", life: "1.73 yr", hl: false },
+              { row: "OEM Calendar CEB (Every 3 d)", rowVi: "Lịch OEM CEB định kỳ 3 ngày", tot: "$135.60", brk: "59.6 / 6.2 / 68.4", sec: "0.542", cln: "60 / 0", cl2: "7,500", life: "5.66 yr", hl: false },
+              { row: "Naive TMP ≥ 22 kPa CEB", rowVi: "Ngưỡng TMP ≥ 22 kPa ngây thơ", tot: "$130.46", brk: "56.8 / 2.4 / 70.7", sec: "0.517", cln: "23 / 0", cl2: "2,875", life: "5.45 yr", hl: false },
+              { row: "Energy-Only Low Scour (0.28) ⚠️", rowVi: "Chỉ tiết kiệm kWh (0,28) ⚠️", tot: "$10,391.36", brk: "45.5 / 590 / 9,658", sec: "0.414", cln: "0 / 263", cl2: "2,630,000", life: "0.07 yr", warn: true, hl: false },
+              { row: "Eco-MBR-PI (Default R_p*=1.55)", rowVi: "Eco-MBR-PI (Mặc định 1,55)", tot: "$127.99 ★", brk: "57.7 / 3.4 / 66.1", sec: "0.525 ★", cln: "33 / 0 ★", cl2: "4,125", life: "5.83 yr ★", hl: true }
+            ]
+          },
+          pareto: {
+            Normal_Municipal: {
+              oem: { tot: 121.21, sec: 0.548, life: 7.34 },
+              cip: { tot: 253.31, sec: 0.755, life: 2.47 },
+              pts: [
+                { rp: 0.85, tot: 118.78, elec: 55.19, chem: 5.49, mem: 56.89, sec: 0.502, ceb: 53, cip: 0, cl2: 6625, life: 6.86 },
+                { rp: 1.15, tot: 114.85, elec: 55.48, chem: 3.72, mem: 54.84, sec: 0.504, ceb: 36, cip: 0, cl2: 4500, life: 7.10 },
+                { rp: 1.40, tot: 112.93, elec: 55.72, chem: 2.89, mem: 53.68, sec: 0.507, ceb: 28, cip: 0, cl2: 3500, life: 7.25 },
+                { rp: 1.60, tot: 112.24, elec: 55.84, chem: 2.58, mem: 53.22, sec: 0.508, ceb: 25, cip: 0, cl2: 3125, life: 7.31 },
+                { rp: 1.90, tot: 111.38, elec: 56.07, chem: 2.17, mem: 52.66, sec: 0.510, ceb: 21, cip: 0, cl2: 2625, life: 7.38 },
+                { rp: 2.30, tot: 111.44, elec: 56.24, chem: 1.96, mem: 52.75, sec: 0.511, ceb: 19, cip: 0, cl2: 2375, life: 7.37 },
+                { rp: 2.80, tot: 112.48, elec: 56.44, chem: 1.75, mem: 53.86, sec: 0.513, ceb: 17, cip: 0, cl2: 2125, life: 7.21 },
+                { rp: 3.50, tot: 117.38, elec: 56.67, chem: 1.55, mem: 58.79, sec: 0.515, ceb: 15, cip: 0, cl2: 1875, life: 6.61 }
+              ]
+            },
+            Tropical_Coastal_Resort: {
+              oem: { tot: 139.97, sec: 0.601, life: 6.57 },
+              cip: { tot: 224.91, sec: 0.830, life: 3.45 },
+              pts: [
+                { rp: 0.85, tot: 139.17, elec: 56.34, chem: 7.43, mem: 73.90, sec: 0.512, ceb: 65, cip: 0, cl2: 8125, life: 5.82 },
+                { rp: 1.15, tot: 134.94, elec: 56.59, chem: 5.24, mem: 72.05, sec: 0.515, ceb: 46, cip: 0, cl2: 5750, life: 5.96 },
+                { rp: 1.40, tot: 132.66, elec: 56.81, chem: 4.09, mem: 70.93, sec: 0.517, ceb: 36, cip: 0, cl2: 4500, life: 6.04 },
+                { rp: 1.60, tot: 131.21, elec: 56.99, chem: 3.41, mem: 70.11, sec: 0.518, ceb: 30, cip: 0, cl2: 3750, life: 6.10 },
+                { rp: 1.90, tot: 130.06, elec: 57.20, chem: 2.84, mem: 69.40, sec: 0.520, ceb: 25, cip: 0, cl2: 3125, life: 6.16 },
+                { rp: 2.30, tot: 129.54, elec: 57.46, chem: 2.50, mem: 68.97, sec: 0.522, ceb: 22, cip: 0, cl2: 2750, life: 6.20 },
+                { rp: 2.80, tot: 129.28, elec: 57.69, chem: 2.16, mem: 68.87, sec: 0.524, ceb: 19, cip: 0, cl2: 2375, life: 6.21 },
+                { rp: 3.50, tot: 130.48, elec: 58.06, chem: 1.82, mem: 70.16, sec: 0.528, ceb: 16, cip: 0, cl2: 2000, life: 6.09 }
+              ]
+            },
+            Industrial_Shock_Prone: {
+              oem: { tot: 135.60, sec: 0.542, life: 5.66 },
+              cip: { tot: 250.61, sec: 0.747, life: 2.50 },
+              pts: [
+                { rp: 0.85, tot: 134.81, elec: 57.22, chem: 6.47, mem: 69.64, sec: 0.520, ceb: 63, cip: 0, cl2: 7875, life: 5.56 },
+                { rp: 1.15, tot: 131.04, elec: 57.44, chem: 4.71, mem: 67.80, sec: 0.522, ceb: 46, cip: 0, cl2: 5750, life: 5.69 },
+                { rp: 1.40, tot: 128.96, elec: 57.61, chem: 3.79, mem: 66.73, sec: 0.524, ceb: 37, cip: 0, cl2: 4625, life: 5.78 },
+                { rp: 1.60, tot: 127.67, elec: 57.76, chem: 3.27, mem: 65.89, sec: 0.525, ceb: 32, cip: 0, cl2: 4000, life: 5.85 },
+                { rp: 1.90, tot: 126.20, elec: 57.96, chem: 2.66, mem: 64.98, sec: 0.527, ceb: 26, cip: 0, cl2: 3250, life: 5.92 },
+                { rp: 2.30, tot: 125.36, elec: 58.21, chem: 2.25, mem: 64.38, sec: 0.529, ceb: 22, cip: 0, cl2: 2750, life: 5.97 },
+                { rp: 2.80, tot: 125.45, elec: 58.37, chem: 2.04, mem: 64.53, sec: 0.531, ceb: 20, cip: 0, cl2: 2500, life: 5.96 },
+                { rp: 3.50, tot: 126.12, elec: 58.50, chem: 1.84, mem: 65.37, sec: 0.532, ceb: 18, cip: 0, cl2: 2250, life: 5.88 }
+              ]
+            }
+          }
+        }
+      };
+
       /* Exact Verified Data for Technical Note #03 (exp3_1, exp3_2, exp3_3 JSON) */
       const DATA_N3 = {
         exp31: {
@@ -1745,13 +2066,107 @@
           note1Sub: "PINN-ASM1 soft-sensing, DO drift detection, and Tapered Conformal-ABAC",
           note2Title: "Note #02 (Jan 2027)",
           note2Sub: "Tropical toxic-shock early warning (+10h), fault isolation & N₂O carbon self-audit",
-          note3Title: "Note #03 (Jan 2027 · Latest)",
+          note3Title: "Note #03 (Jan 2027)",
           note3Sub: "GeoChem-Tobit river heavy metals (2,738 USGS records) & Split-Conformal ICP-MS screening",
-          note4Title: "Note #04 (Planned)",
-          note4Sub: "Physics-informed MBR transmembrane-pressure fouling & backwash optimization",
-          navNote03: "Note #03 · River Metals (New)",
+          note4Title: "Note #04 (Jan 2027 · Latest)",
+          note4Sub: "PI-MBR resistance decomposition, sub-critical TMP-jump warning & 180-day PVDF lifecycle control",
+          note5Title: "Note #05 (Planned)",
+          note5Sub: "Anaerobic UASB/AD biogas instability, VFA/alkalinity early warning & foaming control",
+          navNote04: "Note #04 · MBR Fouling (New)",
+          navNote03: "Note #03 · River Metals",
           navNote02: "Note #02 · Tropical & N₂O",
           navNote01: "Note #01 · PINN-ASM1",
+          n4TocAbstract: "Abstract & Provenance",
+          n4TocTwin: "1. Multi-Section PVDF Twin & PI-MBR",
+          n4TocExp41: "2. Hidden R_c/R_p & TMP-Jump Warning",
+          n4TocExp42: "3. Air-Scour Paradox & Drift Guard",
+          n4TocExp43: "4. 180-Day Lifecycle & Pareto Explorer",
+          n4TocLim: "5. Honest Limits & Field Protocol",
+          n4TocRepro: "6. Raw Data & OpenAlex Refs",
+          n4MetaSeries: "WaterTech Open Research · Technical Note #04",
+          n4MetaDate: "Published January 1, 2027",
+          n4MetaDomain: "Submerged Hollow-Fiber MBRs, Membrane Physics & Lifecycle Control",
+          n4Title: "Physics-Informed Resistance Decomposition (PI-MBR), Early Warning of Sub-Critical TMP Jumps, and Lifecycle-Optimal Air-Scour + Chemical Cleaning (CEB/CIP) Scheduling in Submerged Hollow-Fiber MBRs",
+          n4Authors: "<strong>Nguyen Ngoc Huy</strong> · WaterTech Explained Applied Research (Peer-reviewed 5-section mechanistic PVDF hollow-fiber Digital Twin; 25,920-cycle 180-day closed-loop lifecycle audits)",
+          n4AuditJsonLink: "Inspect Note #04 audit JSON →",
+          n4AbstractP1: "Submerged hollow-fiber Membrane Bioreactors (0.04 µm PVDF) are the workhorse of space-constrained coastal resorts, urban retrofits, and industrial wastewater reuse, yet routine SCADA logs only one lumped Transmembrane Pressure (TMP)—hiding whether fouling stems from hydraulically reversible sludge cake (R<sub>c</sub>) or tightly-bound EPS/SMP pore blocking (R<sub>p</sub>). Operators who crank coarse-bubble air-scour blowers to fight rising TMP often double blower electricity while shearing flocs into extra colloidal SMP (Meng et al., 2007), whereas waiting for static 28 kPa alarms leaves only 1.4–2.3 days before Cho–Fane Stage-3 TMP-jump runaway forces harsh 2,500 ppm NaOCl Recovery CIPs (10,000 ppm·h, 80× harsher PVDF aging than gentle 250 ppm CEBs).",
+          n4AbstractP2: "We build and verify a Numba-accelerated 5-section mechanistic hollow-fiber MBR Digital Twin (reproducing emergent 14.7× Stage-3 TMP jumps and non-monotonic air-scour U-curves) and introduce a zero-training, strictly causal Cycle-Perturbation Observer (PI-MBR) that decomposes R<sub>c</sub> vs. R<sub>p</sub> from routine 10-minute filtration/backwash SCADA alone (zero lab EPS assays). Across 18 multi-week stress runs, PI-MBR slashes out-of-distribution f<sub>pore</sub> error by −23% to −91% vs. ML baselines (holding 0.035–0.040 MAE even under ±15% parameter mismatch) and cuts EPS-shock RUL error −70.3% (1.65 vs. 5.55 d, firing +5.39 d causal lead vs. 1.37 d for SCADA 28 kPa). In 180-day (25,920-cycle) closed-loop benchmarks across Municipal, Tropical Coastal Resort, and Industrial Shock-Prone plants, coupling PI-MBR with an analytical Feedforward Critical-Flux Air-Scour Floor (clamped &lt; 0.46 breakage ceiling) delivers the lowest Full Lifecycle Cost ($112–$132/1,000 m³) across all 3 scenarios with 0 emergency CIPs, −45% to −58% fewer CEBs than OEM 3-day schedules, and 5.8–7.3 yr PVDF lifespan—while exposing the catastrophic kWh-Only Low-Scour Trap (154–318 CIPs, &lt; 2-month membrane death).",
+          n4CharterText: "<strong>Mechanistic Transparency &amp; Scientific Integrity Charter:</strong> Multi-month full-scale hollow-fiber MBR SCADA datasets paired with EPS/SMP assays and destructive PVDF chlorine-aging logs remain proprietary to OEMs (our open-data audit verified that public repositories such as MBR-Net restrict commercial plant logs). Rather than fabricating plant records, Technical Note #04 grounds every equation in 12 peer-reviewed canonical membrane papers verified via OpenAlex and discloses every failure boundary honestly: in-distribution ML RUL advantage on stationary plants, causal unpredictability of unannounced weekend resort surges, 4× sensor-drift error without our zero-cost J=0 relaxation auto-zero guard, and the brutal kWh-only low-scour failure mode.",
+          n4Kpi1: "Causal PI-MBR alarm lead before EPS-shock TMP jump (3.9× earlier than SCADA 28 kPa) with −70.3% RUL MAE vs. HistGBR",
+          n4Kpi2: "Blower kWh saved at identical 18 kPa TMP via R<sub>c</sub>/R<sub>p</sub> routing (0 Cl₂ on cake; +24% longer runtime on EPS pore shock)",
+          n4Kpi3: "Feedforward Critical-Flux Eco-MBR-PI wins 180-day Full Lifecycle Cost ($112–$132/km³) across all 3 plant regimes with 0 emergency CIPs",
+          n4Kpi4: "Zero-cost J=0 relaxation pressure check eliminates 4× TMP gauge zero-drift error (0.564 → 0.142 × 10¹² m⁻¹ R<sub>p</sub> MAE)",
+          n4S1Title: "1. Multi-Section PVDF Digital Twin (MBR-MultiSec-PVDF) & Cycle-Perturbation Observer",
+          n4S1P1: "To capture Cho–Fane (2002) sub-critical TMP jumps realistically without hand-coded jump switches, we partition a commercial 2,500 m² (~1,000 m³/d) submerged hollow-fiber cassette into N = 5 parallel air-scour shear zones (outer well-scoured 1.42× down to inner sludging dead zone 0.44×) coupled through a shared permeate header at constant imposed average flux J<sub>set</sub>(t) across 144 ten-minute filtration/backwash cycles per day. Local critical flux J<sub>crit,k</sub> scales with shear, MLSS, and viscosity (Ognier et al., 2003); exceeding SAD<sub>m</sub> = 0.46 Nm³/m²·h shears activated-sludge flocs and releases colloidal SMP (Meng et al., 2007); and cumulative NaOCl exposure tracks against a 350,000 ppm·h PVDF warranty ceiling (Rabuni et al., 2014; Gan et al., 2021). Unit verification confirms exact water viscosity parity, an emergent 14.7× Stage-3 TMP jump (0.78 → 11.44 kPa/d at Day 21.22), and a non-monotonic air-scour U-curve.",
+          n4S1P2: "<strong>Zero-Training Cycle-Perturbation Physics Observer (PI-MBR):</strong> Every filtration-to-backwash cycle naturally perturbs the membrane 144 times daily. Normalizing noisy SCADA TMP<sub>start</sub> and TMP<sub>end</sub> (σ = 0.35 kPa) by Vogel–Fulcher–Tammann viscosity μ(T) and flux J separates hydraulically removable compressible cake R̂<sub>c</sub> from chemically removable EPS/pore resistance R̂<sub>p</sub> algebraically without lab EPS assays or training data—then forecasts remaining days to the Cho–Fane Stage-3 knee (~24.5 kPa at rolling 24h peak flux J<sub>peak</sub>).",
+          fig10Cap: "<strong>Figure 10.</strong> Strictly causal PI-MBR resistance decomposition and TMP-jump early warning across 18 runs (σ<sub>TMP</sub> = 0.35 kPa, zero lab EPS assays). (a) Under an unmeasured Day-5 industrial EPS shock (+55 mg/L SMP), PI-MBR fires a causal alarm −5.39 d before 35 kPa (3.9× earlier than static SCADA 28 kPa at −1.37 d, 0 false alarms). (b) Hidden R<sub>p</sub>+R<sub>irr</sub> and diurnal reversible cake R<sub>c</sub> tracked in real time from routine SCADA alone. (c) Out-of-distribution f<sub>pore</sub> MAE across all 6 regimes: PI-MBR stays flat at 0.031–0.034 (0.035–0.040 under ±15% parameter mismatch), beating MLP by up to −90.7% on High-MLSS Cake and −81.4% on Cold Winter 14 °C. (d) 7-day pre-jump RUL MAE: PI-MBR cuts EPS-shock error −70.3% vs. HistGBR (1.65 vs. 5.55 d) while transparently noting HistGBR's in-distribution advantage on stationary municipal runs (click to enlarge 300 DPI).",
+          n4S2Title: "2. Experiment 4.1: Hidden Cake vs. Pore Decomposition & Causal TMP-Jump Early Warning",
+          n4S2P1: "We benchmark zero-training PI-MBR (plus a ±15% parameter-mismatch audit) against supervised Ridge, HistGBR, and MLP baselines trained on 10 normal-municipal runs (with calendar day strictly excluded to prevent time leakage) and 3-day linear TMP extrapolation across 6 operating regimes (3 diurnal-phase seeds each = 18 runs):",
+          n41TabDecomp: "Hidden f_pore Decomposition (6 Regimes)",
+          n41TabRul: "7-Day Pre-Jump RUL & Alarm Lead Time",
+          n4S3Title: "3. Experiment 4.2: Air-Scour Floc-Breakage Paradox, Identical-TMP Dilemma & Gauge Drift Guard",
+          n4S3P1: "Sweeping specific air-scour aeration demand SAD<sub>m</sub> from 0.18 to 0.84 Nm³/m²·h quantifies the Meng et al. (2007) floc-breakage trap: beyond 0.46 Nm³/m²·h, excess bubble shear releases +49 mg/L colloidal SMP, doubling blower power (0.625 → 1.141 kWh/m³) while cutting safe runtime on EPS shocks from 23.3 d back down to 17.7 d (−24%). Toggle below between the clinical Identical-TMP (18.0 kPa) actuator audit and our honest TMP pressure-transmitter zero-drift stress test:",
+          n42TabDil: "Identical-TMP (18 kPa) Actuator Dilemma",
+          n42TabDrift: "TMP Gauge Zero-Drift & J=0 Guard",
+          fig11Cap: "<strong>Figure 11.</strong> (a, b) Air-Scour Floc-Breakage Paradox: operating above 0.46 Nm³/m²·h doubles blower energy and injects +49 mg/L sheared colloidal SMP, cutting safe runtime −24% to −43%. (c) Identical-TMP (18.0 kPa) clinical test: Plant A (cake, true f<sub>p</sub> = 0.35, PI = 0.32) receives mechanical scour restoration (0 Cl₂, −38.9% blower kWh vs. naive crank 0.72), whereas Plant B (EPS pore, true f<sub>p</sub> = 0.80, PI = 0.78) receives 1 gentle 250 ppm CEB + low scour (−50.0% blower kWh AND +24.3% longer safe runtime than cranking scour!). (d) Sensor-drift audit: an unguarded −2.0 kPa gauge shift inflates R<sub>p</sub> MAE 4× (0.141 → 0.564), while checking existing gauge pressure during each 1-min J=0 relaxation pause restores 99.4% accuracy (0.142) at zero hardware cost (click to enlarge 300 DPI).",
+          n4S4Title: "4. Experiment 4.3: 180-Day Full-Lifecycle Closed-Loop Optimization & Interactive Explorer",
+          n4S4P1: "We close the control loop across 180 continuous operating days (25,920 ten-minute cycles per run) on three annual plant scenarios (Normal Municipal, Tropical Coastal Resort with weekend surges + holiday EPS spikes, and Industrial Shock-Prone with 4 unannounced EPS shock weeks), comparing 6 strategies on true <strong>Full Lifecycle Cost ($/1,000 m³)</strong> = Electricity ($0.11/kWh) + Chemicals ($18/CEB, $240/CIP) + PVDF Capital Amortization ($137,500 train, 350,000 ppm·h warranty) + Downtime Shortfall. During prototyping, feedback-only scour lagged behind rapid diurnal peaks and tripped 1–2 emergency CIPs; adding an analytical <strong>Feedforward Critical-Flux Air-Scour Floor</strong> (clamped ≤ 0.45 below floc breakage) eliminated every emergency CIP across all 3 regimes:",
+          n43ScenMun: "Normal Municipal",
+          n43ScenRes: "Tropical Coastal Resort",
+          n43ScenInd: "Industrial Shock-Prone",
+          n4S4P2: "<strong>Interactive 180-Day Lifecycle Cost, Energy &amp; PVDF Lifespan Explorer:</strong> Slide the irreversible pore-blocking CEB trigger threshold R<sub>p</sub>* (×10¹² m⁻¹) across all three plant regimes below to explore the live trade-off between chemical cleaning frequency, specific energy, cumulative NaOCl aging, projected PVDF lifespan, and total $/1,000 m³ cost vs. OEM 3-day calendar cleaning and reactive CIP:",
+          n4SliderLabel: "Eco-MBR-PI Pore Trigger R<sub>p</sub>* (Lower = Frequent Gentle CEBs; Higher = Risk CIP)",
+          fig12Cap: "<strong>Figure 12.</strong> 180-day (25,920-cycle) full-lifecycle closed-loop MBR evaluation. (a) Feedforward Critical-Flux Eco-MBR-PI achieves the #1 lowest Total Lifecycle Cost across all 3 scenarios ($112.15 Municipal, $131.67 Resort, $127.99 Industrial) with 0 emergency CIPs, cutting total cost −41% to −56% vs. reactive CIP and saving 45%–58% CEBs vs. OEM 3-day schedules—while exposing the off-scale kWh-Only Low-Scour Trap ($5,581–$14,888/km³, 154–318 CIPs). (b) Specific energy vs. projected PVDF lifespan on Industrial Shock-Prone: Eco-MBR-PI delivers the longest lifespan (5.8 yr) at 0.525 kWh/m³. (c) Stable daily TMP across 4 unannounced industrial EPS shock weeks. (d) Smooth lifecycle cost valley across the R<sub>p</sub>* trigger sweep (click to enlarge 300 DPI).",
+          n4S5Title: "5. Honest Limitations, Negative Results & Field Commissioning Protocol",
+          n4S5Intro: "Consistent with our Scientific Integrity Charter, five concrete boundaries and field commissioning steps govern real-world submerged hollow-fiber MBR deployment:",
+          n4Lim1: "<strong>Peer-reviewed mechanistic simulator vs. proprietary OEM SCADA logs:</strong> Because long-term commercial MBR logs paired with EPS assays and membrane autopsies are unpublished, absolute field thresholds (clean membrane R<sub>m</sub>, backwash efficiency η<sub>bw</sub>, and reference J<sub>crit,ref</sub>) MUST be calibrated during commissioning via a 1-day Le-Clech (2003) flux-step test and clean-water permeability check.",
+          n4Lim2: "<strong>Supervised ML outperforms zero-shot PI-MBR inside stationary training distributions:</strong> On steady Standard Municipal and Tropical runs identical to training logs, HistGBR achieves tighter 7-day RUL MAE (0.31–0.84 d vs. 1.93–2.26 d). PI-MBR's practical advantage is zero-training resilience whenever seasons, MLSS, or industrial EPS shocks move out-of-distribution (−23% to −91% f<sub>pore</sub> error; −70.3% EPS-shock RUL MAE).",
+          n4Lim3: "<strong>Unannounced future resort surges cannot be predicted strictly causally:</strong> On Coastal_Weekend_Surge, every causal predictor suffers 6.27–7.57 d RUL error because no sensor can observe Friday check-ins on Tuesday. Coastal resorts should pair PI-MBR with a simple occupancy/weekend calendar feedforward.",
+          n4Lim4: "<strong>TMP transmitter zero-drift breaks unguarded observers:</strong> A −2.0 kPa pressure-gauge zero shift inflates unguarded R<sub>p</sub> MAE 4× (0.141 → 0.564 × 10¹² m⁻¹). Always enable the zero-cost J=0 relaxation auto-zero check in PLC logic (99.4% recovery) and verify differential suction transmitter lines quarterly.",
+          n4Lim5: "<strong>Never optimize MBR blower kWh/m³ in isolation (the kWh-Only Trap):</strong> Throttling SAD<sub>m</sub> to 0.28 without critical-flux feedforward drops nominal power to 0.41–0.46 kWh/m³ yet triggers 154–318 emergency CIPs in 180 days, destroying PVDF cassettes in &lt; 2 months ($5,581–$14,888/km³). Always couple air-scour throttling with a Feedforward Critical-Flux Floor and track full $/1,000 m³ lifecycle cost.",
+          n4S6Title: "6. Raw Audit Data & OpenAlex-Verified Primary References",
+          n4S6P1: "All tables, 300-DPI figures, and the interactive 180-Day MBR Lifecycle Explorer in Technical Note #04 trace deterministically to the unmodified experiment JSON outputs below:",
+          tryMbrLabLink: "Open interactive 60fps MBR Fouling Lab →",
+          n4RefsHeading: "Primary Literature References (12 Canonical DOIs Verified via OpenAlex)",
+          n41: {
+            decomp: {
+              cap: "Table 8A. Experiment 4.1: Hidden Pore-Fraction (f_pore) Decomposition MAE Across 6 Regimes (18 Runs, σ_TMP = 0.35 kPa, Zero Lab EPS Assays)",
+              cols: ["Operating Regime (3 Seeds)", "Jump Day", "Fixed 50/50", "Ridge", "HistGBR", "MLP", "PI-MBR (0 Data)", "PI-MBR (±15% Mis.)", "PI-MBR vs. ML"],
+              takeaway: "Zero-training PI-MBR holds f_pore MAE flat at 0.031–0.034 across every out-of-distribution shift (0.035–0.040 even under ±15% parameter mismatch), cutting error −23% to −91% vs. MLP/HistGBR while honestly reporting HistGBR's in-distribution edge on stationary municipal runs."
+            },
+            rul: {
+              cap: "Table 8B. Experiment 4.1: 7-Day Pre-Jump RUL MAE & Strictly Causal Alarm Lead Time Before 35 kPa",
+              cols: ["Operating Regime", "Linear 3d TMP", "HistGBR RUL", "MLP RUL", "PI-MBR RUL", "SCADA 28 kPa Lead", "PI-MBR Lead (±15%)", "Early FA (&gt;10d)"],
+              takeaway: "On Unmeasured EPS Shock (Day 5), PI-MBR slashes 7-day RUL error −70.3% vs. HistGBR (1.65 vs. 5.55 d) and −84.5% vs. Linear TMP (10.64 d), warning +5.39 d ahead of 35 kPa (3.9× earlier than SCADA 28 kPa, 0 false alarms). Unannounced weekend surges stay hard for all causal models (6.27–7.57 d)."
+            }
+          },
+          n42: {
+            dilemma: {
+              cap: "Table 9A. Experiment 4.2 Part B: Identical-TMP (18.0 kPa) Clinical Actuator Misrouting Audit",
+              cols: ["Plant State (TMP = 18.0 kPa)", "True f_p", "PI Est. f_p", "Do Nothing", "Naive Crank 0.72 (kWh)", "PI-MBR Targeted (kWh / Cl₂)", "Engineering Gain"],
+              takeaway: "Both plants show the exact same 18.0 kPa on SCADA, yet PI-MBR separates reversible cake (0.32 -> mechanical scour, 0 Cl₂, −38.9% kWh) from biological EPS pore blocking (0.78 -> 1 gentle 250 ppm CEB + low scour, −50.0% kWh AND +24.3% longer safe runtime!)."
+            },
+            drift: {
+              cap: "Table 9B. Experiment 4.2 Part C: Honest TMP Transmitter Zero-Drift Stress Test & Zero-Flow (J=0) Auto-Zero Guard",
+              cols: ["Sensor Fault Scenario", "True Bias", "Guard Est. Bias", "R_p MAE (×10¹² m⁻¹)", "f_pore MAE", "Operational Verdict"],
+              takeaway: "An unguarded −2.0 kPa pressure transmitter zero shift inflates R_p error 4.0× (0.141 → 0.564) and f_pore error 4.8× (0.035 → 0.169). Reading existing gauge pressure during every 1-min J=0 relaxation pause restores 99.4% accuracy (0.142) at zero hardware cost."
+            }
+          },
+          n43: {
+            capPrefix: "Table 10. Experiment 4.3: 180-Day (25,920-Cycle) Full-Lifecycle Closed-Loop Benchmark — ",
+            cols: ["Control Strategy", "Total ($/km³)", "Elec / Chem / Mem", "SEC (kWh/m³)", "CEB / CIP", "Cum. Cl₂ (ppm·h)", "PVDF Life"],
+            takeaways: {
+              Normal_Municipal: "Feedforward Critical-Flux Eco-MBR-PI ranks #1 ($112.15/km³, 0 CIPs, −58% CEBs vs. OEM 3d, 7.3 yr PVDF life) while Energy-Only Low Scour (SAD=0.28) exposes the catastrophic kWh-only trap (318 CIPs, $14,888/km³, 0.05 yr life!).",
+              Tropical_Coastal_Resort: "Across weekend occupancy surges and holiday EPS spikes, Eco-MBR-PI ranks #1 ($131.67/km³, 0 CIPs, −14.0% SEC vs. OEM 0.601, −47% CEBs, 6.1 yr PVDF life), cutting total cost −41% vs. Fixed High Reactive CIP.",
+              Industrial_Shock_Prone: "Across 4 unannounced industrial EPS shock weeks, Eco-MBR-PI ranks #1 on BOTH total cost ($127.99/km³) AND PVDF lifespan (5.8 yr vs. OEM 5.7 yr & Naive TMP 5.5 yr), with 0 emergency CIPs and −45% fewer CEBs than OEM."
+            }
+          },
+          n4ParetoLabels: {
+            tot: "Full Lifecycle Cost", elec: "Electricity (Blower + Pump)", chem: "Cleaning Chemicals (CEB/CIP)", mem: "PVDF Membrane Amortization",
+            sec: "Specific Energy (SEC)", clean: "Maintenance CEB / Recovery CIP", cl2: "Cumulative NaOCl Aging", life: "Projected PVDF Membrane Life",
+            vsOem: "Savings vs. OEM Calendar 3d", vsCip: "Savings vs. Fixed High + CIP",
+            axX: "Eco-MBR-PI Pore Trigger R_p* (×10¹² m⁻¹)", axY: "180-Day Lifecycle Cost ($ / 1,000 m³) ← cheaper"
+          },
           n3TocAbstract: "Abstract & Saigon Lineage",
           n3TocData: "1. USGS Data & Olsen-Tobit",
           n3TocExp31: "2. Kd Partitioning & 12-Target",
@@ -2017,13 +2432,107 @@
           note1Sub: "Cảm biến ảo PINN-ASM1, tự hiệu chuẩn trôi DO và điều khiển sục khí phân tầng Conformal-ABAC",
           note2Title: "Báo cáo #02 (01/2027)",
           note2Sub: "Nhận dạng sốc độc nhiệt đới (+10h), cách ly lỗi đầu dò DO & tự kiểm toán phát thải N₂O",
-          note3Title: "Báo cáo #03 (01/2027 · Mới nhất)",
+          note3Title: "Báo cáo #03 (01/2027)",
           note3Sub: "Cảm biến ảo kim loại nặng sông ngòi GeoChem-Tobit (2.738 mẫu USGS) & sàng lọc Conformal ICP-MS",
-          note4Title: "Báo cáo #04 (Dự kiến)",
-          note4Sub: "Mô hình hóa nghẹt màng MBR (TMP) kết hợp vật lý & tối ưu rửa ngược hóa chất",
-          navNote03: "Báo cáo #03 · Kim loại nặng (Mới)",
+          note4Title: "Báo cáo #04 (01/2027 · Mới nhất)",
+          note4Sub: "Phân tách trở kháng màng MBR (PI-MBR), cảnh báo nhảy áp TMP & tối ưu vòng đời PVDF 180 ngày",
+          note5Title: "Báo cáo #05 (Dự kiến)",
+          note5Sub: "Cảnh báo mất ổn định kỵ khí UASB/AD, tỷ số VFA/kiềm & kiểm soát tạo bọt biogas",
+          navNote04: "Báo cáo #04 · Màng MBR (Mới)",
+          navNote03: "Báo cáo #03 · Kim loại nặng",
           navNote02: "Báo cáo #02 · Nhiệt đới & N₂O",
           navNote01: "Báo cáo #01 · PINN-ASM1",
+          n4TocAbstract: "Tóm tắt & Tính minh bạch",
+          n4TocTwin: "1. Bản sao số PVDF 5 vùng & PI-MBR",
+          n4TocExp41: "2. Tách R_c/R_p & Cảnh báo nhảy áp",
+          n4TocExp42: "3. Nghịch lý thổi khí & Chống trôi áp",
+          n4TocExp43: "4. Tối ưu 180 ngày & Khám phá Pareto",
+          n4TocLim: "5. Giới hạn & Quy trình chạy thử",
+          n4TocRepro: "6. Dữ liệu gốc & Tham khảo OpenAlex",
+          n4MetaSeries: "WaterTech Open Research · Báo cáo Khoa học #04",
+          n4MetaDate: "Công bố ngày 01/01/2027",
+          n4MetaDomain: "Màng sợi rỗng MBR ngập nước, Vật lý nghẹt màng & Điều khiển Vòng đời",
+          n4Title: "Phân tách Trở kháng Màng nhúng Vật lý (PI-MBR), Cảnh báo sớm Nhảy áp TMP dưới Thông lượng tới hạn và Tối ưu Vòng đời Khí thổi rửa + Rửa hóa chất (CEB/CIP) cho MBR sợi rỗng ngập nước",
+          n4Authors: "<strong>Nguyễn Ngọc Huy</strong> · Nghiên cứu Ứng dụng WaterTech Explained (Bản sao số cơ chế PVDF sợi rỗng 5 vùng kiểm định theo tạp chí quốc tế; kiểm toán vòng kín 180 ngày / 25.920 chu kỳ)",
+          n4AuditJsonLink: "Xem dữ liệu kiểm toán JSON Báo cáo #04 →",
+          n4AbstractP1: "Hệ thống màng sinh học sợi rỗng ngập nước (MBR PVDF 0,04 µm) là lựa chọn chủ lực tại các khu nghỉ dưỡng ven biển, nâng cấp trạm đô thị hẹp quỹ đất và tái sử dụng nước công nghiệp, nhưng SCADA thông thường chỉ ghi nhận duy nhất một đường áp suất xuyên màng tổng (TMP) — che giấu bản chất nghẹt màng là bánh bùn hoàn nguyên thủy lực (R<sub>c</sub>) hay bít lỗ màng do EPS/SMP bám chặt (R<sub>p</sub>). Vận hành viên khi thấy TMP tăng thường vặn mạnh máy thổi khí rửa màng, làm tăng gấp đôi điện năng đồng thời cắt vỡ bông bùn giải phóng thêm SMP dạng keo (Meng và cs., 2007); còn chờ báo động tĩnh 28 kPa chỉ còn 1,4–2,3 ngày trước cú nhảy áp giai đoạn 3 của Cho–Fane, buộc phải rửa hồi phục CIP đậm đặc 2.500 ppm NaOCl (10.000 ppm·h, làm lão hóa PVDF nặng gấp 80 lần một đợt rửa bảo trì CEB nhẹ 250 ppm).",
+          n4AbstractP2: "Chúng tôi xây dựng và kiểm định Bản sao số màng sợi rỗng 5 vùng tăng tốc bằng Numba (tái lập tự nhiên cú nhảy áp Giai đoạn 3 tăng tốc 14,7× và đường cong chữ U nghịch lý khí thổi rửa) cùng Bộ quan sát Nhiễu động Chu kỳ nhân quả không cần huấn luyện (PI-MBR) giúp tách R<sub>c</sub> và R<sub>p</sub> chỉ từ dữ liệu SCADA lọc/rửa ngược 10 phút thông thường (0 mẫu phân tích EPS phòng lab). Trên 18 kịch bản kiểm thử kéo dài nhiều tuần, PI-MBR giảm −23% đến −91% sai số tỷ lệ bít lỗ f<sub>pore</sub> ngoài phân bố so với mô hình học máy (giữ vững MAE 0,035–0,040 ngay cả khi sai lệch tham số màng ±15%) và hạ −70,3% lỗi dự báo RUL khi dính sốc EPS không đo được (1,65 so với 5,55 ngày, phát cảnh báo sớm +5,39 ngày so với 1,37 ngày của mốc 28 kPa). Trong kiểm định vòng kín 180 ngày (25.920 chu kỳ) trên 3 kịch bản Đô thị, Resort ven biển nhiệt đới và KCN hay sốc EPS, việc ghép PI-MBR với Sàn Khí thổi rửa Truyền thẳng theo Thông lượng tới hạn (kẹp &lt; 0,46 dưới ngưỡng vỡ bông) đạt Tổng chi phí Vòng đời thấp nhất (112–132 USD/1.000 m³) ở cả 3 kịch bản với 0 lần CIP khẩn cấp, giảm −45% đến −58% số đợt CEB so với lịch OEM 3 ngày và đạt tuổi thọ màng PVDF 5,8–7,3 năm — đồng thời phơi bày Bẫy tối ưu chỉ theo kWh (154–318 lần CIP, hỏng màng dưới 2 tháng).",
+          n4CharterText: "<strong>Cam kết Minh bạch Cơ chế &amp; Liêm chính Khoa học:</strong> Các bộ nhật ký SCADA MBR thương mại dài nhiều tháng có ghép kèm xét nghiệm EPS/SMP và dữ liệu lão hóa clo phá hủy màng PVDF vẫn thuộc quyền sở hữu kín của hãng màng (kiểm toán dữ liệu mở của chúng tôi xác nhận các kho công khai như MBR-Net khóa dữ liệu nhà máy thật). Thay vì bịa đặt dữ liệu nhà máy giả, Báo cáo #04 đặt mọi phương trình trên 12 công trình kinh điển được xác thực DOI qua OpenAlex và công bố trung thực mọi ranh giới thất bại: ưu thế của học máy có giám sát trên nhà máy tĩnh trong phân bố, giới hạn không thể tiên tri nhân quả cú tăng công suất khách resort đột ngột cuối tuần, sai số tăng 4× khi cảm biến áp trôi mốc 0 nếu thiếu cơ chế tự chỉnh J=0 không tốn chi phí, và bẫy giảm khí cực đoan.",
+          n4Kpi1: "Cảnh báo sớm nhân quả của PI-MBR trước nhảy áp sốc EPS (sớm gấp 3,9× mốc SCADA 28 kPa), giảm −70,3% RUL MAE vs. HistGBR",
+          n4Kpi2: "Điện máy thổi khí tiết kiệm ở cùng mốc 18 kPa nhờ phân tách R<sub>c</sub>/R<sub>p</sub> (0 Cl₂ khi đóng bánh bùn; +24% thời gian chạy khi sốc EPS)",
+          n4Kpi3: "Eco-MBR-PI truyền thẳng đạt Tổng chi phí Vòng đời #1 (112–132 USD/km³) trên cả 3 kịch bản với 0 lần CIP khẩn cấp",
+          n4Kpi4: "Kiểm tra áp suất nghỉ J=0 (0 chi phí phần cứng) triệt tiêu 99,4% lỗi trôi mốc 0 cảm biến TMP (0,564 → 0,142 × 10¹² m⁻¹)",
+          n4S1Title: "1. Bản sao số PVDF 5 vùng (MBR-MultiSec-PVDF) & Bộ quan sát Nhiễu động Chu kỳ",
+          n4S1P1: "Để mô phỏng trung thực hiện tượng nhảy áp TMP dưới thông lượng tới hạn của Cho–Fane (2002) mà không cài công tắc nhảy giả tạo, chúng tôi chia một cụm màng sợi rỗng ngập nước 2.500 m² (~1.000 m³/ngày) thành N = 5 vùng cắt khí song song (bên ngoài rửa mạnh 1,42× đến lõi chết bên trong 0,44×) nối chung ống góp thấm ở thông lượng trung bình J<sub>set</sub>(t) qua 144 chu kỳ 10 phút/ngày. Thông lượng tới hạn cục bộ J<sub>crit,k</sub> biến thiên theo khí thổi, MLSS và độ nhớt (Ognier và cs., 2003); vượt quá SAD<sub>m</sub> = 0,46 Nm³/m²·h sẽ cắt vỡ bông bùn nhả SMP keo (Meng và cs., 2007); và phơi nhiễm NaOCl tích lũy bám theo trần bảo hành PVDF 350.000 ppm·h (Rabuni và cs., 2014; Gan và cs., 2021). Kiểm thử đơn vị xác nhận khớp độ nhớt nước chuẩn, tự phát sinh cú nhảy áp Giai đoạn 3 tăng tốc 14,7× (0,78 → 11,44 kPa/ngày tại Ngày 21,22) và đường cong chữ U nghịch lý khí thổi rửa.",
+          n4S1P2: "<strong>Bộ quan sát Vật lý Nhiễu động Chu kỳ không cần Huấn luyện (PI-MBR):</strong> Mỗi chu kỳ lọc–rửa ngược tự tạo ra một tín hiệu kích thích vật lý miễn phí 144 lần/ngày. Chuẩn hóa chỉ số SCADA nhiễu TMP<sub>start</sub> và TMP<sub>end</sub> (σ = 0,35 kPa) theo độ nhớt Vogel–Fulcher–Tammann μ(T) và thông lượng J cho phép tách giải tích bánh bùn nén hoàn nguyên R̂<sub>c</sub> khỏi lớp bít lỗ EPS/SMP R̂<sub>p</sub> mà không cần xét nghiệm EPS hay dữ liệu huấn luyện — từ đó dự báo số ngày còn lại tới điểm gãy Cho–Fane (~24,5 kPa tại thông lượng đỉnh 24h J<sub>peak</sub>).",
+          fig10Cap: "<strong>Hình 10.</strong> Phân tách trở kháng và cảnh báo nhảy áp TMP nhân quả của PI-MBR trên 18 lần chạy (σ<sub>TMP</sub> = 0,35 kPa, 0 mẫu EPS lab). (a) Khi dính sốc EPS công nghiệp không đo được tại Ngày 5 (+55 mg/L SMP), PI-MBR báo động sớm −5,39 ngày trước mốc 35 kPa (sớm gấp 3,9× mốc tĩnh SCADA 28 kPa ở −1,37 ngày, 0 báo động giả). (b) Theo dõi trực tuyến lớp bít lỗ R<sub>p</sub>+R<sub>irr</sub> và bánh bùn dao động ngày-đêm R<sub>c</sub> chỉ từ SCADA thường. (c) Sai số tách pha f<sub>pore</sub> ngoài phân bố trên cả 6 chế độ: PI-MBR ổn định ở 0,031–0,034 (0,035–0,040 kể cả khi lệch tham số ±15%), vượt MLP tới −90,7% ở MLSS cao và −81,4% ở Mùa đông lạnh 14 °C. (d) Sai số RUL 7 ngày trước nhảy áp: PI-MBR giảm −70,3% lỗi sốc EPS so với HistGBR (1,65 vs. 5,55 ngày), đồng thời ghi nhận trung thực ưu thế của HistGBR trên kịch bản đô thị tĩnh trong phân bố (nhấn để phóng to 300 DPI).",
+          n4S2Title: "2. Thí nghiệm 4.1: Tách Bánh bùn vs. Bít lỗ màng & Cảnh báo sớm Nhảy áp TMP",
+          n4S2P1: "Chúng tôi đối chiếu PI-MBR không cần dữ liệu huấn luyện (cùng bài kiểm tra sai lệch tham số ±15%) với các mô hình có giám sát Ridge, HistGBR, MLP (huấn luyện trên 10 đợt vận hành đô thị chuẩn, loại bỏ hoàn toàn biến số ngày lịch để chống rò rỉ) và phép ngoại suy TMP tuyến tính 3 ngày trên 6 chế độ vận hành (3 hạt giống pha ngày-đêm mỗi chế độ = 18 đợt chạy):",
+          n41TabDecomp: "Tách tỷ lệ bít lỗ f_pore (6 Chế độ)",
+          n41TabRul: "Dự báo RUL 7 ngày & Độ sớm cảnh báo",
+          n4S3Title: "3. Thí nghiệm 4.2: Nghịch lý Vỡ bông Khí thổi rửa, Tình huống 18 kPa & Chống trôi áp kế",
+          n4S3P1: "Quét cường độ khí thổi rửa màng SAD<sub>m</sub> từ 0,18 đến 0,84 Nm³/m²·h định lượng rõ bẫy cắt vỡ bông của Meng và cs. (2007): vượt mốc 0,46 Nm³/m²·h, lực cắt bọt khí thô giải phóng thêm +49 mg/L SMP dạng keo, đẩy điện thổi khí tăng gần gấp đôi (0,625 → 1,141 kWh/m³) trong khi kéo thời gian chạy an toàn lúc sốc EPS tụt từ 23,3 ngày xuống còn 17,7 ngày (−24%). Chuyển tab dưới đây để xem bài toán lâm sàng cùng mức 18,0 kPa và kiểm định trôi mốc 0 cảm biến TMP:",
+          n42TabDil: "Tình huống cùng TMP 18 kPa (Bánh bùn vs. EPS)",
+          n42TabDrift: "Kiểm định trôi mốc 0 áp kế & Chốt bảo vệ J=0",
+          fig11Cap: "<strong>Hình 11.</strong> (a, b) Nghịch lý Vỡ bông Khí thổi rửa: thổi vượt 0,46 Nm³/m²·h làm gấp đôi điện năng và bơm thêm +49 mg/L SMP keo, rút ngắn thời gian chạy −24% đến −43%. (c) Thử nghiệm lâm sàng cùng TMP 18,0 kPa: Trạm A (bánh bùn, f<sub>p</sub> thực 0,35, PI = 0,32) chỉ cần khôi phục khí rửa cơ học (0 Cl₂, tiết kiệm −38,9% điện thổi khí so với vặn 0,72), còn Trạm B (bít lỗ EPS, f<sub>p</sub> thực 0,80, PI = 0,78) rửa 1 đợt CEB nhẹ 250 ppm + giữ khí thấp (tiết kiệm −50,0% điện VÀ kéo dài thời gian chạy thêm +24,3% so với vặn mạnh máy thổi!). (d) Kiểm định trôi áp kế: độ lệch âm −2,0 kPa không bảo vệ làm sai số R<sub>p</sub> tăng 4× (0,141 → 0,564), còn đọc tự động áp kế trong 1 phút nghỉ J=0 khôi phục 99,4% độ chính xác (0,142) với chi phí phần cứng bằng 0 (nhấn để phóng to 300 DPI).",
+          n4S4Title: "4. Thí nghiệm 4.3: Tối ưu Vòng đời 180 Ngày (25.920 Chu kỳ) & Trình Khám phá Tương tác",
+          n4S4P1: "Chúng tôi đóng vòng điều khiển liên tục suốt 180 ngày (25.920 chu kỳ 10 phút/đợt) trên 3 kịch bản vận hành năm (Đô thị Chuẩn, Resort ven biển Nhiệt đới có tăng tải cuối tuần + sốc lễ tết, và KCN hay sốc với 4 tuần sốc EPS không báo trước), so sánh 6 chiến lược theo <strong>Tổng Chi phí Vòng đời thực (USD/1.000 m³)</strong> = Điện năng (0,11 USD/kWh) + Hóa chất (18 USD/CEB, 240 USD/CIP) + Khấu hao màng PVDF (137.500 USD/cụm, bảo hành 350.000 ppm·h) + Thất thoát dừng lọc. Khi thử nghiệm sơ bộ, điều khiển khí phản hồi thuần bị trễ pha trước đỉnh lưu lượng sáng/cuối tuần gây 1–2 lần CIP; bổ sung <strong>Sàn Khí thổi rửa Truyền thẳng theo Thông lượng tới hạn</strong> (kẹp ≤ 0,45 dưới ngưỡng vỡ bông) đã xóa sạch toàn bộ CIP khẩn cấp trên cả 3 kịch bản:",
+          n43ScenMun: "Đô thị Chuẩn",
+          n43ScenRes: "Resort Ven biển Nhiệt đới",
+          n43ScenInd: "KCN Hay Sốc EPS",
+          n4S4P2: "<strong>Trình Khám phá Chi phí Vòng đời, Điện năng &amp; Tuổi thọ Màng PVDF 180 Ngày:</strong> Kéo thanh trượt ngưỡng kích hoạt CEB theo trở kháng bít lỗ R<sub>p</sub>* (×10¹² m⁻¹) dưới đây để quan sát trực tiếp sự đánh đổi giữa số đợt CEB/CIP, suất tiêu hao điện SEC, phơi nhiễm NaOCl tích lũy, tuổi thọ màng PVDF và tổng chi phí USD/1.000 m³ so với lịch OEM 3 ngày và rửa CIP thụ động:",
+          n4SliderLabel: "Ngưỡng kích hoạt CEB Eco-MBR-PI R<sub>p</sub>* (Thấp = CEB nhẹ thường xuyên; Cao = Rủi ro CIP)",
+          fig12Cap: "<strong>Hình 12.</strong> Đánh giá vòng kín 180 ngày (25.920 chu kỳ). (a) Eco-MBR-PI Truyền thẳng Thông lượng tới hạn xếp #1 Tổng Chi phí Vòng đời trên cả 3 kịch bản (112,15 USD Đô thị; 131,67 USD Resort; 127,99 USD KCN) với 0 lần CIP khẩn cấp, giảm −41% đến −56% chi phí so với rửa CIP thụ động và cắt giảm 45%–58% số đợt CEB so với lịch OEM 3 ngày — đồng thời phơi bày Bẫy tối ưu chỉ theo kWh nằm ngoài thang đo (5.581–14.888 USD/km³, 154–318 lần CIP). (b) Điện năng SEC vs. Tuổi thọ màng PVDF ở kịch bản KCN: Eco-MBR-PI đạt tuổi thọ dài nhất (5,8 năm) ở mức 0,525 kWh/m³. (c) Đường TMP ổn định xuyên qua 4 đợt sốc EPS công nghiệp không đo được. (d) Thung lũng chi phí vòng đời mượt theo ngưỡng R<sub>p</sub>* (nhấn để phóng to 300 DPI).",
+          n4S5Title: "5. Giới hạn Trung thực, Kết quả Âm tính & Quy trình Chạy thử Thực địa",
+          n4S5Intro: "Theo đúng Cam kết Liêm chính Khoa học, năm giới hạn cụ thể và bước hiệu chuẩn dưới đây cần tuân thủ khi triển khai tại trạm MBR thực tế:",
+          n4Lim1: "<strong>Mô phỏng cơ chế kiểm định tạp chí vs. SCADA thương mại đóng kín:</strong> Vì nhật ký MBR thương mại dài hạn ghép kèm mẫu EPS và mổ xác màng không được hãng công bố mở, các thông số biên thực tế (trở kháng màng sạch R<sub>m</sub>, hiệu suất rửa ngược η<sub>bw</sub> và J<sub>crit,ref</sub>) BẮT BUỘC phải hiệu chuẩn khi chạy thử bằng phép thử bước thông lượng 1 ngày (Le-Clech, 2003) và đo độ thấm nước sạch.",
+          n4Lim2: "<strong>Học máy có giám sát nhỉnh hơn PI-MBR trong vùng vận hành tĩnh quen thuộc:</strong> Trên các đợt chạy Đô thị chuẩn và Nhiệt đới ổn định khớp tập huấn luyện, HistGBR đạt sai số RUL 7 ngày sát hơn (0,31–0,84 ngày vs. 1,93–2,26 ngày). Giá trị cốt lõi của PI-MBR là khả năng miễn nhiễm không cần huấn luyện khi thời tiết, MLSS hay sốc EPS vượt ra ngoài lịch sử (−23% đến −91% lỗi f<sub>pore</sub>; −70,3% lỗi RUL sốc EPS).",
+          n4Lim3: "<strong>Cú tăng tải cuối tuần bất ngờ không thể dự báo hoàn toàn nhân quả:</strong> Ở kịch bản Resort ven biển, mọi mô hình nhân quả đều có lỗi RUL 6,27–7,57 ngày vì không cảm biến nào biết trước công suất phòng cuối tuần từ thứ Ba. Trạm resort nên ghép PI-MBR với lịch đặt phòng dự báo truyền thẳng.",
+          n4Lim4: "<strong>Trôi mốc 0 cảm biến áp suất TMP làm hỏng bộ quan sát nếu không bảo vệ:</strong> Độ lệch âm −2,0 kPa làm sai số R<sub>p</sub> phình to 4× (0,141 → 0,564 × 10¹² m⁻¹). Luôn bật logic đọc tự động TMP lúc nghỉ J=0 trên PLC (khôi phục 99,4%) và kiểm tra ống xung áp suất hút hàng quý.",
+          n4Lim5: "<strong>Tuyệt đối không tối ưu riêng kWh/m³ máy thổi khí (Bẫy kWh-Only):</strong> Ép SAD<sub>m</sub> xuống 0,28 mà không có sàn truyền thẳng thông lượng tới hạn hạ điện danh nghĩa xuống 0,41–0,46 kWh/m³ nhưng kéo theo 154–318 lần CIP trong 180 ngày, hủy hoại cụm màng PVDF dưới 2 tháng (5.581–14.888 USD/km³). Luôn tính đủ Tổng Chi phí Vòng đời (Điện + Hóa chất + Khấu hao PVDF).",
+          n4S6Title: "6. Dữ liệu Kiểm toán Gốc & Tài liệu Tham khảo (Xác thực qua OpenAlex)",
+          n4S6P1: "Toàn bộ bảng số liệu, hình 300-DPI và Trình khám phá Vòng đời MBR 180 ngày trong Báo cáo #04 đều truy xuất trực tiếp từ 3 tệp JSON thực nghiệm gốc dưới đây:",
+          tryMbrLabLink: "Mở Phòng thí nghiệm Nghẹt màng MBR 60fps →",
+          n4RefsHeading: "Tài liệu tham khảo khoa học chính (12 DOI kinh điển xác thực qua OpenAlex)",
+          n41: {
+            decomp: {
+              cap: "Bảng 8A. Thí nghiệm 4.1: Sai số phân tách Tỷ lệ bít lỗ f_pore trên 6 Chế độ (18 lần chạy, σ_TMP = 0,35 kPa, 0 mẫu EPS lab)",
+              cols: ["Chế độ vận hành (3 Seed)", "Ngày nhảy áp", "Cố định 50/50", "Ridge", "HistGBR", "MLP", "PI-MBR (0 dữ liệu)", "PI-MBR (Lệch ±15%)", "PI-MBR vs. ML"],
+              takeaway: "PI-MBR không cần dữ liệu huấn luyện giữ vững sai số f_pore ở mức 0,031–0,034 trên mọi kịch bản ngoài phân bố (0,035–0,040 kể cả khi sai lệch tham số ±15%), hạ lỗi −23% đến −91% so với MLP/HistGBR, đồng thời công bố trung thực lợi thế của HistGBR trong phân bố tĩnh."
+            },
+            rul: {
+              cap: "Bảng 8B. Thí nghiệm 4.1: Sai số RUL 7 ngày trước nhảy áp & Thời gian cảnh báo sớm nhân quả trước 35 kPa",
+              cols: ["Chế độ vận hành", "Tuyến tính 3d", "HistGBR RUL", "MLP RUL", "PI-MBR RUL", "SCADA 28 kPa", "PI-MBR sớm (±15%)", "Báo sớm (&gt;10d)"],
+              takeaway: "Khi gặp Sốc EPS không đo được (Ngày 5), PI-MBR hạ −70,3% sai số RUL so với HistGBR (1,65 vs. 5,55 ngày) và −84,5% so với tuyến tính 3 ngày (10,64 ngày), cảnh báo sớm +5,39 ngày trước 35 kPa (sớm gấp 3,9× mốc 28 kPa, 0 báo giả). Tải cuối tuần không báo trước vẫn khó với mọi mô hình nhân quả (6,27–7,57 ngày)."
+            }
+          },
+          n42: {
+            dilemma: {
+              cap: "Bảng 9A. Thí nghiệm 4.2 Phần B: Bài toán lâm sàng cùng áp suất TMP = 18,0 kPa (Bánh bùn vs. Bít lỗ EPS)",
+              cols: ["Trạng thái trạm (TMP = 18,0 kPa)", "f_p thực", "PI ước lượng", "Giữ nguyên", "Vặn khí 0,72 (kWh)", "PI-MBR định hướng (kWh / Cl₂)", "Hiệu quả thực tế"],
+              takeaway: "Cả hai nhà máy hiển thị cùng 18,0 kPa trên SCADA, nhưng PI-MBR phân biệt chính xác bánh bùn hoàn nguyên (0,32 -> tăng khí vừa 0,44, 0 Cl₂, tiết kiệm −38,9% điện) với bít lỗ EPS (0,78 -> 1 CEB nhẹ 250 ppm + khí thấp, tiết kiệm −50,0% điện VÀ chạy lâu hơn +24,3%!)."
+            },
+            drift: {
+              cap: "Bảng 9B. Thí nghiệm 4.2 Phần C: Kiểm định trôi mốc 0 cảm biến áp suất TMP & Chốt tự hiệu chuẩn J=0",
+              cols: ["Kịch bản lỗi cảm biến", "Độ lệch thực", "Ước lượng J=0", "R_p MAE (×10¹² m⁻¹)", "f_pore MAE", "Kết luận vận hành"],
+              takeaway: "Độ lệch mốc 0 âm −2,0 kPa không bảo vệ thổi phồng sai số R_p lên 4,0× (0,141 → 0,564) và f_pore lên 4,8× (0,035 → 0,169). Đọc áp kế sẵn có trong 1 phút nghỉ J=0 khôi phục 99,4% độ chính xác (0,142) với chi phí phần cứng bằng 0."
+            }
+          },
+          n43: {
+            capPrefix: "Bảng 10. Thí nghiệm 4.3: Kiểm định Vòng đời Vòng kín 180 Ngày (25.920 Chu kỳ) — ",
+            cols: ["Chiến lược điều khiển", "Tổng (USD/km³)", "Điện / HC / Màng", "SEC (kWh/m³)", "CEB / CIP", "Cl₂ tích lũy (ppm·h)", "Tuổi thọ PVDF"],
+            takeaways: {
+              Normal_Municipal: "Eco-MBR-PI truyền thẳng xếp #1 (112,15 USD/km³, 0 CIP, giảm −58% CEB so với OEM 3 ngày, tuổi thọ 7,3 năm), trong khi chiến lược chỉ giảm kWh (SAD=0,28) phơi bày bẫy chết màng thảm khốc (318 lần CIP, 14.888 USD/km³, hỏng sau 0,05 năm!).",
+              Tropical_Coastal_Resort: "Xuyên suốt các đợt tăng tải cuối tuần và sốc EPS kỳ nghỉ, Eco-MBR-PI xếp #1 (131,67 USD/km³, 0 CIP, giảm −14,0% SEC so với OEM 0,601, giảm −47% CEB, tuổi thọ 6,1 năm), giảm −41% tổng chi phí so với rửa CIP thụ động.",
+              Industrial_Shock_Prone: "Qua 4 tuần sốc EPS công nghiệp không đo được, Eco-MBR-PI thắng #1 ở CẢ tổng chi phí (127,99 USD/km³) LẪN tuổi thọ PVDF (5,8 năm vs. OEM 5,7 & TMP ngây thơ 5,5 năm), 0 lần CIP và giảm −45% CEB so với OEM."
+            }
+          },
+          n4ParetoLabels: {
+            tot: "Tổng chi phí vòng đời", elec: "Điện năng (Thổi khí + Hút)", chem: "Hóa chất rửa màng (CEB/CIP)", mem: "Khấu hao màng PVDF",
+            sec: "Suất tiêu hao điện (SEC)", clean: "Số đợt CEB nhẹ / CIP nặng", cl2: "Phơi nhiễm NaOCl tích lũy", life: "Tuổi thọ màng PVDF dự kiến",
+            vsOem: "Chênh lệch vs. Lịch OEM 3 ngày", vsCip: "Tiết kiệm vs. Khí cao + CIP",
+            axX: "Ngưỡng kích hoạt CEB R_p* (×10¹² m⁻¹)", axY: "Chi phí vòng đời 180 ngày (USD/1.000 m³) ← rẻ hơn"
+          },
           n3TocAbstract: "Tóm tắt & Kế thừa sông Sài Gòn",
           n3TocData: "1. Dữ liệu USGS & Olsen-Tobit",
           n3TocExp31: "2. Phân vùng Kd & 12 chỉ tiêu",
@@ -2278,7 +2787,7 @@
 
       let curSiteLang = "en";
       let curPaperLang = "en";
-      let curNote = "03";
+      let curNote = "04";
       let curRegime = "sparse";
       let curWeather = "dry";
       let curSliderIdx = 5;
@@ -2291,22 +2800,29 @@
       let curN32Tab = "cens";
       let curN3ConfMetal = "Pb_tot";
       let curN3ConfIdx = 1;
+      let curN41Tab = "decomp";
+      let curN42Tab = "dilemma";
+      let curN43Scen = "Normal_Municipal";
+      let curN4ParetoScen = "Normal_Municipal";
+      let curN4ParetoIdx = 3;
 
       function detectInitialNote() {
         const q = (new URLSearchParams(location.search).get("note") || "").toLowerCase();
         if (q === "1" || q === "01" || q === "note01") return "01";
         if (q === "2" || q === "02" || q === "note02") return "02";
         if (q === "3" || q === "03" || q === "note03") return "03";
+        if (q === "4" || q === "04" || q === "note04") return "04";
         const h = (location.hash || "").toLowerCase();
+        if (h.startsWith("#n3-")) return "03";
         if (h.startsWith("#n2-")) return "02";
-        if (h && !h.startsWith("#n3-") && (h.startsWith("#sec-") || h === "#abstract")) return "01";
-        return "03";
+        if (h && !h.startsWith("#n4-") && (h.startsWith("#sec-") || h === "#abstract")) return "01";
+        return "04";
       }
 
       function switchNote(noteId, opts) {
-        const target = (noteId === "01" || noteId === "02" || noteId === "03") ? noteId : "03";
+        const target = (noteId === "01" || noteId === "02" || noteId === "03" || noteId === "04") ? noteId : "04";
         curNote = target;
-        ["01", "02", "03"].forEach((id) => {
+        ["01", "02", "03", "04"].forEach((id) => {
           const panel = document.getElementById("note-panel-" + id);
           const toc = document.getElementById("toc-list-" + id);
           if (panel) {
@@ -2366,7 +2882,7 @@
           if (dict[k] !== undefined) el.innerHTML = dict[k];
         });
 
-        ["lang-fallback-note", "n2-lang-fallback-note", "n3-lang-fallback-note"].forEach((id) => {
+        ["lang-fallback-note", "n2-lang-fallback-note", "n3-lang-fallback-note", "n4-lang-fallback-note"].forEach((id) => {
           const fb = document.getElementById(id);
           if (!fb) return;
           if (curSiteLang !== "en" && curSiteLang !== "vi") {
@@ -2398,6 +2914,159 @@
         renderN32Table();
         renderN33TransferTable();
         renderN3ConformalExplorer();
+        renderN41Table();
+        renderN42Table();
+        renderN43Table();
+        renderN4ParetoExplorer();
+      }
+
+      function renderN41Table() {
+        const dict = I18N[curPaperLang].n41[curN41Tab];
+        const rows = DATA_N4.exp41[curN41Tab];
+        const tbl = document.getElementById("n41-table");
+        if (!tbl || !dict || !rows) return;
+        document.getElementById("cap-n41").textContent = dict.cap;
+        tbl.querySelector("thead").innerHTML = "<tr>" + dict.cols.map((c) => `<th>${c}</th>`).join("") + "</tr>";
+        const keys = curN41Tab === "decomp"
+          ? ["row", "jd", "fix", "rid", "hgb", "mlp", "pi", "mis", "vs"]
+          : ["row", "lin", "hgb", "mlp", "pi", "s28", "lead", "fa"];
+        tbl.querySelector("tbody").innerHTML = rows.map((r) => {
+          const cells = keys.map((k, idx) => {
+            const val = (curPaperLang === "vi" && r[k + "Vi"]) ? r[k + "Vi"] : r[k];
+            if (idx === 0) return `<th>${val}</th>`;
+            let cls = "";
+            if (String(val).includes("★")) cls = ' class="cell-good"';
+            else if (r.warn && k === "fa") cls = ' class="cell-warn"';
+            return `<td data-label="${dict.cols[idx]}"${cls}>${val}</td>`;
+          }).join("");
+          return `<tr${r.hl ? ' class="row-highlight"' : ""}>${cells}</tr>`;
+        }).join("");
+        document.getElementById("n41-takeaway").textContent = dict.takeaway;
+      }
+
+      function renderN42Table() {
+        const dict = I18N[curPaperLang].n42[curN42Tab];
+        const rows = DATA_N4.exp42[curN42Tab];
+        const tbl = document.getElementById("n42-table");
+        if (!tbl || !dict || !rows) return;
+        document.getElementById("cap-n42").textContent = dict.cap;
+        tbl.querySelector("thead").innerHTML = "<tr>" + dict.cols.map((c) => `<th>${c}</th>`).join("") + "</tr>";
+        const keys = curN42Tab === "dilemma"
+          ? ["row", "fpT", "fpH", "dn", "cr", "pi", "gain"]
+          : ["row", "tb", "eb", "rp", "fp", "ver"];
+        tbl.querySelector("tbody").innerHTML = rows.map((r) => {
+          const cells = keys.map((k, idx) => {
+            const val = (curPaperLang === "vi" && r[k + "Vi"]) ? r[k + "Vi"] : r[k];
+            if (idx === 0) return `<th>${val}</th>`;
+            let cls = "";
+            if (String(val).includes("★")) cls = ' class="cell-good"';
+            else if (r.warn && (k === "rp" || k === "fp" || k === "ver")) cls = ' class="cell-bad"';
+            return `<td data-label="${dict.cols[idx]}"${cls}>${val}</td>`;
+          }).join("");
+          return `<tr${r.hl ? ' class="row-highlight"' : ""}>${cells}</tr>`;
+        }).join("");
+        document.getElementById("n42-takeaway").textContent = dict.takeaway;
+      }
+
+      function renderN43Table() {
+        const dict = I18N[curPaperLang].n43;
+        const rows = DATA_N4.exp43.benchmarks[curN43Scen];
+        const tbl = document.getElementById("n43-table");
+        if (!tbl || !dict || !rows) return;
+        const sLblKey = curN43Scen === "Normal_Municipal" ? "n43ScenMun" : (curN43Scen === "Tropical_Coastal_Resort" ? "n43ScenRes" : "n43ScenInd");
+        document.getElementById("cap-n43").textContent = dict.capPrefix + I18N[curPaperLang][sLblKey];
+        tbl.querySelector("thead").innerHTML = "<tr>" + dict.cols.map((c) => `<th>${c}</th>`).join("") + "</tr>";
+        const keys = ["row", "tot", "brk", "sec", "cln", "cl2", "life"];
+        tbl.querySelector("tbody").innerHTML = rows.map((r) => {
+          const cells = keys.map((k, idx) => {
+            const val = (curPaperLang === "vi" && r[k + "Vi"]) ? r[k + "Vi"] : r[k];
+            if (idx === 0) return `<th>${val}</th>`;
+            let cls = "";
+            if (String(val).includes("★")) cls = ' class="cell-good"';
+            else if (r.warn && (k === "tot" || k === "cln" || k === "life")) cls = ' class="cell-bad"';
+            return `<td data-label="${dict.cols[idx]}"${cls}>${val}</td>`;
+          }).join("");
+          return `<tr${r.hl ? ' class="row-highlight"' : ""}>${cells}</tr>`;
+        }).join("");
+        document.getElementById("n43-takeaway").textContent = dict.takeaways[curN43Scen];
+      }
+
+      function renderN4ParetoExplorer() {
+        const sc = DATA_N4.exp43.pareto[curN4ParetoScen];
+        const L = I18N[curPaperLang].n4ParetoLabels;
+        const slider = document.getElementById("n4-pareto-slider");
+        const svg = document.getElementById("n4-pareto-svg");
+        if (!sc || !slider || !svg) return;
+        const pt = sc.pts[curN4ParetoIdx] || sc.pts[3];
+        const ptLbl = `R_p* = ${pt.rp.toFixed(2)} × 10¹² m⁻¹`;
+        document.getElementById("n4-pareto-point-name").textContent = ptLbl;
+        slider.setAttribute("aria-valuetext", ptLbl);
+
+        const dOem = pt.tot - sc.oem.tot;
+        const dOemPct = (100 * dOem / sc.oem.tot).toFixed(1);
+        const dCip = pt.tot - sc.cip.tot;
+        const dCipPct = (100 * dCip / sc.cip.tot).toFixed(1);
+        const yrUnit = curPaperLang === "vi" ? "năm" : "yr";
+
+        document.getElementById("n4-pareto-readout").innerHTML = `
+          <div class="readout-row"><span>${L.tot}</span><strong class="cell-good">$${pt.tot.toFixed(2)} / 1,000 m³</strong></div>
+          <div class="readout-row"><span>${L.elec} / ${L.chem}</span><strong>$${pt.elec.toFixed(2)} / $${pt.chem.toFixed(2)}</strong></div>
+          <div class="readout-row"><span>${L.mem}</span><strong>$${pt.mem.toFixed(2)} / 1,000 m³</strong></div>
+          <div class="readout-row"><span>${L.sec}</span><strong>${pt.sec.toFixed(3)} kWh/m³ (OEM: ${sc.oem.sec.toFixed(3)})</strong></div>
+          <div class="readout-row"><span>${L.clean}</span><strong class="cell-good">${pt.ceb} CEB / ${pt.cip} CIP (OEM: 60 / 0)</strong></div>
+          <div class="readout-row"><span>${L.cl2}</span><strong>${pt.cl2.toLocaleString()} ppm·h (${(100 * pt.cl2 / 350000).toFixed(2)}% ${curPaperLang === "vi" ? "bảo hành" : "warranty"})</strong></div>
+          <div class="readout-row"><span>${L.life}</span><strong class="cell-good">${pt.life.toFixed(2)} ${yrUnit} (CIP: ${sc.cip.life.toFixed(2)} ${yrUnit})</strong></div>
+          <div class="readout-row"><span>${L.vsOem}</span><strong class="${dOem <= 0 ? "cell-good" : "cell-warn"}">${dOem > 0 ? "+" : "−"}$${Math.abs(dOem).toFixed(2)} (${dOem > 0 ? "+" : ""}${dOemPct}%)</strong></div>
+          <div class="readout-row"><span>${L.vsCip}</span><strong class="cell-good">−$${Math.abs(dCip).toFixed(2)} (${dCipPct}%)</strong></div>
+        `;
+
+        const pad = { l: 54, r: 22, t: 24, b: 44 };
+        const W = 480, H = 280;
+        const minX = 0.70, maxX = 3.65;
+        const allY = sc.pts.map((p) => p.tot).concat([sc.oem.tot]);
+        const minY = Math.floor((Math.min(...allY) - 4) / 5) * 5;
+        const maxY = Math.ceil((Math.max(...allY) + 5) / 5) * 5;
+        const sx = (v) => pad.l + ((v - minX) / (maxX - minX)) * (W - pad.l - pad.r);
+        const sy = (v) => H - pad.b - ((v - minY) / (maxY - minY)) * (H - pad.t - pad.b);
+
+        let grid = "";
+        for (let xv = 1.0; xv <= 3.51; xv += 0.5) {
+          const x = sx(xv);
+          grid += `<line x1="${x}" y1="${pad.t}" x2="${x}" y2="${H - pad.b}" stroke="var(--border)" stroke-dasharray="3 3" />`;
+          grid += `<text x="${x}" y="${H - pad.b + 16}" text-anchor="middle" font-size="10" fill="var(--dim)">${xv.toFixed(1)}</text>`;
+        }
+        const yStep = (maxY - minY) > 25 ? 10 : 5;
+        for (let yv = minY; yv <= maxY + 0.1; yv += yStep) {
+          const y = sy(yv);
+          grid += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="var(--border)" stroke-dasharray="3 3" />`;
+          grid += `<text x="${pad.l - 8}" y="${y + 3}" text-anchor="end" font-size="10" fill="var(--dim)">$${yv}</text>`;
+        }
+
+        const polyPts = sc.pts.map((p) => `${sx(p.rp).toFixed(1)},${sy(p.tot).toFixed(1)}`).join(" ");
+        const dots = sc.pts.map((p, idx) => {
+          const act = idx === curN4ParetoIdx;
+          return `<circle cx="${sx(p.rp).toFixed(1)}" cy="${sy(p.tot).toFixed(1)}" r="${act ? 7.5 : 4.2}" fill="${act ? "var(--emerald)" : "var(--accent)"}" stroke="var(--surface)" stroke-width="${act ? 2.5 : 1.2}" />`;
+        }).join("");
+
+        const oemY = sy(sc.oem.tot);
+        const actX = sx(pt.rp), actY = sy(pt.tot);
+        const lblAnchor = actX > 310 ? "end" : "start";
+        const lblX = actX > 310 ? (actX - 11) : (actX + 11);
+        const lblY = Math.max(pad.t + 16, actY - 15);
+
+        svg.innerHTML = `
+          ${grid}
+          <rect x="${sx(1.60).toFixed(1)}" y="${pad.t}" width="${(sx(2.85) - sx(1.60)).toFixed(1)}" height="${H - pad.t - pad.b}" fill="var(--emerald-soft)" opacity="0.55" />
+          <line x1="${pad.l}" y1="${oemY.toFixed(1)}" x2="${W - pad.r}" y2="${oemY.toFixed(1)}" stroke="var(--amber)" stroke-dasharray="5 3" stroke-width="1.4" />
+          <text x="${W - pad.r - 4}" y="${(oemY - 5).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--amber)">OEM Calendar 3d ($${sc.oem.tot.toFixed(2)}/km³)</text>
+          <line x1="${pad.l}" y1="${H - pad.b}" x2="${W - pad.r}" y2="${H - pad.b}" stroke="var(--border-hi)" />
+          <line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H - pad.b}" stroke="var(--border-hi)" />
+          <polyline fill="none" stroke="var(--accent)" stroke-width="2.4" points="${polyPts}" />
+          ${dots}
+          <text x="${lblX}" y="${lblY}" text-anchor="${lblAnchor}" font-size="9.8" font-weight="700" fill="var(--emerald)">$${pt.tot.toFixed(2)} (${pt.ceb} CEB, ${pt.life.toFixed(1)} ${yrUnit})</text>
+          <text x="${(pad.l + W - pad.r) / 2}" y="${H - 8}" text-anchor="middle" font-size="10" fill="var(--muted)">${L.axX}</text>
+          <text x="14" y="${(pad.t + H - pad.b) / 2}" text-anchor="middle" font-size="10" fill="var(--muted)" transform="rotate(-90 14 ${(pad.t + H - pad.b) / 2})">${L.axY}</text>
+        `;
       }
 
       function renderN31Table() {
@@ -2869,11 +3538,12 @@
             });
           });
         });
-        document.querySelectorAll('a[href*="custom_process_builder.html"]').forEach((a) => {
+        document.querySelectorAll('a[href*="custom_process_builder.html"], a[href*="mbr_fouling_lab.html"]').forEach((a) => {
           a.addEventListener("click", (ev) => {
             ev.preventDefault();
+            const isMbr = (a.getAttribute("href") || "").indexOf("mbr_fouling_lab.html") !== -1;
             try {
-              window.parent.postMessage({ type: "wt:open-stage", href: "simulations/custom_process_builder.html?view=3d" }, "*");
+              window.parent.postMessage({ type: "wt:open-stage", href: isMbr ? "simulations/mbr_fouling_lab.html" : "simulations/custom_process_builder.html?view=3d" }, "*");
             } catch (_) {}
           });
         });
@@ -2917,10 +3587,59 @@
           if (td && window.innerWidth <= 980) td.open = false;
         });
       });
-      ["01", "02", "03"].forEach((id) => {
+      ["01", "02", "03", "04"].forEach((id) => {
         const panel = document.getElementById("note-panel-" + id);
         if (panel) panel.addEventListener("beforematch", () => switchNote(id, { updateUrl: true }));
       });
+
+      // Wire Note #04 interactive tables & 180-Day MBR Lifecycle Explorer
+      const n41Tabs = document.getElementById("n4-exp41-tabs");
+      if (n41Tabs) {
+        n41Tabs.addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-n41]");
+          if (!btn) return;
+          curN41Tab = btn.getAttribute("data-n41");
+          n41Tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          renderN41Table();
+        });
+      }
+      const n42Tabs = document.getElementById("n4-exp42-tabs");
+      if (n42Tabs) {
+        n42Tabs.addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-n42]");
+          if (!btn) return;
+          curN42Tab = btn.getAttribute("data-n42");
+          n42Tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          renderN42Table();
+        });
+      }
+      const n43Tabs = document.getElementById("n4-exp43-tabs");
+      if (n43Tabs) {
+        n43Tabs.addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-n43]");
+          if (!btn) return;
+          curN43Scen = btn.getAttribute("data-n43");
+          n43Tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          renderN43Table();
+        });
+      }
+      const n4ScTabs = document.getElementById("n4-pareto-scen-tabs");
+      if (n4ScTabs) {
+        n4ScTabs.addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-n4sc]");
+          if (!btn) return;
+          curN4ParetoScen = btn.getAttribute("data-n4sc");
+          n4ScTabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          renderN4ParetoExplorer();
+        });
+      }
+      const n4Slider = document.getElementById("n4-pareto-slider");
+      if (n4Slider) {
+        n4Slider.addEventListener("input", (e) => {
+          curN4ParetoIdx = parseInt(e.target.value, 10) || 0;
+          renderN4ParetoExplorer();
+        });
+      }
 
       // Wire Note #03 interactive tables & Split-Conformal ICP-MS Lab-Trigger Explorer
       const n31Tabs = document.getElementById("n3-exp31-tabs");

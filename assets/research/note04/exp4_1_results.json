@@ -1,0 +1,208 @@
+{
+  "meta": {
+    "elapsed_s": 130.6,
+    "sigma_tmp_kpa": 0.35,
+    "n_regimes": 6,
+    "runs_per_regime": 3
+  },
+  "regimes": {
+    "Standard_Municipal": {
+      "n_runs": 3,
+      "mean_jump_day": 15.822,
+      "f_pore_mae": {
+        "Fixed_50_50": 0.191,
+        "Ridge": 0.032,
+        "HistGBR": 0.009,
+        "MLP": 0.029,
+        "PI_MBR": 0.031,
+        "PI_MBR_Mismatch15pct": 0.037
+      },
+      "rp_median_rel_err_pct": 9.5,
+      "rul_7d_mae_days": {
+        "Linear_3d_TMP": 15.56,
+        "HistGBR": 0.311,
+        "MLP": 0.196,
+        "PI_MBR": 1.933,
+        "PI_MBR_Mismatch15pct": 1.929
+      },
+      "alarm_lead_days": {
+        "SCADA_TMP_28kPa": 2.285,
+        "Linear_3d_TMP": 2.181,
+        "HistGBR": 5.021,
+        "MLP": 4.854,
+        "PI_MBR": 8.41,
+        "PI_MBR_Mismatch15pct": 8.407
+      },
+      "early_false_alarms": {
+        "Linear_3d_TMP": 0,
+        "HistGBR": 0,
+        "PI_MBR": 0
+      }
+    },
+    "Tropical_HighTemp": {
+      "n_runs": 3,
+      "mean_jump_day": 21.829,
+      "f_pore_mae": {
+        "Fixed_50_50": 0.231,
+        "Ridge": 0.044,
+        "HistGBR": 0.014,
+        "MLP": 0.035,
+        "PI_MBR": 0.031,
+        "PI_MBR_Mismatch15pct": 0.035
+      },
+      "rp_median_rel_err_pct": 9.1,
+      "rul_7d_mae_days": {
+        "Linear_3d_TMP": 15.697,
+        "HistGBR": 0.835,
+        "MLP": 0.98,
+        "PI_MBR": 2.258,
+        "PI_MBR_Mismatch15pct": 2.259
+      },
+      "alarm_lead_days": {
+        "SCADA_TMP_28kPa": 2.324,
+        "Linear_3d_TMP": 2.183,
+        "HistGBR": 4.912,
+        "MLP": 4.007,
+        "PI_MBR": 9.486,
+        "PI_MBR_Mismatch15pct": 9.449
+      },
+      "early_false_alarms": {
+        "Linear_3d_TMP": 0,
+        "HistGBR": 0,
+        "PI_MBR": 1
+      }
+    },
+    "Cold_Winter": {
+      "n_runs": 3,
+      "mean_jump_day": 16.171,
+      "f_pore_mae": {
+        "Fixed_50_50": 0.178,
+        "Ridge": 0.038,
+        "HistGBR": 0.068,
+        "MLP": 0.167,
+        "PI_MBR": 0.031,
+        "PI_MBR_Mismatch15pct": 0.038
+      },
+      "rp_median_rel_err_pct": 9.6,
+      "rul_7d_mae_days": {
+        "Linear_3d_TMP": 14.777,
+        "HistGBR": 0.949,
+        "MLP": 2.179,
+        "PI_MBR": 1.92,
+        "PI_MBR_Mismatch15pct": 1.918
+      },
+      "alarm_lead_days": {
+        "SCADA_TMP_28kPa": 2.312,
+        "Linear_3d_TMP": 2.509,
+        "HistGBR": 8.197,
+        "MLP": 2.954,
+        "PI_MBR": 8.687,
+        "PI_MBR_Mismatch15pct": 9.28
+      },
+      "early_false_alarms": {
+        "Linear_3d_TMP": 0,
+        "HistGBR": 0,
+        "PI_MBR": 0
+      }
+    },
+    "Coastal_Weekend_Surge": {
+      "n_runs": 3,
+      "mean_jump_day": 14.868,
+      "f_pore_mae": {
+        "Fixed_50_50": 0.169,
+        "Ridge": 0.104,
+        "HistGBR": 0.068,
+        "MLP": 0.062,
+        "PI_MBR": 0.034,
+        "PI_MBR_Mismatch15pct": 0.039
+      },
+      "rp_median_rel_err_pct": 8.5,
+      "rul_7d_mae_days": {
+        "Linear_3d_TMP": 26.095,
+        "HistGBR": 7.57,
+        "MLP": 7.424,
+        "PI_MBR": 6.265,
+        "PI_MBR_Mismatch15pct": 6.416
+      },
+      "alarm_lead_days": {
+        "SCADA_TMP_28kPa": 4.303,
+        "Linear_3d_TMP": 8.597,
+        "HistGBR": 4.641,
+        "MLP": 2.861,
+        "PI_MBR": 9.296,
+        "PI_MBR_Mismatch15pct": 9.289
+      },
+      "early_false_alarms": {
+        "Linear_3d_TMP": 2,
+        "HistGBR": 0,
+        "PI_MBR": 2
+      }
+    },
+    "Unmeasured_EPS_Shock": {
+      "n_runs": 3,
+      "mean_jump_day": 11.197,
+      "f_pore_mae": {
+        "Fixed_50_50": 0.185,
+        "Ridge": 0.067,
+        "HistGBR": 0.044,
+        "MLP": 0.056,
+        "PI_MBR": 0.034,
+        "PI_MBR_Mismatch15pct": 0.04
+      },
+      "rp_median_rel_err_pct": 10.1,
+      "rul_7d_mae_days": {
+        "Linear_3d_TMP": 10.639,
+        "HistGBR": 5.554,
+        "MLP": 5.036,
+        "PI_MBR": 1.654,
+        "PI_MBR_Mismatch15pct": 1.667
+      },
+      "alarm_lead_days": {
+        "SCADA_TMP_28kPa": 1.366,
+        "Linear_3d_TMP": 2.889,
+        "HistGBR": 3.264,
+        "MLP": 2.41,
+        "PI_MBR": 5.391,
+        "PI_MBR_Mismatch15pct": 5.407
+      },
+      "early_false_alarms": {
+        "Linear_3d_TMP": 0,
+        "HistGBR": 0,
+        "PI_MBR": 0
+      }
+    },
+    "High_MLSS_Cake": {
+      "n_runs": 3,
+      "mean_jump_day": 27.428,
+      "f_pore_mae": {
+        "Fixed_50_50": 0.172,
+        "Ridge": 0.093,
+        "HistGBR": 0.08,
+        "MLP": 0.353,
+        "PI_MBR": 0.033,
+        "PI_MBR_Mismatch15pct": 0.038
+      },
+      "rp_median_rel_err_pct": 9.8,
+      "rul_7d_mae_days": {
+        "Linear_3d_TMP": 15.129,
+        "HistGBR": 1.067,
+        "MLP": 1.506,
+        "PI_MBR": 2.326,
+        "PI_MBR_Mismatch15pct": 2.326
+      },
+      "alarm_lead_days": {
+        "SCADA_TMP_28kPa": 2.882,
+        "Linear_3d_TMP": 2.699,
+        "HistGBR": 11.231,
+        "MLP": 6.896,
+        "PI_MBR": 9.917,
+        "PI_MBR_Mismatch15pct": 9.924
+      },
+      "early_false_alarms": {
+        "Linear_3d_TMP": 0,
+        "HistGBR": 3,
+        "PI_MBR": 1
+      }
+    }
+  }
+}
