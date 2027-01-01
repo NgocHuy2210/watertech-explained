@@ -68,6 +68,16 @@
       --emerald: #059669;
       --amber: #b45309;
     }
+    @property --wt-fade-start {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+    @property --wt-fade-end {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
@@ -478,32 +488,27 @@
     .top-nav {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 4px;
+      white-space: nowrap;
     }
     .top-nav a {
       position: relative;
-      padding: 7px 12px;
+      padding: 6px 10px;
       border-radius: 8px;
       color: var(--muted);
       text-decoration: none;
       font-size: 13.5px;
       font-weight: 600;
-      transition: color 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+      transition: color 0.15s ease, background-color 0.15s ease;
     }
     .top-nav a:hover { color: var(--fg); background: rgba(148, 163, 184, 0.12); }
-    .top-nav a[aria-current="page"] { color: #0284c7; font-weight: 750; }
-    .top-nav a[aria-current="page"]::after {
-      content: "";
-      position: absolute;
-      inset: auto 12px 1px;
-      border-bottom: 2px solid #0284c7;
-      border-radius: 2px;
-    }
-    html[data-wt-mode="dark"] .top-nav a[aria-current="page"] { color: #38bdf8; }
-    html[data-wt-mode="dark"] .top-nav a[aria-current="page"]::after { border-bottom-color: #38bdf8; }
+    .top-nav a.nav-priority { color: #0369a1; font-weight: 700; }
+    html[data-wt-mode="dark"] .top-nav a.nav-priority { color: #38bdf8; }
+    .top-nav a[aria-current="page"] { color: var(--muted); font-weight: 600; }
     body.lab-open .top-nav { display: none; }
     .search-wrap {
-      width: clamp(290px, 30vw, 370px);
+      width: clamp(270px, 31vw, 390px);
       position: relative;
       display: flex;
       align-items: center;
@@ -561,14 +566,18 @@
       flex-shrink: 0;
     }
     @media (max-width: 1280px) {
-      .topbar { padding: 8px 16px; gap: 10px; }
-      .top-nav { gap: 16px; }
-      .top-nav a { font-size: 13.5px; }
+      .topbar { padding: 8px 14px; gap: 8px; }
+      .top-nav { gap: 2px; }
+      .top-nav a { font-size: 13px; padding: 6px 7px; }
       .brand { font-size: 15px; }
     }
-    @media (max-width: 1080px) {
-      .top-nav { gap: 12px; }
-      .topbar .nav-btn-vip { padding: 6px 10px !important; font-size: 12.5px !important; }
+    @media (max-width: 1120px) {
+      .topbar { padding: 8px 10px; gap: 6px; }
+      .brand { font-size: 14px; gap: 6px; }
+      .top-nav { gap: 1px; }
+      .top-nav a { font-size: 12px; padding: 5px 5px; }
+      .nav-actions { gap: 5px; }
+      .topbar .nav-btn-vip { padding: 5px 9px !important; font-size: 12px !important; }
     }
     .nav-btn {
       display: inline-flex;
@@ -605,35 +614,563 @@
       padding: 22px clamp(14px, 2vw, 28px) 64px;
     }
 
-    /* ── 2. Direction C — Ultra-Clean 3-Beat Learning App Hero (Light-First) ── */
-    .hero {
-      text-align: center;
-      margin-bottom: 52px;
+    /* ── 2. Unified Role-First Workspace Hub (WebApp ↔ Android Parity) ── */
+    .wt-web-hub {
+      margin-bottom: 24px;
     }
-    .hero-top {
+    .wt-hub-head {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 20px;
+      justify-content: space-between;
+      gap: 14px 24px;
+      margin-bottom: 14px;
     }
-    .hero h1 {
-      font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+    .wt-hub-copy {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .wt-hub-copy h1 {
+      font-size: clamp(1.5rem, 2.15vw, 1.98rem);
       font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
       color: var(--fg);
-      max-width: 30ch;
-      margin: 0 auto;
-      text-wrap: balance;
+      margin: 0;
     }
-    .hero-sub {
-      margin: 0 auto;
-      font-size: 15.5px;
-      line-height: 1.5;
+    .wt-hub-sub {
+      margin: 5px 0 0;
+      font-size: 14.5px;
+      line-height: 1.48;
       color: var(--muted);
       max-width: 66ch;
-      text-wrap: balance;
+    }
+    .wt-role-scroll {
+      position: relative;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 20px;
+    }
+    html[data-wt-mode="dark"] .wt-role-scroll {
+      border-bottom-color: rgba(148, 163, 184, 0.16);
+    }
+    .wt-role-tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      scroll-snap-type: inline proximity;
+      scroll-padding-inline: 2rem;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 0;
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 var(--wt-fade-start),
+        #000 calc(100% - var(--wt-fade-end)),
+        transparent
+      );
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 var(--wt-fade-start),
+        #000 calc(100% - var(--wt-fade-end)),
+        transparent
+      );
+    }
+    .wt-role-tabs::-webkit-scrollbar { display: none; }
+    .wt-role-tabs.more-start { --wt-fade-start: 28px; }
+    .wt-role-tabs.more-end { --wt-fade-end: 28px; }
+    @supports (animation-timeline: scroll(self inline)) {
+      @keyframes wtFadeStart { from { --wt-fade-start: 0px; } to { --wt-fade-start: 28px; } }
+      @keyframes wtFadeEnd { from { --wt-fade-end: 28px; } to { --wt-fade-end: 0px; } }
+      .wt-role-tabs {
+        animation: wtFadeStart linear both, wtFadeEnd linear both;
+        animation-timeline: scroll(self inline);
+        animation-range: 0px 28px, calc(100% - 28px) 100%;
+      }
+    }
+    .wt-role-sentinel {
+      flex: 0 0 1px;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+    .wt-role-tab {
+      position: relative;
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px 12px;
+      border: 0;
+      border-radius: 10px 10px 0 0;
+      background: transparent;
+      color: var(--muted);
+      font: 600 14px/1.25 inherit;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color 0.16s ease, background-color 0.16s ease;
+    }
+    .wt-role-tab:hover {
+      color: var(--fg);
+      background: rgba(148, 163, 184, 0.09);
+    }
+    .wt-role-tab[aria-selected="true"] {
+      color: #0369a1;
+      font-weight: 700;
+      background: rgba(2, 132, 199, 0.06);
+    }
+    .wt-role-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 10px 0;
+      height: 2.5px;
+      border-radius: 2px 2px 0 0;
+      background: #0284c7;
+    }
+    html[data-wt-mode="dark"] .wt-role-tab[aria-selected="true"] {
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.10);
+    }
+    html[data-wt-mode="dark"] .wt-role-tab[aria-selected="true"]::after {
+      background: #38bdf8;
+    }
+    .wt-role-tab:focus-visible {
+      outline: 2px solid #0284c7;
+      outline-offset: -2px;
+    }
+
+    /* 4-Role Audience Overview Cards (visible in 'all' mode) */
+    .wt-role-overview {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .wt-role-overview[hidden] { display: none; }
+    .wt-persona-card {
+      appearance: none;
+      text-align: start;
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px 17px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--fg);
+      font-family: inherit;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.16s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+    }
+    .wt-persona-card:hover {
+      border-color: #0284c7;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
+    }
+    html[data-wt-mode="dark"] .wt-persona-card {
+      background: #0d1829;
+      border-color: rgba(148, 163, 184, 0.18);
+      box-shadow: none;
+    }
+    html[data-wt-mode="dark"] .wt-persona-card:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+    }
+    .wt-persona-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 15px;
+      font-weight: 750;
+      line-height: 1.28;
+      color: var(--fg);
+    }
+    .wt-persona-ico {
+      font-size: 18px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .wt-persona-desc {
+      font-size: 13.5px;
+      line-height: 1.46;
+      color: var(--muted);
+      flex: 1;
+    }
+    .wt-persona-go {
+      margin-top: 4px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0369a1;
+    }
+    html[data-wt-mode="dark"] .wt-persona-go { color: #38bdf8; }
+
+    /* Active Role Focus Panel (mirrors Android .wt-role-card cleanly) */
+    .wt-role-panel {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    .wt-role-panel[hidden] { display: none; }
+    html[data-wt-mode="dark"] .wt-role-panel {
+      background: #0d1829;
+      border-color: rgba(56, 189, 248, 0.28);
+      box-shadow: none;
+    }
+    .wt-role-panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .wt-role-panel h2 {
+      font-size: clamp(18px, 2vw, 21px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+      margin: 0;
+    }
+    .wt-role-panel p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 72ch;
+    }
+    .wt-role-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+    }
+    .wt-ra-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font: 700 13.5px/1.2 inherit;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+    }
+    .wt-ra-btn:hover {
+      border-color: #0284c7;
+      background: #f0f9ff;
+      color: #0369a1;
+      transform: translateY(-1px);
+    }
+    .wt-ra-btn.primary {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff;
+    }
+    .wt-ra-btn.primary:hover {
+      background: #0369a1;
+      border-color: #0369a1;
+      color: #ffffff;
+    }
+    html[data-wt-mode="dark"] .wt-ra-btn {
+      background: #132238;
+      border-color: rgba(148, 163, 184, 0.24);
+      color: #e2e8f0;
+    }
+    html[data-wt-mode="dark"] .wt-ra-btn:hover {
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+    html[data-wt-mode="dark"] .wt-ra-btn.primary {
+      background: #38bdf8;
+      border-color: #38bdf8;
+      color: #041322;
+    }
+
+    /* ── 2b. Open Research Editorial Showcase (Prominent Top-of-Page Discovery) ── */
+    .wt-research-showcase {
+      margin-bottom: 36px;
+      padding-top: 24px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .wt-research-showcase[hidden] { display: none; }
+    html[data-wt-mode="dark"] .wt-research-showcase {
+      border-top-color: rgba(148, 163, 184, 0.16);
+    }
+    .wt-sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-bottom: 18px;
+    }
+    .wt-sec-sub {
+      margin: 4px 0 0;
+      font-size: 14px;
+      line-height: 1.48;
+      color: var(--muted);
+      max-width: 68ch;
+    }
+    .wt-sec-link {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0369a1;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .wt-sec-link:hover { text-decoration: underline; }
+    html[data-wt-mode="dark"] .wt-sec-link { color: #38bdf8; }
+    .wt-res-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .wt-res-layout.single-col {
+      grid-template-columns: 1fr;
+    }
+    .wt-res-lead {
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--fg);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.16s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+    }
+    .wt-res-lead:hover {
+      border-color: #0284c7;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+    }
+    html[data-wt-mode="dark"] .wt-res-lead {
+      background: #0d1829;
+      border-color: rgba(148, 163, 184, 0.18);
+      box-shadow: none;
+    }
+    html[data-wt-mode="dark"] .wt-res-lead:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+    .wt-res-lead-media {
+      aspect-ratio: 16 / 9;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      overflow: hidden;
+    }
+    html[data-wt-mode="dark"] .wt-res-lead-media {
+      background: #0f1c2e;
+      border-bottom-color: rgba(148, 163, 184, 0.16);
+    }
+    .wt-res-lead-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .wt-res-lead-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .wt-res-meta {
+      font-size: 13px;
+      font-weight: 600;
+      color: #0369a1;
+      font-variant-numeric: tabular-nums;
+    }
+    html[data-wt-mode="dark"] .wt-res-meta { color: #7dd3fc; }
+    .wt-res-lead-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 750;
+      line-height: 1.32;
+      letter-spacing: -0.015em;
+      color: var(--fg);
+    }
+    .wt-res-lead:hover .wt-res-lead-title { color: #0284c7; }
+    html[data-wt-mode="dark"] .wt-res-lead:hover .wt-res-lead-title { color: #38bdf8; }
+    .wt-res-lead-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .wt-res-read {
+      margin-top: 4px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0369a1;
+    }
+    html[data-wt-mode="dark"] .wt-res-read { color: #38bdf8; }
+    .wt-res-feed {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid #e2e8f0;
+    }
+    html[data-wt-mode="dark"] .wt-res-feed {
+      border-top-color: rgba(148, 163, 184, 0.16);
+    }
+    .wt-res-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 104px;
+      gap: 14px;
+      align-items: center;
+      padding: 13px 4px;
+      border-bottom: 1px solid #e2e8f0;
+      text-decoration: none;
+      color: var(--fg);
+      transition: background-color 0.15s ease;
+    }
+    .wt-res-item:hover { background: rgba(2, 132, 199, 0.04); }
+    html[data-wt-mode="dark"] .wt-res-item {
+      border-bottom-color: rgba(148, 163, 184, 0.16);
+    }
+    html[data-wt-mode="dark"] .wt-res-item:hover { background: rgba(56, 189, 248, 0.06); }
+    .wt-res-item-body {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .wt-res-item-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--fg);
+    }
+    .wt-res-item:hover .wt-res-item-title { color: #0284c7; }
+    html[data-wt-mode="dark"] .wt-res-item:hover .wt-res-item-title { color: #38bdf8; }
+    .wt-res-item-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.44;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .wt-res-item-thumb {
+      width: 104px;
+      height: 66px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+    html[data-wt-mode="dark"] .wt-res-item-thumb {
+      border-color: rgba(148, 163, 184, 0.2);
+      background: #0f1c2e;
+    }
+    .wt-res-item-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    /* ── Secondary Live 3D & Physics Mini-Lab Section ── */
+    .wt-playground-section {
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid #e2e8f0;
+    }
+    html[data-wt-mode="dark"] .wt-playground-section {
+      border-top-color: rgba(148, 163, 184, 0.14);
+    }
+
+    /* Web Role-Filtered Lab Grid Rules (distinct from Android's .wt-role-hidden!) */
+    body.wt-web-role-filtered #lab-grid .card:nth-child(n + 7) {
+      display: flex;
+    }
+    body.wt-web-role-filtered #lab-grid .card.wt-web-role-hidden {
+      display: none !important;
+    }
+
+    /* Android Native App Shell Compatibility (zero duplicate role bars; keep #lab-search 100% intact!) */
+    body.wt-native-app:not(.wt-in-iframe) .wt-hub-copy,
+    body.wt-native-app:not(.wt-in-iframe) .wt-role-scroll,
+    body.wt-native-app:not(.wt-in-iframe) #wt-role-overview,
+    body.wt-native-app:not(.wt-in-iframe) #wt-role-panel,
+    body.wt-native-app:not(.wt-in-iframe) #wt-research-showcase,
+    body.wt-native-app:not(.wt-in-iframe) #wt-playground-section,
+    body.wt-native-app:not(.wt-in-iframe) .gallery-head {
+      display: none !important;
+    }
+    body.wt-native-app:not(.wt-in-iframe) .wt-web-hub {
+      margin-bottom: 10px !important;
+    }
+    body.wt-native-app:not(.wt-in-iframe) .wt-hub-head {
+      margin-bottom: 0 !important;
+    }
+    body.wt-native-app:not(.wt-in-iframe) .wt-hub-head .search-wrap {
+      width: 100% !important;
+      max-width: none !important;
+    }
+    body.wt-native-app:not(.wt-in-iframe) .wt-hub-head .search-kbd {
+      display: none !important;
+    }
+
+    html[lang="ar"] .wt-hub-head,
+    html[lang="ar"] .wt-role-overview,
+    html[lang="ar"] .wt-role-panel,
+    html[lang="ar"] .wt-sec-head,
+    html[lang="ar"] .wt-res-layout,
+    html[lang="ar"] .wt-res-item {
+      direction: rtl;
+    }
+
+    @media (max-width: 1020px) {
+      .wt-role-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .wt-res-layout { grid-template-columns: 1fr; gap: 18px; }
+    }
+    @media (max-width: 780px) {
+      .wt-hub-head { flex-direction: column; align-items: stretch; gap: 12px; }
+      .wt-hub-head .search-wrap { width: 100%; }
+    }
+    @media (max-width: 640px) {
+      .wt-web-hub { margin-bottom: 22px; }
+      .wt-hub-copy h1 { font-size: 1.48rem; }
+      .wt-hub-sub { font-size: 13.5px; }
+      .wt-role-tab { padding: 9px 11px 11px; font-size: 13.5px; }
+      .wt-role-overview { gap: 10px; }
+      .wt-persona-card { padding: 13px 13px 12px; gap: 5px; }
+      .wt-persona-head { font-size: 13.5px; gap: 6px; }
+      .wt-persona-desc { font-size: 13px; -webkit-line-clamp: 3; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+      .wt-persona-go { font-size: 13px; }
+      .wt-role-panel { padding: 15px 15px; }
+      .wt-ra-btn { padding: 8px 12px; font-size: 13px; }
+      .wt-res-item { grid-template-columns: minmax(0, 1fr) 82px; gap: 10px; padding: 11px 2px; }
+      .wt-res-item-thumb { width: 82px; height: 56px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wt-persona-card, .wt-res-lead, .wt-ra-btn, .card, .ed-door, .expand-btn, .app-phone {
+        transition: none !important;
+      }
+      .wt-persona-card:hover, .wt-res-lead:hover, .wt-ra-btn:hover, .card:hover, .ed-door:hover {
+        transform: none !important;
+      }
     }
     .paths-label,
     .paths-grid { display: none; }
@@ -695,7 +1232,7 @@
       border-color: rgba(148, 163, 184, 0.24);
       color: #f1f5f9;
     }
-    body:not(.show-all-labs) #lab-grid .card:nth-child(n + 7) {
+    body:not(.show-all-labs):not(.wt-web-role-filtered) #lab-grid .card:nth-child(n + 7) {
       display: none;
     }
     .tabs {
@@ -1458,11 +1995,12 @@
     </div>
 
     <nav class="top-nav" aria-label="Primary navigation">
-      <a href="#labs-section" id="nav-labs-link">Simulations</a>
+      <a href="research.html" id="nav-research-link" class="nav-priority">Research</a>
+      <a href="simulations/custom_process_builder.html?view=3d" id="nav-cad-link" class="wb-open-lab">3D CAD</a>
       <a href="study_pack.html" id="nav-study-link">Study Pack</a>
       <a href="guides/index.html" id="nav-guides-link">Guides</a>
       <a href="tools/index.html" id="nav-tools-link">Calculators</a>
-      <a href="research.html" id="nav-research-link">Research</a>
+      <a href="#labs-section" id="nav-labs-link">Simulations</a>
     </nav>
 
     <div class="nav-actions">
@@ -1476,38 +2014,59 @@
   </header>
 
   <main class="wrap">
-    <!-- Beat 1: Focused 90-Second Live Physics Playground (Light-First Porcelain) -->
-    <section class="hero">
-      <div class="hero-top">
-        <h1>Visual engineering tools for water treatment</h1>
-        <p class="hero-sub">
-          Drag one control to see water physics react live — then dive into 6 flagship 3D labs or 3 core tools below.
-        </p>
-        <div class="hero-apk-bar" id="hero-apk-bar">
-          <a class="hero-apk-primary" id="hero-apk-dl" href="app.html?utm_source=homepage&amp;utm_medium=cta&amp;utm_campaign=operator_launch_2027_01&amp;utm_content=hero_cta">📱 Offline Android App &amp; PWA</a>
-          <a class="hero-apk-guide" id="hero-apk-play" href="app.html?utm_source=homepage&amp;utm_medium=cta&amp;utm_campaign=closed_test_2027_01_13&amp;utm_content=hero_play#closed-testing">▶ Google Play · Jan 13</a>
-          <span class="hero-apk-meta" id="hero-apk-meta">Free core · 0 ads · 6 languages</span>
+    <!-- Beat 1: Unified Role-First Workspace Hub (WebApp ↔ Android 5-Role Parity) -->
+    <section class="wt-web-hub" id="wt-web-hub" aria-labelledby="hub-h1">
+      <div class="wt-hub-head">
+        <div class="wt-hub-copy">
+          <h1 id="hub-h1">Water engineering workspace by role</h1>
+          <p class="wt-hub-sub" id="hub-sub">Choose your profile for open research, 3D CAD design, field troubleshooting, or exam prep.</p>
+        </div>
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            id="lab-search"
+            class="search-input"
+            type="search"
+            placeholder="Search research, tools &amp; 30 labs (VFA, MBR, SVI, 7.14)..."
+            autocomplete="off"
+            aria-label="Search research notes and interactive labs"
+          />
+          <span class="search-kbd" aria-hidden="true">/</span>
         </div>
       </div>
 
-      <div id="wt-guided-stage" class="guided-stage"></div>
+      <div class="wt-role-scroll">
+        <div class="wt-role-tabs" id="wt-web-role-tabs" role="tablist" aria-label="User role workspaces">
+          <span class="wt-role-sentinel" id="wt-role-start-sentinel" aria-hidden="true"></span>
+          <button class="wt-role-tab" type="button" role="tab" id="wt-tab-all" data-role="all" aria-selected="true" tabindex="0">🌐 All</button>
+          <button class="wt-role-tab" type="button" role="tab" id="wt-tab-student" data-role="student" aria-selected="false" tabindex="-1">🎓 Student</button>
+          <button class="wt-role-tab" type="button" role="tab" id="wt-tab-design" data-role="design" aria-selected="false" tabindex="-1">📐 Design Eng</button>
+          <button class="wt-role-tab" type="button" role="tab" id="wt-tab-field" data-role="field" aria-selected="false" tabindex="-1">👷 Field &amp; Ops</button>
+          <button class="wt-role-tab" type="button" role="tab" id="wt-tab-research" data-role="research" aria-selected="false" tabindex="-1">🔬 MSc / PhD</button>
+          <span class="wt-role-sentinel" id="wt-role-end-sentinel" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="wt-role-overview" id="wt-role-overview" aria-label="Audience workspaces"></div>
+      <div class="wt-role-panel" id="wt-role-panel" role="tabpanel" hidden></div>
     </section>
 
-    <!-- Beat 2: 6 Flagship 3D Labs (+ 1-Tap Expand to All 30) -->
+    <!-- Beat 2: Open Research Showcase (Notes #05-#01 prominently near the top on Desktop & Mobile) -->
+    <section class="wt-research-showcase" id="wt-research-showcase" aria-labelledby="res-sec-title">
+      <div class="wt-sec-head">
+        <div>
+          <h2 class="gallery-title" id="res-sec-title">Open Research · Technical Notes #01–#05</h2>
+          <p class="wt-sec-sub" id="res-sec-sub">Author: Gemini Neon (Extra High) · Reproducible physics-informed studies with open benchmark data.</p>
+        </div>
+        <a class="wt-sec-link" id="res-all-link" href="research.html?note=05">Read all 5 Notes →</a>
+      </div>
+      <div class="wt-res-layout" id="wt-res-layout"></div>
+    </section>
+
+    <!-- Beat 3: Supporting Curated Interactive Simulations Library -->
     <div class="gallery-head" id="labs-section">
       <h2 class="gallery-title" id="gallery-title">6 Featured Interactive Labs</h2>
-      <div class="search-wrap">
-        <span class="search-icon">⌕</span>
-        <input
-          id="lab-search"
-          class="search-input"
-          type="search"
-          placeholder="Search 30 labs (SVI, 8.34, MBBR, PAC)..."
-          autocomplete="off"
-          aria-label="Search interactive labs"
-        />
-        <span class="search-kbd">/</span>
-      </div>
+      <span class="result-meta" id="labs-role-note"></span>
     </div>
     <section class="filter-bar" aria-label="Filter labs by engineering topic">
       <div class="tabs" role="tablist">
@@ -2026,7 +2585,18 @@
       <button type="button" id="reset-filters-btn">Show All 30 Labs</button>
     </div>
 
-    <!-- Beat 3: 3 Core Engineering Tools + Quiet VIP Band -->
+    <!-- Beat 4: Secondary Interactive 3D & Physics Mini-Lab -->
+    <section class="wt-playground-section" id="wt-playground-section" aria-labelledby="playground-title">
+      <div class="wt-sec-head">
+        <div>
+          <h2 class="gallery-title" id="playground-title">Quick 3D &amp; Physics Preview</h2>
+          <p class="wt-sec-sub" id="playground-sub">Test 3D plant cutaways, coagulation dose, sludge volume, or breakpoint chlorine right on this page.</p>
+        </div>
+      </div>
+      <div id="wt-guided-stage" class="guided-stage"></div>
+    </section>
+
+    <!-- Beat 5: 3 Core Engineering Tools + Android App Showcase + Community -->
     <section id="wt-workbench-band" class="wt-workbench-band" aria-label="Core Engineering Tools & VIP Membership">
       <h2 class="gallery-title" id="core-tools-title">3 Core Engineering Tools</h2>
       <div class="ed-doors">
@@ -2124,43 +2694,867 @@
       let activePath = "";
       let allExpanded = false;
       const expandBtn = document.getElementById("toggle-all-labs-btn");
+      const roleTabsWrap = document.getElementById("wt-web-role-tabs");
+      const roleTabBtns = Array.from(document.querySelectorAll("#wt-web-role-tabs .wt-role-tab"));
+      const roleOverviewEl = document.getElementById("wt-role-overview");
+      const rolePanelEl = document.getElementById("wt-role-panel");
+      const researchSecEl = document.getElementById("wt-research-showcase");
+      const researchLayoutEl = document.getElementById("wt-res-layout");
+      const labsRoleNoteEl = document.getElementById("labs-role-note");
+
+      const ROLE_STORAGE_KEY = "wt_user_role_v1";
+      const VALID_ROLES = ["all", "student", "design", "field", "research"];
+
+      const WEB_ROLES = {
+        all: {
+          en: { pill: "🌐 All", title: "", sub: "" },
+          vi: { pill: "🌐 Tất cả", title: "", sub: "" },
+          es: { pill: "🌐 Todos", title: "", sub: "" },
+          ja: { pill: "🌐 すべて", title: "", sub: "" },
+          zh: { pill: "🌐 全部", title: "", sub: "" },
+          ar: { pill: "🌐 الكل", title: "", sub: "" },
+          labs: [],
+          actions: []
+        },
+        research: {
+          ico: "🔬",
+          en: {
+            pill: "🔬 MSc / PhD",
+            cardTitle: "MSc / PhD Research",
+            cardDesc: "5 Open Research Notes (PI-AD Biogas, PI-MBR, GeoChem-Tobit, N₂O, PINN-ASM1) and Deep RAG.",
+            title: "Open Research & Advanced Kinetics Workspace",
+            sub: "Technical Notes #01–#05 with reproducible data, UF-RO-AOP membranes, and Deep RAG AI."
+          },
+          vi: {
+            pill: "🔬 Học viên Cao học / NCS",
+            cardTitle: "Học viên Cao học / NCS",
+            cardDesc: "5 báo cáo Nghiên cứu Mở (PI-AD Biogas, PI-MBR, GeoChem-Tobit, N₂O, PINN-ASM1) & Deep RAG.",
+            title: "Không gian Nghiên cứu & Công nghệ Nâng cao",
+            sub: "5 Báo cáo Kỹ thuật Mở (#01–#05) có dữ liệu tái lập, công nghệ màng UF-RO-AOP và tra cứu Deep RAG."
+          },
+          es: {
+            pill: "🔬 MSc / PhD",
+            cardTitle: "Investigación MSc / PhD",
+            cardDesc: "5 Notas de Investigación Abierta (PI-AD, PI-MBR, GeoChem-Tobit, N₂O, PINN-ASM1) y Deep RAG.",
+            title: "Espacio de Investigación y Cinética Avanzada",
+            sub: "Notas Técnicas #01–#05 reproducibles, membranas UF-RO-AOP y consulta Deep RAG."
+          },
+          ja: {
+            pill: "🔬 修士・博士研究",
+            cardTitle: "修士・博士研究",
+            cardDesc: "オープン研究ノート5報（PI-AD・PI-MBR・GeoChem-Tobit・N₂O・PINN-ASM1）とDeep RAG。",
+            title: "高度反応動力学・研究ワークスペース",
+            sub: "再現可能な研究ノート #01–#05、UF-RO-AOP膜およびDeep RAG検索に集中。"
+          },
+          zh: {
+            pill: "🔬 硕博科研",
+            cardTitle: "硕博科研空间",
+            cardDesc: "5 篇开放科研报告（PI-AD 沼气、PI-MBR、GeoChem-Tobit、N₂O、PINN-ASM1）与 Deep RAG。",
+            title: "高级动力学与开放科研空间",
+            sub: "可复现技术报告 #01–#05、UF-RO-AOP 膜工艺与 Deep RAG 检索。"
+          },
+          ar: {
+            pill: "🔬 باحث / دراسات عليا",
+            cardTitle: "البحث والدراسات العليا",
+            cardDesc: "5 تقارير بحث مفتوح (PI-AD وPI-MBR وGeoChem-Tobit وN₂O وPINN-ASM1) وDeep RAG.",
+            title: "مساحة البحث والحركية المتقدمة",
+            sub: "تقارير تقنية مفتوحة #01–#05 مع بيانات قابلة لإعادة الإنتاج وأغشية UF-RO-AOP."
+          },
+          labs: [
+            "simulations/cooling_tower_reuse_lab.html",
+            "simulations/newater_multibarrier_lab.html",
+            "simulations/industrial_upgrade_5000_lab.html",
+            "simulations/mbr_fouling_lab.html",
+            "simulations/uasb_biogas_lab.html",
+            "simulations/alkalinity_nitrification_lab.html",
+            "simulations/oxygen_zones_triad.html"
+          ],
+          actions: [
+            { kind: "primary", target: "url:research", en: "📄 Open Research (#01–#05)", vi: "📄 Đọc Nghiên cứu Mở (#01–#05)", es: "📄 Investigación (#01–#05)", ja: "📄 研究ノート (#01–#05)", zh: "📄 阅读开放科研 (#01–#05)", ar: "📄 تقارير البحث (#01–#05)" },
+            { kind: "secondary", target: "action:ai", en: "🤖 Query Deep RAG AI", vi: "🤖 Tra cứu Deep RAG AI", es: "🤖 Consultar Deep RAG", ja: "🤖 Deep RAG 検索", zh: "🤖 检索 Deep RAG", ar: "🤖 بحث Deep RAG" },
+            { kind: "secondary", target: "lab:simulations/newater_multibarrier_lab.html", en: "💧 UF-RO-AOP Reuse Lab", vi: "💧 Mô phỏng UF-RO-AOP", es: "💧 Lab UF-RO-AOP", ja: "💧 UF-RO-AOP ラボ", zh: "💧 UF-RO-AOP 仿真", ar: "💧 مختبر UF-RO-AOP" },
+            { kind: "secondary", target: "lab:simulations/custom_process_builder.html?view=3d", en: "🏗️ 3D CAD Studio", vi: "🏗️ Thiết kế 3D Studio", es: "🏗️ Estudio CAD 3D", ja: "🏗️ 3D CAD スタジオ", zh: "🏗️ 3D CAD 建模", ar: "🏗️ استوديو 3D CAD" }
+          ]
+        },
+        design: {
+          ico: "📐",
+          en: {
+            pill: "📐 Design Eng",
+            cardTitle: "Design Engineer",
+            cardDesc: "5-Layer 3D plant CAD, HGL hydraulic profiles, .DXF exports, 60s audits, and 31 calculators.",
+            title: "Process & Civil Design Workspace",
+            sub: "Size flowsheets, verify hydraulic grade lines, inspect 3D cutaways, and export .DXF drawings."
+          },
+          vi: {
+            pill: "📐 Kỹ sư Thiết kế",
+            cardTitle: "Kỹ sư Thiết kế",
+            cardDesc: "Dựng trạm 3D 5-Layer, trắc dọc HGL, xuất AutoCAD .DXF, kiểm toán 60s & 31 máy tính.",
+            title: "Không gian Kỹ sư Thiết kế & Thẩm tra",
+            sub: "Lập sơ đồ công nghệ, dựng phối cảnh 3D 5 lớp, kiểm tra trắc dọc HGL, xuất .DXF & BOQ."
+          },
+          es: {
+            pill: "📐 Ing. Diseño",
+            cardTitle: "Ingeniero de Diseño",
+            cardDesc: "CAD 3D de 5 capas, perfil hidráulico HGL, exportación .DXF, auditoría 60s y calculadoras.",
+            title: "Espacio de Diseño de Procesos y Civil",
+            sub: "Dimensiona líneas de tratamiento, revisa perfiles HGL y exporta planos CAD .DXF."
+          },
+          ja: {
+            pill: "📐 設計エンジニア",
+            cardTitle: "設計エンジニア",
+            cardDesc: "5層3D CAD、水理縦断図HGL、.DXF出力、60秒診断および設計計算ツール集。",
+            title: "プロセス・土木設計ワークスペース",
+            sub: "処理フロー概略設計、水理縦断HGL確認、3Dモデルと.DXF出力に直結。"
+          },
+          zh: {
+            pill: "📐 设计工程师",
+            cardTitle: "设计工程师",
+            cardDesc: "5层 3D CAD、水力高程 HGL、.DXF 导出、60 秒工艺体检与 31 款工程计算器。",
+            title: "工艺与土建设计空间",
+            sub: "快速核算工艺方案、核验水力高程 HGL、浏览 3D 剖切并导出 .DXF 图纸。"
+          },
+          ar: {
+            pill: "📐 مهندس تصميم",
+            cardTitle: "مهندس التصميم",
+            cardDesc: "تصميم 3D CAD من 5 طبقات، خط الهيدروليكا HGL، تصدير .DXF وفحص المحطة.",
+            title: "مساحة مهندس التصميم والـ CAD",
+            sub: "تحجيم المحطات، فحص خط الهيدروليكا HGL وتصدير رسومات AutoCAD .DXF."
+          },
+          labs: [
+            "simulations/custom_process_builder.html",
+            "simulations/industrial_upgrade_5000_lab.html",
+            "simulations/tank_tetris_retrofit_lab.html",
+            "simulations/hydraulic_profile_lab.html",
+            "simulations/tank_buoyancy_lab.html",
+            "simulations/monolithic_plant_3d.html",
+            "simulations/cooling_tower_reuse_lab.html",
+            "simulations/uasb_biogas_lab.html"
+          ],
+          actions: [
+            { kind: "primary", target: "lab:simulations/custom_process_builder.html?view=3d", en: "🏗️ Launch 3D CAD & .DXF", vi: "🏗️ Mở 3D CAD Studio & .DXF", es: "🏗️ Abrir CAD 3D y .DXF", ja: "🏗️ 3D CAD・.DXF出力", zh: "🏗️ 启动 3D CAD 与 .DXF", ar: "🏗️ افتح 3D CAD و.DXF" },
+            { kind: "secondary", target: "url:audit", en: "🩺 60s Plant Audit", vi: "🩺 Kiểm toán trạm 60s", es: "🩺 Auditoría PTAR 60s", ja: "🩺 60秒処理場診断", zh: "🩺 60 秒污水厂体检", ar: "🩺 فحص المحطة 60 ثانية" },
+            { kind: "secondary", target: "url:tools", en: "🧮 31 Calculators", vi: "🧮 31 Công cụ tính", es: "🧮 Calculadoras", ja: "🧮 設計計算ツール", zh: "🧮 工程计算器", ar: "🧮 الحاسبات الهندسية" },
+            { kind: "secondary", target: "lab:simulations/hydraulic_profile_lab.html", en: "📐 HGL Profile Lab", vi: "📐 Trắc dọc thủy lực HGL", es: "📐 Perfil HGL", ja: "📐 水理縦断図 HGL", zh: "📐 水力高程图 HGL", ar: "📐 خط الهيدروليكا HGL" }
+          ]
+        },
+        field: {
+          ico: "👷",
+          en: {
+            pill: "👷 Field & Ops",
+            cardTitle: "Field & Operations",
+            cardDesc: "AI plant photo diagnostics, 30 troubleshooting playbooks, 60s audits, and hands-free voice.",
+            title: "Field Commissioning & Operations Workspace",
+            sub: "Diagnose sludge and foam photos with AI, follow step-by-step troubleshooting guides, or use voice."
+          },
+          vi: {
+            pill: "👷 Thi công & Vận hành",
+            cardTitle: "Thi công & Vận hành",
+            cardDesc: "Chẩn đoán ảnh sự cố AI, 30 cẩm nang hiện trường, trợ lý giọng nói & kiểm toán trạm.",
+            title: "Không gian Hiện trường & Vận hành Trạm",
+            sub: "Gửi ảnh bể bùn/bọt để AI chẩn đoán sự cố, tra nhanh 30 cẩm nang thực chiến hoặc hỏi rảnh tay."
+          },
+          es: {
+            pill: "👷 Campo y Oper.",
+            cardTitle: "Campo y Operación",
+            cardDesc: "Diagnóstico IA con fotos de planta, 30 guías de fallos, auditoría 60s y voz manos libres.",
+            title: "Espacio de Operación y Puesta en Marcha",
+            sub: "Analiza fotos de lodos y espumas con IA, consulta guías paso a paso o usa el asistente de voz."
+          },
+          ja: {
+            pill: "👷 現場・運転管理",
+            cardTitle: "現場・運転管理",
+            cardDesc: "現場写真のAI異常診断、30種のトラブル対策ガイド、60秒診断およびハンズフリー音声。",
+            title: "現場点検・運転管理ワークスペース",
+            sub: "曝気槽や沈殿池の写真からAI診断し、現場対策ガイドや音声アシスタントをすぐ起動。"
+          },
+          zh: {
+            pill: "👷 现场与运维",
+            cardTitle: "现场与运维",
+            cardDesc: "现场拍照 AI 诊断、30 篇排障指南、60 秒水厂体检与免提语音助手。",
+            title: "现场调试与水厂运维空间",
+            sub: "上传生化池/污泥照片一键 AI 诊断，快速查阅排障手册或开启免提语音问答。"
+          },
+          ar: {
+            pill: "👷 ميدان وتشغيل",
+            cardTitle: "الميدان والتشغيل",
+            cardDesc: "تشخيص صور المحطة بالذكاء الاصطناعي، 30 دليل أعطال، فحص 60 ثانية ومساعد صوتي.",
+            title: "مساحة التشغيل والميدان",
+            sub: "حلّل صور الحمأة والرغوة بالذكاء الاصطناعي، واستعرض أدلة الطوارئ أو المساعد الصوتي."
+          },
+          labs: [
+            "simulations/aerotank_ecosystem.html",
+            "simulations/aeration_vfd_lab.html",
+            "simulations/mbr_fouling_lab.html",
+            "simulations/sludge_dewatering_lab.html",
+            "simulations/daf_flotation_lab.html",
+            "simulations/tank_buoyancy_lab.html",
+            "simulations/h2s_sewer_corrosion_lab.html",
+            "simulations/septic_slots_cutaway.html"
+          ],
+          actions: [
+            { kind: "primary", target: "action:vision", en: "📸 AI Photo Diagnosis", vi: "📸 Chẩn đoán ảnh sự cố AI", es: "📸 Diagnóstico por Foto IA", ja: "📸 現場写真 AI診断", zh: "📸 拍照 AI 异常诊断", ar: "📸 تشخيص الصور AI" },
+            { kind: "secondary", target: "url:guides", en: "📖 30 Field Guides", vi: "📖 30 Cẩm nang sự cố", es: "📖 30 Guías de Campo", ja: "📖 対策ガイド 30選", zh: "📖 30 篇排障指南", ar: "📖 30 دليل تشغيل" },
+            { kind: "secondary", target: "url:audit", en: "🩺 60s Plant Audit", vi: "🩺 Kiểm toán trạm 60s", es: "🩺 Auditoría 60s", ja: "🩺 60秒診断", zh: "🩺 60 秒体检", ar: "🩺 فحص 60 ثانية" },
+            { kind: "secondary", target: "action:voice", en: "🎙️ Hands-Free Voice", vi: "🎙️ Trợ lý giọng nói", es: "🎙️ Voz Manos Libres", ja: "🎙️ ハンズフリー音声", zh: "🎙️ 免提语音", ar: "🎙️ مساعد صوتي" }
+          ]
+        },
+        student: {
+          ico: "🎓",
+          en: {
+            pill: "🎓 Student",
+            cardTitle: "Student & Exam Prep",
+            cardDesc: "200-question Study Pack, 60 SRS flashcards, visual exam math labs, and AI Tutor.",
+            title: "Student & Operator Exam Workspace",
+            sub: "Build visual intuition for 8.34, 7.14 alkalinity, SVI, and hydraulics with spaced repetition."
+          },
+          vi: {
+            pill: "🎓 Sinh viên",
+            cardTitle: "Sinh viên & Ôn thi",
+            cardDesc: "Study Pack 200 câu, 60 thẻ nhớ SRS offline, phòng lab bản chất công thức & Gia sư AI.",
+            title: "Không gian Sinh viên & Ôn thi Chứng chỉ",
+            sub: "Hiểu bản chất công thức tải lượng SI (Q×C/1000), kiềm 7,14, chỉ số SVI và ôn tập thẻ SRS."
+          },
+          es: {
+            pill: "🎓 Estudiante",
+            cardTitle: "Estudiante y Exámenes",
+            cardDesc: "Study Pack de 200 preguntas, 60 tarjetas SRS, matemáticas visuales y Tutor IA.",
+            title: "Espacio de Estudio y Exámenes",
+            sub: "Domina la intuición de procesos, fórmulas SI (Q×C/1000), alcalinidad 7,14 y SVI."
+          },
+          ja: {
+            pill: "🎓 学生・受験",
+            cardTitle: "学生・試験対策",
+            cardDesc: "200問学習パック、60枚SRS暗記カード、公式直感ラボとAIチューター。",
+            title: "学習・試験対策ワークスペース",
+            sub: "水処理プロセスの本質理解、負荷計算・アルカリ度7.14・SVIとSRS反復学習に集中。"
+          },
+          zh: {
+            pill: "🎓 学生备考",
+            cardTitle: "学生与考证",
+            cardDesc: "200 题学习宝典、60 张 SRS 闪卡、核心公式可视化实验与 AI 导师。",
+            title: "学生与考证专属空间",
+            sub: "直观掌握国际制负荷（Q×C/1000）、7.14 碱度、SVI 沉降比与 SRS 间隔复习。"
+          },
+          ar: {
+            pill: "🎓 طالب",
+            cardTitle: "الطالب والاختبارات",
+            cardDesc: "حزمة دراسة 200 سؤال، 60 بطاقة SRS، مختبر المعادلات البصرية والمعلم الذكي.",
+            title: "مساحة الطالب وتحضير الاختبارات",
+            sub: "فهم بصري للعمليات، معادلات الأحمال وقلوية 7.14 وSVI مع بطاقات التكرار المتباعد."
+          },
+          labs: [
+            "simulations/exam_math_intuition_lab.html",
+            "simulations/aerotank_ecosystem.html",
+            "simulations/alkalinity_nitrification_lab.html",
+            "simulations/oxygen_zones_triad.html",
+            "simulations/grit_chamber_vortex.html",
+            "simulations/chlorine_ct_dosing_lab.html",
+            "simulations/egg_sewer_hydraulics.html"
+          ],
+          actions: [
+            { kind: "primary", target: "url:study", en: "📘 Open Study Pack & SRS", vi: "📘 Mở Study Pack & 60 thẻ SRS", es: "📘 Abrir Study Pack y SRS", ja: "📘 Study Pack・SRSカード", zh: "📘 打开学习宝典与闪卡", ar: "📘 افتح حزمة الدراسة" },
+            { kind: "secondary", target: "lab:simulations/exam_math_intuition_lab.html", en: "🧮 Exam Math Lab", vi: "🧮 Lab Công thức Tải & Thủy lực", es: "🧮 Lab de Cálculos", ja: "🧮 負荷・水理公式ラボ", zh: "🧮 负荷与水力公式实验", ar: "🧮 مختبر المعادلات" },
+            { kind: "secondary", target: "url:guides", en: "📖 30 Study Guides", vi: "📖 30 Cẩm nang kiến thức", es: "📖 30 Guías", ja: "📖 学習ガイド 30選", zh: "📖 30 篇技术指南", ar: "📖 30 دليلاً هندسياً" },
+            { kind: "secondary", target: "action:ai", en: "🤖 Ask AI Tutor", vi: "🤖 Hỏi Gia sư AI", es: "🤖 Preguntar al Tutor IA", ja: "🤖 AIチューターに質問", zh: "🤖 问 AI 导师", ar: "🤖 اسأل المعلم الذكي" }
+          ]
+        }
+      };
+
+      const WEB_RESEARCH_NOTES = [
+        {
+          id: "05",
+          thumb: "assets/research/note05/fig15_120day_biogas_economics.png?v=1",
+          tags: "research note05 05 anaerobic biogas uasb vfa fos tac alkalinity souring crash ammonia nh3 fan caustic naoh nahco3 adm1 am2 ky khi chua be khi sinh hoc tinh bot san bia giet mo nghien cuu bao cao",
+          en: {
+            meta: "Note #05 · Jan 2027 · Anaerobic Biogas & UASB",
+            title: "PI-AD Anaerobic VFA/FOS-TAC Soft-Sensing, Free-Ammonia Alkali Paradox & 120-Day Biogas Control",
+            desc: "Zero-training gas-liquid charge-balance VFA observer (−90.8% OOD MAE, +2.32 d lead), 92% 5-class fault isolation, Free-Ammonia NaOH crash trap, and #1 120-day net profit with 0 souring crashes.",
+            read: "Read Technical Note #05 →"
+          },
+          vi: {
+            meta: "Báo cáo #05 · 01/2027 · Xử lý Kỵ khí & Khí sinh học",
+            title: "Cảm biến mềm Kỵ khí PI-AD (VFA/FOS-TAC), Nghịch lý Châm kiềm NH₃ & Kinh tế Biogas 120 ngày",
+            desc: "Ước lượng VFA ẩn (0 máy đo, −90,8% lỗi OOD, cảnh báo sớm +2,32 ngày), phân lập 5 nhóm sự cố 92%, phơi bày bẫy châm NaOH khi ức chế NH₃ và đứng #1 lợi nhuận 120 ngày (0 sự cố sập bể).",
+            read: "Đọc toàn văn Báo cáo #05 →"
+          },
+          es: {
+            meta: "Nota #05 · Ene 2027 · Biogás Anaerobio y UASB",
+            title: "Sensor Virtual Anaerobio PI-AD (VFA/FOS-TAC), Paradoja de NH₃ y Control de Biogás 120 Días",
+            desc: "Estima AGV ocultos sin medidor (−90,8% error OOD, +2,32 d alerta), aísla 5 fallos (92%), expone la trampa de NaOH por NH₃ y logra 0 colapsos con beneficio #1 en 120 días.",
+            read: "Leer Nota Técnica #05 →"
+          },
+          ja: {
+            meta: "ノート #05 · 2027年1月 · 嫌気性UASB・バイオガス",
+            title: "嫌気性UASB物理ソフトセンサ (PI-AD)、遊離アンモニア苛性ソーダ逆説と120日バイオガス制御",
+            desc: "VFA計不要でOOD誤差−90.8%・+2.32日早期警報、5クラス異常分離92%、NH₃阻害下のNaOH暴走を回避し3工場で酸敗0回・純利益1位。",
+            read: "技術ノート #05 を読む →"
+          },
+          zh: {
+            meta: "报告 #05 · 2027年1月 · 厌氧 UASB 与沼气",
+            title: "厌氧 UASB 气液电荷平衡软测量 (PI-AD)、游离氨加碱悖论与 120 天沼气经济控制",
+            desc: "零 VFA 仪表实现 OOD 误差 −90.8% 与提前 2.32 天预警，92% 五类故障隔离，揭示游离氨盲目加碱致崩陷阱并在 3 类工厂实现 0 次酸化崩溃。",
+            read: "阅读技术报告 #05 →"
+          },
+          ar: {
+            meta: "تقرير #05 · يناير 2027 · الغاز الحيوي والهضم اللاهوائي",
+            title: "الاستشعار الافتراضي للغاز الحيوي (PI-AD)، مفارقة قلوية الأمونيا NH₃ والتحكم لـ 120 يوماً",
+            desc: "تقدير الأحماض الدهنية المتطايرة بدون جهاز (−90.8% خطأ OOD، إنذار قبل 2.32 يوم)، عزل 5 أعطال بدقة 92%، ومنع انهيارات الهضم بتحقيق أعلى ربح صافي.",
+            read: "اقرأ التقرير التقني #05 ←"
+          }
+        },
+        {
+          id: "04",
+          thumb: "assets/research/note04/fig12_180day_lifecycle_control.png?v=1",
+          tags: "research note04 04 mbr membrane fouling tmp jump tac nghen mang soi rong pvdf air scour ceb cip naocl chlorine aging lifecycle cost eco mbr pi nghien cuu bao cao",
+          en: {
+            meta: "Note #04 · MBR Membrane Fouling",
+            title: "PI-MBR Resistance Decomposition, Sub-Critical TMP-Jump Warning & 180-Day Lifecycle Control",
+            desc: "Separates reversible cake R_c from irreversible EPS pore fouling R_p with 0 lab assays, warns +5.4 d before TMP jumps, and cuts lifecycle cost with 0 emergency CIPs."
+          },
+          vi: {
+            meta: "Báo cáo #04 · Tắc nghẽn màng MBR",
+            title: "Phân tách Trở lực Lọc màng MBR (PI-MBR), Cảnh báo Tăng vọt TMP & Tối ưu Vòng đời 180 ngày",
+            desc: "Phân tách lớp bánh bùn (Rc) và tắc lỗ màng EPS (Rp) không cần phân tích EPS, cảnh báo tăng đột biến TMP sớm +5,4 ngày và vận hành Eco-MBR-PI không cần CIP khẩn cấp."
+          },
+          es: {
+            meta: "Nota #04 · Ensuciamiento de Membranas MBR",
+            title: "Descomposición PI-MBR, Alerta de Salto TMP y Control de Ciclo de Vida 180 Días",
+            desc: "Separa torta R_c y poros EPS R_p sin ensayos, alerta +5,4 d antes de saltos TMP y logra 0 CIP de emergencia con vida útil PVDF de 5,8–7,3 años."
+          },
+          ja: {
+            meta: "ノート #04 · MBR膜ファウリング",
+            title: "PI-MBR 膜抵抗分離・TMP急上昇早期警報・180日ライフサイクル最適制御",
+            desc: "分析不要でケーキR_cと細孔EPS R_pを分離、+5.4日前にTMPジャンプを予知し、緊急CIP 0回・PVDF寿命5.8–7.3年を達成。"
+          },
+          zh: {
+            meta: "报告 #04 · MBR 膜污染控制",
+            title: "中空纤维 MBR 阻力物理分解 (PI-MBR)、跨膜压差跳变预警与 180 天全寿命优化",
+            desc: "零化验分离滤饼 R_c 与孔堵 R_p，提前 5.4 天预警 EPS 压差跳变，揭露过曝气碎絮悖论并实现 0 次紧急 CIP。"
+          },
+          ar: {
+            meta: "تقرير #04 · انسداد أغشية MBR",
+            title: "تفكيك مقاومة أغشية MBR (PI-MBR)، الإنذار المبكر لقفزات TMP والتحكم طوال 180 يوماً",
+            desc: "فصل فوري بين الكعكة القابلة للإزالة وانسداد المسام بدون تحاليل مخبرية، إنذار مبكر قبل 5.4 أيام وتقليل تكلفة الدورة الكاملة."
+          }
+        },
+        {
+          id: "03",
+          thumb: "assets/research/note03/fig9_transfer_conformal_screening.png?v=1",
+          tags: "research note03 03 heavy metals kim loai nang geochem tobit olsen reml mdl censoring usgs river conformal icp ms screening transfer fe mn cu pb as zn nghien cuu bao cao",
+          en: {
+            meta: "Note #03 · River Heavy Metals (2,738 USGS Records)",
+            title: "GeoChem-Tobit River Heavy-Metal Soft-Sensing & Split-Conformal ICP-MS Screening",
+            desc: "Olsen-REML cuts −37% RMSE at 70% <MDL censoring, 3,000-km basin transfer hits 92.8% Fac2 from 10 grabs, and Conformal screening catches 100% Pb violations saving 64% lab cost."
+          },
+          vi: {
+            meta: "Báo cáo #03 · Kim loại nặng nước mặt (2.738 mẫu USGS)",
+            title: "Cảm biến mềm Kim loại nặng nước mặt (GeoChem-Tobit) & Sàng lọc Conformal ICP-MS",
+            desc: "Olsen-REML hạ −37% RMSE ở 70% dưới ngưỡng phát hiện <MDL, chuyển giao xuyên 3.000 km đạt 92,8% Fac2 từ 10 mẫu và sàng lọc Conformal tiết kiệm 64% chi phí ICP-MS."
+          },
+          es: {
+            meta: "Nota #03 · Metales Pesados (2.738 Registros USGS)",
+            title: "GeoChem-Tobit para Metales Pesados en Ríos y Cribado Conformal ICP-MS",
+            desc: "−37% RMSE en 70% <MDL, transferencia 3.000 km (92,8% Fac2 con 10 muestras) y cribado Conformal que ahorra 64% de ensayos ICP-MS."
+          },
+          ja: {
+            meta: "ノート #03 · 河川重金属 (USGS 2,738件)",
+            title: "河川重金属ソフトセンサ (GeoChem-Tobit) とConformal ICP-MSスクリーニング",
+            desc: "70% <MDLでRMSE −37%、10試料で3,000km流域転移92.8% Fac2、Pb超過100%検知しつつICP-MS検査64%削減。"
+          },
+          zh: {
+            meta: "报告 #03 · 河流重金属 (USGS 2,738 条实测)",
+            title: "河流重金属左删失软测量 (GeoChem-Tobit) 与 Conformal ICP-MS 筛查",
+            desc: "70% <MDL 降误差 37%，10 个当地样本跨 3,000 km 迁移达 92.8% Fac2，Conformal 100% 捕获铅超标并节省 64% 成本。"
+          },
+          ar: {
+            meta: "تقرير #03 · المعادن الثقيلة (2,738 سجل USGS)",
+            title: "الاستشعار الافتراضي للمعادن الثقيلة (GeoChem-Tobit) وفحص Conformal ICP-MS",
+            desc: "تقليل RMSE بنسبة 37% عند 70% <MDL، نقل عبر 3,000 كم بـ 10 عينات وتوفير 64% من تحاليل ICP-MS مع رصد 100% للرصاص."
+          }
+        },
+        {
+          id: "02",
+          thumb: "assets/research/note02/fig6_carbon_n2o_control.png?v=1",
+          tags: "research note02 02 tropical toxic shock inverse pinn mhe fault isolation biofouling alkalinity n2o ghg carbon footprint soc doc khi nha kinh nghien cuu bao cao",
+          en: {
+            meta: "Note #02 · Toxic Shock & N₂O Carbon Audit",
+            title: "Tropical Toxic-Shock Early Warning (+10h), Fault Isolation & N₂O Carbon Audit",
+            desc: "160-ODE BSM1-Tropical-GHG (28°C), +10h causal shock warning (0 NH₄ meters), 91.7% fault isolation, and honest N₂O carbon-swapping audit across EU/US/VN grids."
+          },
+          vi: {
+            meta: "Báo cáo #02 · Sốc độc tố & Khí nhà kính N₂O",
+            title: "Nhận dạng sốc độc tố nhiệt đới (+10h), Phân lập sự cố DO & Tự kiểm toán Khí nhà kính N₂O",
+            desc: "Bản sao số 160-ODE nhiệt đới (28°C), cảnh báo sốc độc tố sớm +10h (0 cảm biến NH₄), phân lập sự cố 91,7% và tự kiểm toán phát thải N₂O theo lưới điện."
+          },
+          es: {
+            meta: "Nota #02 · Choque Tóxico y Auditoría N₂O",
+            title: "Alerta Temprana de Choque Tóxico (+10h), Aislamiento de Fallos y Auditoría N₂O",
+            desc: "Gemelo 160-EDO tropical (28°C), alerta causal +10h, aislamiento 91,7% y frontera de carbono N₂O+electricidad en redes EU/US/VN."
+          },
+          ja: {
+            meta: "ノート #02 · 毒性ショック・N₂O監査",
+            title: "熱帯毒性ショック早期警報 (+10h)・異常分離・N₂Oカーボン監査",
+            desc: "160-ODE熱帯モデル(28°C)、+10h因果警報、91.7%異常分離、EU/US/VN電力網でのN₂O・電力トレードオフ解析。"
+          },
+          zh: {
+            meta: "报告 #02 · 毒性冲击与 N₂O 碳审计",
+            title: "热带毒性冲击预警 (+10h)、多区故障隔离与 N₂O 碳足迹自审计",
+            desc: "160-ODE 热带 BSM1-GHG (28°C)、+10h 因果预警、91.7% 故障隔离及 EU/US/VN 电网 N₂O 排放权衡前沿。"
+          },
+          ar: {
+            meta: "تقرير #02 · الصدمة السامة وتدقيق N₂O",
+            title: "إنذار الصدمة السامة (+10 ساعات)، عزل الأعطال وتدقيق البصمة الكربونية N₂O",
+            desc: "نموذج 160-ODE الاستوائي (28°م)، إنذار مبكر +10 ساعات، عزل أعطال 91.7% وتحليل انبعاثات N₂O والكهرباء."
+          }
+        },
+        {
+          id: "01",
+          thumb: "assets/research/note01/fig3_conformal_aeration_control.png?v=1",
+          tags: "research note01 01 pinn asm1 bsm1 conformal aeration drift minimal scada cam bien mem suc khi nghien cuu bao cao",
+          en: {
+            meta: "Note #01 · PINN-ASM1 & Conformal Aeration",
+            title: "PINN-ASM1 Soft-Sensing, DO Drift Calibration & Conformal Aeration Control",
+            desc: "Verified 145-ODE IWA BSM1 twin (7.15×10⁻⁹), Minimal-SCADA ablation, unlabeled storm adaptation, interactive Pareto explorer, and open audit JSON."
+          },
+          vi: {
+            meta: "Báo cáo #01 · Cảm biến mềm PINN-ASM1 & Sục khí",
+            title: "Cảm biến mềm PINN-ASM1, Tự hiệu chuẩn DO & Điều khiển Sục khí Giảm dần Conformal",
+            desc: "Bản sao số 145-ODE IWA BSM1 (sai số 7,15×10⁻⁹), kiểm định Minimal SCADA, thích nghi mưa bão không nhãn và đường biên Pareto tương tác."
+          },
+          es: {
+            meta: "Nota #01 · PINN-ASM1 y Aireación Conformal",
+            title: "Sensado Virtual PINN-ASM1, Autocalibración DO y Control Conformal",
+            desc: "Gemelo IWA BSM1 de 145 EDO (7,15×10⁻⁹), ablación Minimal SCADA, adaptación a tormentas sin etiquetas y frontera de Pareto interactiva."
+          },
+          ja: {
+            meta: "ノート #01 · PINN-ASM1 曝気制御",
+            title: "PINN-ASM1 ソフトセンサ、DOドリフト自己校正・Conformal曝気制御",
+            desc: "145-ODE IWA BSM1検証（誤差7.15×10⁻⁹）、Minimal SCADA検証、暴風雨適応および対話型パレート探索。"
+          },
+          zh: {
+            meta: "报告 #01 · PINN-ASM1 与曝气控制",
+            title: "PINN-ASM1 软测量、DO 漂移自校准与 Conformal 曝气控制",
+            desc: "145-ODE IWA BSM1 基准验证（7.15×10⁻⁹）、极简 SCADA 消融、无标签暴雨自适应与交互式 Pareto 前沿。"
+          },
+          ar: {
+            meta: "تقرير #01 · PINN-ASM1 والتحكم في التهوية",
+            title: "الاستشعار الافتراضي PINN-ASM1، معايرة انحراف DO وتحكم التهوية Conformal",
+            desc: "نموذج IWA BSM1 بـ145 معادلة تفاضلية (7.15×10⁻⁹)، اختبار Minimal SCADA، التكيف مع العواصف ومستكشف باريتو التفاعلي."
+          }
+        }
+      ];
+
+      function isNativeShell() {
+        return Boolean(
+          window.__TAURI__ ||
+          window.__TAURI_INTERNALS__ ||
+          (document.body && document.body.classList.contains("wt-native-app"))
+        );
+      }
+
+      function readInitialRole() {
+        const urlRole = (new URLSearchParams(location.search).get("role") || "").toLowerCase();
+        if (VALID_ROLES.includes(urlRole)) return urlRole;
+        try {
+          const saved = String(localStorage.getItem(ROLE_STORAGE_KEY) || "all").toLowerCase();
+          if (VALID_ROLES.includes(saved)) return saved;
+        } catch (_) {}
+        return "all";
+      }
+
+      let activeRole = readInitialRole();
+      let roleShowAll = false;
 
       function setExpanded(flag) {
-        allExpanded = Boolean(flag);
+        if (activeRole !== "all" && !isNativeShell()) {
+          roleShowAll = Boolean(flag);
+          allExpanded = roleShowAll;
+        } else {
+          allExpanded = Boolean(flag);
+        }
         document.body.classList.toggle("show-all-labs", allExpanded);
         if (expandBtn) expandBtn.setAttribute("aria-expanded", String(allExpanded));
+        applyFilters();
         syncEngineeringHubLang(getCurLang());
       }
 
       if (expandBtn) {
-        expandBtn.addEventListener("click", () => setExpanded(!allExpanded));
+        expandBtn.addEventListener("click", () => {
+          const cur = activeRole !== "all" && !isNativeShell() ? roleShowAll : allExpanded;
+          setExpanded(!cur);
+        });
+      }
+
+      function getRoleUrls(lang) {
+        const l = ["en", "vi", "es", "ja", "zh", "ar"].includes(lang) ? lang : "en";
+        return {
+          research: `research.html?note=05&lang=${l}`,
+          study: `study_pack.html?lang=${l}`,
+          guides: l === "en" ? "guides/index.html" : `guides/${l}/index.html`,
+          tools: l === "en" ? "tools/index.html" : `tools/${l}/index.html`,
+          audit: `tools/wwtp-health-audit-retrofit.html?lang=${l}`
+        };
+      }
+
+      function triggerRoleAction(target) {
+        const lang = getCurLang();
+        const urls = getRoleUrls(lang);
+        if (target.startsWith("lab:")) {
+          openLabOverlay(target.slice(4), true);
+          return;
+        }
+        if (target.startsWith("url:")) {
+          const key = target.slice(4);
+          if (urls[key]) location.href = urls[key];
+          return;
+        }
+        if (target === "action:ai") {
+          if (window.WaterTechChat) window.WaterTechChat.open();
+          return;
+        }
+        if (target === "action:vision") {
+          if (window.WaterTechChat) {
+            window.WaterTechChat.open();
+            setTimeout(() => {
+              const pbtn = document.getElementById("wt-photo-btn");
+              if (pbtn) pbtn.click();
+            }, 260);
+          }
+          return;
+        }
+        if (target === "action:voice") {
+          if (window.WaterTechChat) {
+            window.WaterTechChat.open();
+            setTimeout(() => {
+              const hf = document.getElementById("wt-hf-btn");
+              if (hf) hf.click();
+            }, 260);
+          }
+        }
+      }
+
+      function renderWebResearch(lang, query) {
+        if (!researchSecEl || !researchLayoutEl) return 0;
+        const q = (query || "").trim().toLowerCase();
+        const matches = WEB_RESEARCH_NOTES.filter((n) => {
+          if (!q) return true;
+          const loc = n[lang] || n.en;
+          const hay = `${loc.meta} ${loc.title} ${loc.desc} ${n.tags}`.toLowerCase();
+          return hay.includes(q);
+        });
+        const shouldShow = q ? matches.length > 0 : (activeRole === "all" || activeRole === "research");
+        researchSecEl.hidden = !shouldShow;
+        if (!shouldShow) return matches.length;
+
+        const useSplit = !q && matches.length >= 2;
+        const renderKey = `${lang}|${q}|${useSplit ? "split" : "list"}|${matches.map((m) => m.id).join(",")}`;
+        if (researchLayoutEl.dataset.renderKey === renderKey) {
+          return matches.length;
+        }
+        researchLayoutEl.dataset.renderKey = renderKey;
+        researchLayoutEl.textContent = "";
+        researchLayoutEl.classList.toggle("single-col", !useSplit);
+
+        if (useSplit) {
+          const lead = matches[0];
+          const ll = lead[lang] || lead.en;
+          const leadA = document.createElement("a");
+          leadA.className = "wt-res-lead";
+          leadA.href = `research.html?note=${lead.id}&lang=${lang}`;
+          const media = document.createElement("div");
+          media.className = "wt-res-lead-media";
+          const img = document.createElement("img");
+          img.src = lead.thumb;
+          img.alt = ll.title;
+          img.width = 960;
+          img.height = 540;
+          img.decoding = "async";
+          media.appendChild(img);
+          const body = document.createElement("div");
+          body.className = "wt-res-lead-body";
+          const meta = document.createElement("div");
+          meta.className = "wt-res-meta";
+          meta.textContent = ll.meta;
+          const h3 = document.createElement("h3");
+          h3.className = "wt-res-lead-title";
+          h3.textContent = ll.title;
+          const p = document.createElement("p");
+          p.className = "wt-res-lead-desc";
+          p.textContent = ll.desc;
+          const rd = document.createElement("span");
+          rd.className = "wt-res-read";
+          rd.textContent = ll.read || "Read →";
+          body.append(meta, h3, p, rd);
+          leadA.append(media, body);
+          researchLayoutEl.appendChild(leadA);
+
+          const feed = document.createElement("div");
+          feed.className = "wt-res-feed";
+          matches.slice(1).forEach((note) => {
+            const nl = note[lang] || note.en;
+            const row = document.createElement("a");
+            row.className = "wt-res-item";
+            row.href = `research.html?note=${note.id}&lang=${lang}`;
+            const rb = document.createElement("div");
+            rb.className = "wt-res-item-body";
+            const rm = document.createElement("div");
+            rm.className = "wt-res-meta";
+            rm.textContent = nl.meta;
+            const rt = document.createElement("h3");
+            rt.className = "wt-res-item-title";
+            rt.textContent = nl.title;
+            const rp = document.createElement("p");
+            rp.className = "wt-res-item-desc";
+            rp.textContent = nl.desc;
+            rb.append(rm, rt, rp);
+            const th = document.createElement("div");
+            th.className = "wt-res-item-thumb";
+            const ti = document.createElement("img");
+            ti.src = note.thumb;
+            ti.alt = "";
+            ti.width = 208;
+            ti.height = 132;
+            ti.decoding = "async";
+            th.appendChild(ti);
+            row.append(rb, th);
+            feed.appendChild(row);
+          });
+          researchLayoutEl.appendChild(feed);
+        } else {
+          const feed = document.createElement("div");
+          feed.className = "wt-res-feed";
+          matches.forEach((note) => {
+            const nl = note[lang] || note.en;
+            const row = document.createElement("a");
+            row.className = "wt-res-item";
+            row.href = `research.html?note=${note.id}&lang=${lang}`;
+            const rb = document.createElement("div");
+            rb.className = "wt-res-item-body";
+            const rm = document.createElement("div");
+            rm.className = "wt-res-meta";
+            rm.textContent = nl.meta;
+            const rt = document.createElement("h3");
+            rt.className = "wt-res-item-title";
+            rt.textContent = nl.title;
+            const rp = document.createElement("p");
+            rp.className = "wt-res-item-desc";
+            rp.textContent = nl.desc;
+            rb.append(rm, rt, rp);
+            const th = document.createElement("div");
+            th.className = "wt-res-item-thumb";
+            const ti = document.createElement("img");
+            ti.src = note.thumb;
+            ti.alt = "";
+            ti.width = 208;
+            ti.height = 132;
+            ti.decoding = "async";
+            th.appendChild(ti);
+            row.append(rb, th);
+            feed.appendChild(row);
+          });
+          researchLayoutEl.appendChild(feed);
+        }
+        return matches.length;
+      }
+
+      function renderWebRoleWorkspace(lang) {
+        const q = (searchInput && searchInput.value || "").trim();
+        const OPEN_WS = {
+          en: "Open workspace →",
+          vi: "Mở không gian →",
+          es: "Abrir espacio →",
+          ja: "ワークスペースを開く →",
+          zh: "进入专属空间 →",
+          ar: "افتح المساحة ←"
+        };
+
+        roleTabBtns.forEach((btn) => {
+          const r = btn.dataset.role;
+          const loc = (WEB_ROLES[r] && (WEB_ROLES[r][lang] || WEB_ROLES[r].en)) || {};
+          if (loc.pill) btn.textContent = loc.pill;
+          const sel = r === activeRole;
+          btn.setAttribute("aria-selected", String(sel));
+          btn.tabIndex = sel ? 0 : -1;
+        });
+
+        if (roleOverviewEl) {
+          const showOverview = activeRole === "all" && !q;
+          roleOverviewEl.hidden = !showOverview;
+          if (showOverview) {
+            roleOverviewEl.textContent = "";
+            ["research", "design", "field", "student"].forEach((rid) => {
+              const def = WEB_ROLES[rid];
+              const loc = def[lang] || def.en;
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "wt-persona-card";
+              btn.dataset.selectRole = rid;
+              const head = document.createElement("span");
+              head.className = "wt-persona-head";
+              const ico = document.createElement("span");
+              ico.className = "wt-persona-ico";
+              ico.setAttribute("aria-hidden", "true");
+              ico.textContent = def.ico;
+              const ttl = document.createElement("span");
+              ttl.textContent = loc.cardTitle;
+              head.append(ico, ttl);
+              const desc = document.createElement("span");
+              desc.className = "wt-persona-desc";
+              desc.textContent = loc.cardDesc;
+              const go = document.createElement("span");
+              go.className = "wt-persona-go";
+              go.textContent = OPEN_WS[lang] || OPEN_WS.en;
+              btn.append(head, desc, go);
+              btn.addEventListener("click", () => setWebRole(rid, true));
+              roleOverviewEl.appendChild(btn);
+            });
+          }
+        }
+
+        if (rolePanelEl) {
+          const showPanel = activeRole !== "all";
+          rolePanelEl.hidden = !showPanel;
+          if (showPanel) {
+            const def = WEB_ROLES[activeRole];
+            const loc = def[lang] || def.en;
+            rolePanelEl.setAttribute("aria-labelledby", `wt-tab-${activeRole}`);
+            rolePanelEl.textContent = "";
+            const head = document.createElement("div");
+            head.className = "wt-role-panel-head";
+            const copy = document.createElement("div");
+            const h2 = document.createElement("h2");
+            h2.textContent = loc.title;
+            const p = document.createElement("p");
+            p.textContent = loc.sub;
+            copy.append(h2, p);
+            head.appendChild(copy);
+
+            const actWrap = document.createElement("div");
+            actWrap.className = "wt-role-actions";
+            const urls = getRoleUrls(lang);
+            (def.actions || []).forEach((act) => {
+              const label = act[lang] || act.en;
+              if (act.target.startsWith("url:")) {
+                const a = document.createElement("a");
+                a.className = `wt-ra-btn${act.kind === "primary" ? " primary" : ""}`;
+                a.href = urls[act.target.slice(4)] || "index.html";
+                a.textContent = label;
+                actWrap.appendChild(a);
+              } else {
+                const b = document.createElement("button");
+                b.type = "button";
+                b.className = `wt-ra-btn${act.kind === "primary" ? " primary" : ""}`;
+                b.textContent = label;
+                b.addEventListener("click", () => triggerRoleAction(act.target));
+                actWrap.appendChild(b);
+              }
+            });
+            rolePanelEl.append(head, actWrap);
+          }
+        }
+      }
+
+      function setWebRole(roleId, syncUrl) {
+        const clean = VALID_ROLES.includes(roleId) ? roleId : "all";
+        activeRole = clean;
+        roleShowAll = false;
+        allExpanded = false;
+        activeCat = "all";
+        activePath = "";
+        tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.cat === "all"));
+        document.body.classList.remove("show-all-labs");
+        if (expandBtn) expandBtn.setAttribute("aria-expanded", "false");
+        try { localStorage.setItem(ROLE_STORAGE_KEY, clean); } catch (_) {}
+        if (syncUrl && !isNativeShell()) {
+          try {
+            const u = new URL(location.href);
+            if (clean === "all") u.searchParams.delete("role");
+            else u.searchParams.set("role", clean);
+            history.replaceState(history.state || {}, "", u.toString());
+          } catch (_) {}
+        }
+        const curTab = roleTabBtns.find((b) => b.dataset.role === clean);
+        if (curTab && typeof curTab.scrollIntoView === "function") {
+          try { curTab.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" }); } catch (_) {}
+        }
+        applyFilters();
+        syncEngineeringHubLang(getCurLang());
+      }
+
+      roleTabBtns.forEach((btn, idx) => {
+        btn.addEventListener("click", () => setWebRole(btn.dataset.role, true));
+        btn.addEventListener("keydown", (e) => {
+          const isRtl = document.documentElement.lang === "ar";
+          const nextKey = isRtl ? "ArrowLeft" : "ArrowRight";
+          const prevKey = isRtl ? "ArrowRight" : "ArrowLeft";
+          let nextIdx = -1;
+          if (e.key === nextKey) nextIdx = (idx + 1) % roleTabBtns.length;
+          else if (e.key === prevKey) nextIdx = (idx - 1 + roleTabBtns.length) % roleTabBtns.length;
+          else if (e.key === "Home") nextIdx = 0;
+          else if (e.key === "End") nextIdx = roleTabBtns.length - 1;
+          if (nextIdx >= 0) {
+            e.preventDefault();
+            const target = roleTabBtns[nextIdx];
+            target.focus();
+            setWebRole(target.dataset.role, true);
+          }
+        });
+      });
+
+      // Progressive-enhancement fallback for Safari/Firefox horizontal scroll-fade hints
+      if (roleTabsWrap && typeof IntersectionObserver !== "undefined" && !(window.CSS && CSS.supports("animation-timeline: scroll(self inline)"))) {
+        const s0 = document.getElementById("wt-role-start-sentinel");
+        const s1 = document.getElementById("wt-role-end-sentinel");
+        if (s0 && s1) {
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach((en) => {
+              if (en.target === s0) roleTabsWrap.classList.toggle("more-start", !en.isIntersecting);
+              if (en.target === s1) roleTabsWrap.classList.toggle("more-end", !en.isIntersecting);
+            });
+          }, { root: roleTabsWrap, threshold: 1 });
+          io.observe(s0);
+          io.observe(s1);
+        }
       }
 
       function applyFilters() {
+        const lang = getCurLang();
         const q = (searchInput.value || "").trim().toLowerCase();
+        const nativeMode = isNativeShell();
+        const roleActive = !nativeMode && activeRole !== "all" && !roleShowAll && !q && activeCat === "all" && !activePath;
+
         if ((q || activeCat !== "all" || activePath) && !allExpanded) {
           allExpanded = true;
           document.body.classList.add("show-all-labs");
           if (expandBtn) expandBtn.setAttribute("aria-expanded", "true");
         }
-        let shown = 0;
 
+        document.body.classList.toggle("wt-web-role-filtered", roleActive);
+        const allowedLabs = roleActive ? new Set((WEB_ROLES[activeRole] && WEB_ROLES[activeRole].labs) || []) : null;
+
+        let shown = 0;
         cards.forEach((card) => {
+          const href = (card.querySelector('h2 a[href^="simulations/"]')?.getAttribute("href") || "").split("?")[0];
+          const roleOk = !allowedLabs || allowedLabs.has(href);
+          card.classList.toggle("wt-web-role-hidden", !roleOk);
           const catOk = activeCat === "all" || card.dataset.cat === activeCat;
           const pathList = (card.dataset.paths || "").split(/\s+/).filter(Boolean);
           const pathOk = !activePath || pathList.includes(activePath);
           const hay = (card.textContent + " " + (card.dataset.tags || "")).toLowerCase();
           const qOk = !q || hay.includes(q);
-          const visible = catOk && pathOk && qOk;
+          const visible = roleOk && catOk && pathOk && qOk;
           card.classList.toggle("hidden", !visible);
           if (visible) shown++;
         });
+
+        const resMatches = nativeMode ? 0 : renderWebResearch(lang, q);
+        if (!nativeMode) renderWebRoleWorkspace(lang);
 
         const ui = window.WaterTechI18n ? window.WaterTechI18n.getUI() : null;
         resultMeta.textContent = ui
           ? ui.showingMeta(shown, cards.length)
           : `Showing ${shown} of ${cards.length} interactive labs`;
-        emptyState.classList.toggle("show", shown === 0);
+        emptyState.classList.toggle("show", shown === 0 && resMatches === 0);
       }
 
       tabBtns.forEach((btn) => {
@@ -2190,10 +3584,14 @@
       resetBtn.addEventListener("click", () => {
         activeCat = "all";
         activePath = "";
+        activeRole = "all";
+        roleShowAll = false;
         searchInput.value = "";
+        try { localStorage.setItem(ROLE_STORAGE_KEY, "all"); } catch (_) {}
         tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.cat === "all"));
         pathCards.forEach((p) => p.classList.remove("active"));
         applyFilters();
+        syncEngineeringHubLang(getCurLang());
       });
 
       document.addEventListener("keydown", (e) => {
@@ -2495,57 +3893,142 @@
         const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
         const setHref = (id, v) => { const el = document.getElementById(id); if (el) el.setAttribute("href", v); };
         const NAV_L = {
-          en: { n1: "Simulations", n2: "Study Pack", n3: "Guides", n4: "Calculators", n5: "Research",
-                gal6: "6 Featured Interactive Labs", gal30: "All 30 Interactive Simulations",
-                expOpen: "Explore all 30 interactive labs (+24 more) ↓", expClose: "Show top 6 featured labs ↑",
-                core: "3 Core Engineering Tools",
-                d1t: "Study Pack & 60 SRS Cards", d1d: "200 tiered operator & FE questions with offline spaced repetition.",
-                d2t: "60-Second Plant Audit & Tools", d2d: "Score plant bottlenecks, 29 troubleshooting guides & 30 calculators.",
-                d3t: "Plant Designer & CAD / BOQ", d3d: "Compare MBBR/MBR/SBR/CAS flowsheets, export BOD PDF & .DXF.",
-                gh: "guides/index.html", th: "tools/index.html", sh: "study_pack.html?lang=en", ah: "tools/wwtp-health-audit-retrofit.html?lang=en", rh: "research.html?lang=en" },
-          vi: { n1: "Mô phỏng", n2: "Ôn thi", n3: "Cẩm nang", n4: "Công cụ tính", n5: "Nghiên cứu",
-                gal6: "6 Mô phỏng tiêu biểu nhất", gal30: "Tất cả 30 mô phỏng tương tác",
-                expOpen: "Xem đủ 30 mô phỏng tương tác (+24 bài nữa) ↓", expClose: "Thu gọn còn 6 bài tiêu biểu ↑",
-                core: "3 Công cụ thực chiến cốt lõi",
-                d1t: "Study Pack 200 câu & 60 thẻ SRS", d1d: "Ôn thi 4 cấp độ có lời giải chi tiết, luyện nhớ 3 phút/ngày offline.",
-                d2t: "Kiểm toán trạm 60s & QCVN 2025", d2d: "Chấm điểm nút thắt nhà máy, 30 cẩm nang & 31 máy tính (bỏ Kq/Kf).",
-                d3t: "Thiết kế trạm & Xuất CAD / BOQ", d3d: "So sánh MBBR/MBR/SBR/CAS, xuất 8 bản vẽ PDF TCVN & AutoCAD .DXF.",
-                gh: "guides/vi/index.html", th: "tools/vi/index.html", sh: "study_pack.html?lang=vi", ah: "tools/wwtp-health-audit-retrofit.html?lang=vi", rh: "research.html?lang=vi" },
-          es: { n1: "Simulaciones", n2: "Study Pack", n3: "Guías", n4: "Calculadoras", n5: "Investigación",
-                gal6: "6 Laboratorios Destacados", gal30: "Las 30 Simulaciones Interactivas",
-                expOpen: "Ver las 30 simulaciones (+24 más) ↓", expClose: "Mostrar solo 6 destacados ↑",
-                core: "3 Herramientas Esenciales",
-                d1t: "Study Pack y 60 Tarjetas SRS", d1d: "200 preguntas por nivel con repaso espaciado offline.",
-                d2t: "Auditoría PTAR 60s y Herramientas", d2d: "Evalúa cuellos de botella, guías de campo y 30 calculadoras.",
-                d3t: "Diseñador PTAR y CAD / BOQ", d3d: "Compara MBBR/MBR/SBR/CAS, exporta planos PDF y .DXF.",
-                gh: "guides/es/index.html", th: "tools/es/index.html", sh: "study_pack.html?lang=es", ah: "tools/wwtp-health-audit-retrofit.html?lang=es", rh: "research.html?lang=es" },
-          ja: { n1: "シミュレーション", n2: "学習パック", n3: "ガイド", n4: "計算ツール", n5: "研究",
-                gal6: "注目の6大シミュレーション", gal30: "全30種のインタラクティブ・ラボ",
-                expOpen: "全30種のラボをすべて表示 (+24件) ↓", expClose: "注目の6件に戻す ↑",
-                core: "3つの実務コアツール",
-                d1t: "無料Study Pack＆60枚SRSカード", d1d: "4段階200問の試験問題とオフライン反復暗記カード。",
-                d2t: "60秒処理場診断＆計算ツール", d2d: "ボトルネック採点、現場対策ガイド、30種の設計計算。",
-                d3t: "処理場概略設計＆CAD / 見積", d3d: "MBBR/MBR/SBR/CAS比較、CAD PDF・.DXF出力。",
-                gh: "guides/ja/index.html", th: "tools/ja/index.html", sh: "study_pack.html?lang=ja", ah: "tools/wwtp-health-audit-retrofit.html?lang=ja", rh: "research.html?lang=ja" },
-          zh: { n1: "交互仿真", n2: "学习题库", n3: "排障指南", n4: "计算器", n5: "科研",
-                gal6: "6 个精选核心仿真", gal30: "全部 30 个水处理交互仿真",
-                expOpen: "展开全部 30 个仿真实验室 (+24 个) ↓", expClose: "收起仅看 6 个精选 ↑",
-                core: "3 款核心实战工具",
-                d1t: "学习包 200 题与 60 张 SRS 闪卡", d1d: "分级题库配解析，支持离线间隔重复记忆。",
-                d2t: "60 秒污水厂体检与计算器", d2d: "定位工艺瓶颈、5 步排障指南与 30 款计算器。",
-                d3t: "工艺方案设计与 CAD / 概算", d3d: "对比 MBBR/MBR/SBR/CAS，导出 BOD PDF 与 .DXF。",
-                gh: "guides/zh/index.html", th: "tools/zh/index.html", sh: "study_pack.html?lang=zh", ah: "tools/wwtp-health-audit-retrofit.html?lang=zh", rh: "research.html?lang=zh" },
-          ar: { n1: "المحاكاة", n2: "حزمة الدراسة", n3: "الأدلة", n4: "الحاسبات", n5: "الأبحاث",
-                gal6: "6 مختبرات تفاعلية مميزة", gal30: "جميع المختبرات التفاعلية (30)",
-                expOpen: "استعرض جميع المختبرات الـ 30 (+24 إضافياً) ↓", expClose: "إظهار 6 مختبرات مميزة فقط ↑",
-                core: "3 أدوات هندسية أساسية",
-                d1t: "حزمة الدراسة و60 بطاقة SRS", d1d: "200 سؤال متدرج مع بطاقات تكرار متباعد دون إنترنت.",
-                d2t: "فحص المحطة 60 ثانية والأدوات", d2d: "تقييم الاختناقات مع أدلة التشغيل و30 حاسبة هندسية.",
-                d3t: "مصمم المحطات وCAD وBOQ", d3d: "مقارنة MBBR/MBR/SBR/CAS وتصدير PDF و.DXF.",
-                gh: "guides/ar/index.html", th: "tools/ar/index.html", sh: "study_pack.html?lang=ar", ah: "tools/wwtp-health-audit-retrofit.html?lang=ar", rh: "research.html?lang=ar" }
+          en: {
+            n1: "Simulations", n2: "Study Pack", n3: "Guides", n4: "Calculators", n5: "Research", nCad: "3D CAD",
+            hubH1: "Water engineering workspace by role",
+            hubSub: "Choose your profile for open research, 3D CAD design, field troubleshooting, or exam prep.",
+            searchPh: "Search research, tools & 30 labs (VFA, MBR, SVI, 7.14)...",
+            resTitle: "Open Research · Technical Notes #01–#05",
+            resSub: "Author: Gemini Neon (Extra High) · Reproducible physics-informed studies with open benchmark data.",
+            resAll: "Read all 5 Notes →",
+            gal6: "Supporting Simulations (6 Featured)", gal30: "All 30 Interactive Simulations",
+            galRole: (name, n) => `Curated Simulations for ${name} (${n})`,
+            roleNoteAll6: "6 of 30 labs shown", roleNoteAll30: "All 30 labs shown",
+            roleNoteFocus: (n) => `${n} role-matched labs`,
+            expOpen: "Explore all 30 interactive labs (+24 more) ↓", expClose: "Show top 6 featured labs ↑",
+            expRoleOpen: "Browse all 30 interactive labs ↓", expRoleClose: "Back to role-curated labs ↑",
+            pgTitle: "Quick 3D & Physics Preview",
+            pgSub: "Test 3D plant cutaways, PAC coagulation, sludge volume, or breakpoint chlorine right on this page.",
+            core: "3 Core Engineering Tools",
+            d1t: "Study Pack & 60 SRS Cards", d1d: "200 tiered operator & FE questions with offline spaced repetition.",
+            d2t: "60-Second Plant Audit & Tools", d2d: "Score plant bottlenecks, 30 troubleshooting guides & 31 calculators.",
+            d3t: "Plant Designer & CAD / BOQ", d3d: "Compare MBBR/MBR/SBR/CAS flowsheets, export BOD PDF & .DXF.",
+            gh: "guides/index.html", th: "tools/index.html", sh: "study_pack.html?lang=en", ah: "tools/wwtp-health-audit-retrofit.html?lang=en", rh: "research.html?note=05&lang=en"
+          },
+          vi: {
+            n1: "Mô phỏng", n2: "Ôn thi", n3: "Cẩm nang", n4: "Công cụ tính", n5: "Nghiên cứu", nCad: "Thiết kế 3D",
+            hubH1: "Không gian Kỹ thuật Nước theo đúng vai trò của bạn",
+            hubSub: "Chọn vai trò để vào thẳng báo cáo Nghiên cứu Mở, thiết kế 3D CAD, chẩn đoán hiện trường hoặc ôn thi.",
+            searchPh: "Tìm nghiên cứu, công cụ, 30 mô phỏng (VFA, MBR, SVI, 7,14)...",
+            resTitle: "Nghiên cứu Mở · Báo cáo Kỹ thuật #01–#05",
+            resSub: "Tác giả: Gemini Neon (Extra High) · Nghiên cứu mở có thể tái lập 100%, chuẩn thuật ngữ chuyên ngành.",
+            resAll: "Mở trang Nghiên cứu (#01–#05) →",
+            gal6: "Thư viện Mô phỏng bổ trợ (6 tiêu biểu)", gal30: "Tất cả 30 mô phỏng tương tác",
+            galRole: (name, n) => `Mô phỏng gợi ý cho ${name} (${n})`,
+            roleNoteAll6: "6 / 30 mô phỏng", roleNoteAll30: "Đủ 30 mô phỏng",
+            roleNoteFocus: (n) => `${n} bài lọc theo vai trò`,
+            expOpen: "Xem đủ 30 mô phỏng tương tác (+24 bài nữa) ↓", expClose: "Thu gọn còn 6 bài tiêu biểu ↑",
+            expRoleOpen: "Xem đủ toàn bộ 30 mô phỏng ↓", expRoleClose: "Thu gọn theo vai trò hiện tại ↑",
+            pgTitle: "Thử nghiệm nhanh 3D & Vật lý trực tiếp",
+            pgSub: "Xoay phối cảnh 3D trạm XLNT, kéo liều keo tụ PAC, bẫy ép bùn hay điểm gãy Clo ngay tại đây.",
+            core: "3 Công cụ thực chiến cốt lõi",
+            d1t: "Study Pack 200 câu & 60 thẻ SRS", d1d: "Ôn thi 4 cấp độ có lời giải chi tiết, luyện nhớ 3 phút/ngày offline.",
+            d2t: "Kiểm toán trạm 60s & QCVN 2025", d2d: "Chấm điểm nút thắt nhà máy, 30 cẩm nang & 31 máy tính (bỏ Kq/Kf).",
+            d3t: "Thiết kế trạm & Xuất CAD / BOQ", d3d: "So sánh MBBR/MBR/SBR/CAS, xuất 8 bản vẽ PDF TCVN & AutoCAD .DXF.",
+            gh: "guides/vi/index.html", th: "tools/vi/index.html", sh: "study_pack.html?lang=vi", ah: "tools/wwtp-health-audit-retrofit.html?lang=vi", rh: "research.html?note=05&lang=vi"
+          },
+          es: {
+            n1: "Simulaciones", n2: "Study Pack", n3: "Guías", n4: "Calculadoras", n5: "Investigación", nCad: "CAD 3D",
+            hubH1: "Espacio de ingeniería del agua según tu rol",
+            hubSub: "Elige tu perfil para abrir investigación abierta, diseño CAD 3D, diagnóstico de campo o estudio.",
+            searchPh: "Buscar investigación, herramientas y 30 labs (VFA, MBR, SVI)...",
+            resTitle: "Investigación Abierta · Notas Técnicas #01–#05",
+            resSub: "Autor: Gemini Neon (Extra High) · Estudios reproducibles con datos abiertos de referencia.",
+            resAll: "Ver las 5 notas técnicas →",
+            gal6: "Simulaciones de Apoyo (6 Destacados)", gal30: "Las 30 Simulaciones Interactivas",
+            galRole: (name, n) => `Simulaciones para ${name} (${n})`,
+            roleNoteAll6: "6 de 30 laboratorios", roleNoteAll30: "30 laboratorios",
+            roleNoteFocus: (n) => `${n} laboratorios sugeridos`,
+            expOpen: "Ver las 30 simulaciones (+24 más) ↓", expClose: "Mostrar solo 6 destacados ↑",
+            expRoleOpen: "Ver las 30 simulaciones completas ↓", expRoleClose: "Volver al filtro de tu rol ↑",
+            pgTitle: "Vista previa interactiva 3D y física",
+            pgSub: "Explora la planta 3D, coagulación PAC, espesado de lodos y punto de quiebre de cloro aquí.",
+            core: "3 Herramientas Esenciales",
+            d1t: "Study Pack y 60 Tarjetas SRS", d1d: "200 preguntas por nivel con repaso espaciado offline.",
+            d2t: "Auditoría PTAR 60s y Herramientas", d2d: "Evalúa cuellos de botella, 30 guías de campo y 31 calculadoras.",
+            d3t: "Diseñador PTAR y CAD / BOQ", d3d: "Compara MBBR/MBR/SBR/CAS, exporta planos PDF y .DXF.",
+            gh: "guides/es/index.html", th: "tools/es/index.html", sh: "study_pack.html?lang=es", ah: "tools/wwtp-health-audit-retrofit.html?lang=es", rh: "research.html?note=05&lang=es"
+          },
+          ja: {
+            n1: "シミュレーション", n2: "学習パック", n3: "ガイド", n4: "計算ツール", n5: "研究", nCad: "3D CAD",
+            hubH1: "役割別に最適化された水処理ワークスペース",
+            hubSub: "研究ノート、3D CAD設計、現場トラブル診断、試験対策を役割に合わせてすぐ起動できます。",
+            searchPh: "研究ノート・計算ツール・30ラボを検索 (VFA, MBR, SVI)...",
+            resTitle: "オープン研究 · 技術ノート #01–#05",
+            resSub: "著者: Gemini Neon (Extra High) · 再現可能な公開ベンチマーク付き物理情報研究シリーズ。",
+            resAll: "研究ノート全5報を見る →",
+            gal6: "補助シミュレーション（注目6選）", gal30: "全30種のインタラクティブ・ラボ",
+            galRole: (name, n) => `${name}向けおすすめラボ (${n})`,
+            roleNoteAll6: "30件中6件表示", roleNoteAll30: "全30件表示",
+            roleNoteFocus: (n) => `推奨ラボ ${n}件`,
+            expOpen: "全30種のラボをすべて表示 (+24件) ↓", expClose: "注目の6件に戻す ↑",
+            expRoleOpen: "全30種のラボをすべて見る ↓", expRoleClose: "役割別のおすすめに戻す ↑",
+            pgTitle: "3Dモデル＆物理クイック体験",
+            pgSub: "3D処理場、PAC凝集、汚泥脱水、塩素不連続点をこのページ上で試せます。",
+            core: "3つの実務コアツール",
+            d1t: "無料Study Pack＆60枚SRSカード", d1d: "4段階200問の試験問題とオフライン反復暗記カード。",
+            d2t: "60秒処理場診断＆計算ツール", d2d: "ボトルネック採点、30種の現場対策ガイド、31種の設計計算。",
+            d3t: "処理場概略設計＆CAD / 見積", d3d: "MBBR/MBR/SBR/CAS比較、CAD PDF・.DXF出力。",
+            gh: "guides/ja/index.html", th: "tools/ja/index.html", sh: "study_pack.html?lang=ja", ah: "tools/wwtp-health-audit-retrofit.html?lang=ja", rh: "research.html?note=05&lang=ja"
+          },
+          zh: {
+            n1: "交互仿真", n2: "学习题库", n3: "排障指南", n4: "计算器", n5: "科研", nCad: "3D CAD",
+            hubH1: "按角色定制的水处理工程工作台",
+            hubSub: "切换你的身份，直达开放科研报告、3D CAD 工艺设计、现场排障或备考题库。",
+            searchPh: "搜索科研报告、工具与 30 个仿真 (VFA, MBR, SVI)...",
+            resTitle: "开放科研 · 技术报告 #01–#05",
+            resSub: "作者：Gemini Neon (Extra High) · 可复现的物理信息模型研究与开放基准数据。",
+            resAll: "查看全部 5 篇报告 →",
+            gal6: "配套交互仿真（精选 6 项）", gal30: "全部 30 个水处理交互仿真",
+            galRole: (name, n) => `为「${name}」精选的仿真 (${n})`,
+            roleNoteAll6: "已显示 6 / 30 项", roleNoteAll30: "已显示全部 30 项",
+            roleNoteFocus: (n) => `按角色匹配 ${n} 项`,
+            expOpen: "展开全部 30 个仿真实验室 (+24 个) ↓", expClose: "收起仅看 6 个精选 ↑",
+            expRoleOpen: "展开全部 30 个仿真实验室 ↓", expRoleClose: "收起回到角色精选 ↑",
+            pgTitle: "3D 场景与水力学快速体验",
+            pgSub: "直接在首页体验 3D 污水站剖切、PAC 混凝、污泥脱水体积变化与折点加氯。",
+            core: "3 款核心实战工具",
+            d1t: "学习包 200 题与 60 张 SRS 闪卡", d1d: "分级题库配解析，支持离线间隔重复记忆。",
+            d2t: "60 秒污水厂体检与计算器", d2d: "定位工艺瓶颈、30 篇排障指南与 31 款计算器。",
+            d3t: "工艺方案设计与 CAD / 概算", d3d: "对比 MBBR/MBR/SBR/CAS，导出 BOD PDF 与 .DXF。",
+            gh: "guides/zh/index.html", th: "tools/zh/index.html", sh: "study_pack.html?lang=zh", ah: "tools/wwtp-health-audit-retrofit.html?lang=zh", rh: "research.html?note=05&lang=zh"
+          },
+          ar: {
+            n1: "المحاكاة", n2: "حزمة الدراسة", n3: "الأدلة", n4: "الحاسبات", n5: "الأبحاث", nCad: "3D CAD",
+            hubH1: "مساحة هندسة المياه حسب دورك",
+            hubSub: "اختر دورك للوصول المباشر إلى الأبحاث المفتوحة، تصميم 3D CAD، تشخيص الميدان أو الاختبارات.",
+            searchPh: "ابحث في الأبحاث والأدوات و30 مختبراً (VFA, MBR, SVI)...",
+            resTitle: "البحث المفتوح · التقارير التقنية #01–#05",
+            resSub: "المؤلف: Gemini Neon (Extra High) · دراسات فيزيائية قابلة لإعادة الإنتاج ببيانات مفتوحة.",
+            resAll: "تصفح جميع التقارير الـ 5 ←",
+            gal6: "مختبرات محاكاة مساندة (6 مميزة)", gal30: "جميع المختبرات التفاعلية (30)",
+            galRole: (name, n) => `مختبرات مختارة لـ ${name} (${n})`,
+            roleNoteAll6: "6 من 30 مختبراً", roleNoteAll30: "جميع الـ 30 مختبراً",
+            roleNoteFocus: (n) => `${n} مختبرات مطابقة للدور`,
+            expOpen: "استعرض جميع المختبرات الـ 30 (+24 إضافياً) ↓", expClose: "إظهار 6 مختبرات مميزة فقط ↑",
+            expRoleOpen: "استعرض جميع المختبرات الـ 30 ↓", expRoleClose: "العودة لمختبرات الدور ↑",
+            pgTitle: "معاينة تفاعلية ثلاثية الأبعاد وفيزيائية",
+            pgSub: "جرّب المجسم ثلاثي الأبعاد، التخثير بـ PAC، تقليص الحمأة ونقطة انكسار الكلور هنا.",
+            core: "3 أدوات هندسية أساسية",
+            d1t: "حزمة الدراسة و60 بطاقة SRS", d1d: "200 سؤال متدرج مع بطاقات تكرار متباعد دون إنترنت.",
+            d2t: "فحص المحطة 60 ثانية والأدوات", d2d: "تقييم الاختناقات مع 30 دليل تشغيل و31 حاسبة هندسية.",
+            d3t: "مصمم المحطات وCAD وBOQ", d3d: "مقارنة MBBR/MBR/SBR/CAS وتصدير PDF و.DXF.",
+            gh: "guides/ar/index.html", th: "tools/ar/index.html", sh: "study_pack.html?lang=ar", ah: "tools/wwtp-health-audit-retrofit.html?lang=ar", rh: "research.html?note=05&lang=ar"
+          }
         };
         const N = NAV_L[lang] || NAV_L.en;
         setTxt("nav-labs-link", N.n1);
+        setTxt("nav-cad-link", N.nCad);
         setTxt("nav-study-link", N.n2);
         setTxt("nav-guides-link", N.n3);
         setTxt("nav-tools-link", N.n4);
@@ -2554,8 +4037,40 @@
         setHref("nav-guides-link", N.gh);
         setHref("nav-tools-link", N.th);
         setHref("nav-research-link", N.rh);
-        setTxt("gallery-title", allExpanded ? N.gal30 : N.gal6);
-        setTxt("toggle-all-labs-btn", allExpanded ? N.expClose : N.expOpen);
+
+        setTxt("hub-h1", N.hubH1);
+        setTxt("hub-sub", N.hubSub);
+        if (searchInput && !isNativeShell()) searchInput.placeholder = N.searchPh;
+        setTxt("res-sec-title", N.resTitle);
+        setTxt("res-sec-sub", N.resSub);
+        setTxt("res-all-link", N.resAll);
+        setHref("res-all-link", N.rh);
+        setTxt("playground-title", N.pgTitle);
+        setTxt("playground-sub", N.pgSub);
+
+        const roleFocused = !isNativeShell() && activeRole !== "all" && !roleShowAll;
+        if (roleFocused) {
+          const rDef = WEB_ROLES[activeRole];
+          const rLoc = rDef[lang] || rDef.en;
+          const cnt = (rDef.labs || []).length;
+          setTxt("gallery-title", N.galRole(rLoc.cardTitle || rLoc.pill, cnt));
+          if (labsRoleNoteEl) labsRoleNoteEl.textContent = N.roleNoteFocus(cnt);
+          setTxt("toggle-all-labs-btn", N.expRoleOpen);
+        } else if (!isNativeShell() && activeRole !== "all" && roleShowAll) {
+          setTxt("gallery-title", N.gal30);
+          if (labsRoleNoteEl) labsRoleNoteEl.textContent = N.roleNoteAll30;
+          setTxt("toggle-all-labs-btn", N.expRoleClose);
+        } else {
+          setTxt("gallery-title", allExpanded ? N.gal30 : N.gal6);
+          if (labsRoleNoteEl) labsRoleNoteEl.textContent = allExpanded ? N.roleNoteAll30 : N.roleNoteAll6;
+          setTxt("toggle-all-labs-btn", allExpanded ? N.expClose : N.expOpen);
+        }
+
+        if (!isNativeShell()) {
+          renderWebRoleWorkspace(lang);
+          renderWebResearch(lang, searchInput ? searchInput.value : "");
+        }
+
         setTxt("core-tools-title", N.core);
         setTxt("c-d1-t", N.d1t); setTxt("c-d1-d", N.d1d); setHref("c-door-1", N.sh);
         setTxt("c-d2-t", N.d2t); setTxt("c-d2-d", N.d2d); setHref("c-door-2", N.ah);
@@ -2570,7 +4085,7 @@
         const APP_SC = {
           en: {
             pill: "Android Offline App · v2.4.3",
-            title: "Learn and size plants anywhere — even offline.",
+            title: "Learn and size plants anywhere, even offline.",
             desc: "All 30 interactive 60fps labs, 200-question Study Pack, 3D CAD viewer & on-device Offline AI in one Android app.",
             dl: "Download Android APK · v2.4.3",
             play: "▶ Google Play · Jan 13",
@@ -2580,7 +4095,7 @@
           },
           vi: {
             pill: "Ứng dụng Android Offline · v2.4.3",
-            title: "Học và tính trạm mọi lúc — ngay cả khi mất mạng.",
+            title: "Học và tính trạm mọi lúc, ngay cả khi mất mạng.",
             desc: "Đủ 30 mô phỏng 60fps, 200 câu Study Pack, bản vẽ 3D CAD và AI chuyên ngành chạy trực tiếp trên điện thoại Android.",
             dl: "Tải APK Android · v2.4.3 (61 MB)",
             play: "▶ Sắp lên Google Play · 13/01",
@@ -2590,7 +4105,7 @@
           },
           es: {
             pill: "App Offline Android · v2.4.3",
-            title: "Aprende y dimensiona plantas en cualquier lugar — sin conexión.",
+            title: "Aprende y dimensiona plantas en cualquier lugar, sin conexión.",
             desc: "Los 30 laboratorios a 60fps, Study Pack de 200 preguntas, visor 3D CAD e IA offline en una sola app Android.",
             dl: "Descargar APK Android · v2.4.3",
             play: "▶ Google Play · 13 Ene",
@@ -2610,7 +4125,7 @@
           },
           zh: {
             pill: "Android 离线应用 · v2.4.3",
-            title: "随时随地学习与工艺计算——断网也能全功能运行。",
+            title: "随时随地学习与工艺计算，断网也能全功能运行。",
             desc: "集成全部 30 个 60fps 仿真实验、200 题学习包、3D CAD 视图与端侧离线 AI，现场无网也能随时使用。",
             dl: "下载 Android APK · v2.4.3",
             play: "▶ Google Play · 1月13日上线",
@@ -2620,7 +4135,7 @@
           },
           ar: {
             pill: "تطبيق Android دون إنترنت · v2.4.3",
-            title: "تعلّم وصمّم المحطات في أي مكان — حتى بدون إنترنت.",
+            title: "تعلّم وصمّم المحطات في أي مكان، حتى بدون إنترنت.",
             desc: "جميع المختبرات الـ 30 بسرعة 60fps، حزمة 200 سؤال، عارض 3D CAD وذكاء اصطناعي يعمل محلياً داخل تطبيق Android واحد.",
             dl: "تحميل Android APK · v2.4.3",
             play: "▶ Google Play · 13 يناير",
@@ -2691,6 +4206,7 @@
       syncEngineeringHubLang(getCurLang());
       window.addEventListener("watertech:langchange", (ev) => {
         syncEngineeringHubLang((ev.detail && ev.detail.lang) || getCurLang());
+        applyFilters();
       });
 
       hubBackBtn.addEventListener("click", () => closeLabOverlay(true));

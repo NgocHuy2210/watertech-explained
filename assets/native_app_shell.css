@@ -173,17 +173,24 @@ body.wt-native-app:not(.wt-in-iframe).lab-open main.wrap {
   pointer-events: none !important;
 }
 
-/* Hide web landing-page marketing hero, web-only top nav, Direction C expand chrome, web-only SEO/tools band (404 offline!), VIP promo banners & web footer.
-   (Replaced by sleek Role-Focused Workspace + 5 dedicated value-pillar Bottom Nav tabs!) */
+/* Hide web landing-page marketing hero, web-only top nav, web role hub (replaced by native #wt-role-workspace),
+   Direction C expand chrome, web-only SEO/tools band (404 offline!), VIP promo banners & web footer. */
 body.wt-native-app:not(.wt-in-iframe) header.topbar .top-nav,
 body.wt-native-app:not(.wt-in-iframe) section.hero,
 body.wt-native-app:not(.wt-in-iframe) .hero-top,
+body.wt-native-app:not(.wt-in-iframe) .wt-hub-copy,
+body.wt-native-app:not(.wt-in-iframe) .wt-role-scroll,
+body.wt-native-app:not(.wt-in-iframe) #wt-role-overview,
+body.wt-native-app:not(.wt-in-iframe) #wt-role-panel,
+body.wt-native-app:not(.wt-in-iframe) #wt-research-showcase,
+body.wt-native-app:not(.wt-in-iframe) #wt-playground-section,
 body.wt-native-app:not(.wt-in-iframe) #hero-ai-dock,
 body.wt-native-app:not(.wt-in-iframe) #wb-spotlight,
 body.wt-native-app:not(.wt-in-iframe) #wt-vip-strip,
 body.wt-native-app:not(.wt-in-iframe) .wt-workbench-band,
 body.wt-native-app:not(.wt-in-iframe) #wt-app-showcase,
 body.wt-native-app:not(.wt-in-iframe) #expand-labs-wrap,
+body.wt-native-app:not(.wt-in-iframe) .gallery-head,
 body.wt-native-app:not(.wt-in-iframe) .gallery-title,
 body.wt-native-app:not(.wt-in-iframe) .paths-label,
 body.wt-native-app:not(.wt-in-iframe) main.wrap > footer {
@@ -191,18 +198,23 @@ body.wt-native-app:not(.wt-in-iframe) main.wrap > footer {
 }
 
 /* Native App Gallery Search Header: compact, full-width, zero web divider bloat */
-body.wt-native-app:not(.wt-in-iframe) .gallery-head {
-  padding-top: 2px !important;
-  border-top: none !important;
+body.wt-native-app:not(.wt-in-iframe) .wt-web-hub {
   margin-bottom: 10px !important;
+}
+
+body.wt-native-app:not(.wt-in-iframe) .wt-hub-head {
+  padding-top: 2px !important;
+  margin-bottom: 0 !important;
   gap: 8px !important;
 }
 
+body.wt-native-app:not(.wt-in-iframe) .wt-hub-head .search-wrap,
 body.wt-native-app:not(.wt-in-iframe) .gallery-head .search-wrap {
   width: 100% !important;
   max-width: none !important;
 }
 
+body.wt-native-app:not(.wt-in-iframe) .wt-hub-head .search-kbd,
 body.wt-native-app:not(.wt-in-iframe) .gallery-head .search-kbd {
   display: none !important;
 }

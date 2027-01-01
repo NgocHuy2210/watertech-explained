@@ -319,7 +319,7 @@
       vi: {
         pill: "🔬 Học viên Cao học / NCS",
         title: "Không gian Nghiên cứu & Công nghệ Nâng cao",
-        sub: "Báo cáo Nghiên cứu Mở (#01–#05: Biogas/UASB PI-AD, Nghẹt màng MBR PI-MBR, Kim loại nặng GeoChem-Tobit, Sốc độc N₂O & PINN-ASM1), UF-RO-AOP & Deep RAG."
+        sub: "Báo cáo Nghiên cứu Mở (#01–#05: Biogas/UASB PI-AD, Tắc nghẽn màng MBR PI-MBR, Kim loại nặng GeoChem-Tobit, Sốc độc N₂O & PINN-ASM1), UF-RO-AOP & Deep RAG."
       },
       en: {
         pill: "🔬 MSc / PhD",
