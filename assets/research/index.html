@@ -266,9 +266,9 @@
       background: transparent;
       color: var(--muted);
       font-family: var(--font-sans);
-      font-size: 0.84rem;
+      font-size: 0.8125rem;
       font-weight: 600;
-      padding: 8px 11px 10px;
+      padding: 8px 8px 10px;
       cursor: pointer;
       white-space: nowrap;
       transition: color 150ms ease;
@@ -388,8 +388,36 @@
     .lang-fallback-note {
       font-family: var(--font-sans);
       font-size: var(--text-sm);
-      color: var(--dim);
-      margin: 10px 0 0;
+      color: var(--muted);
+      background: var(--surface-2);
+      border-inline-start: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 9px 13px;
+      margin: 12px 0 0;
+      line-height: 1.5;
+    }
+    html[lang="ja"] [data-i18n-loc="1"],
+    html[lang="ja"] .lang-fallback-note {
+      font-family: "Noto Sans JP", var(--font-sans);
+    }
+    html[lang="zh"] [data-i18n-loc="1"],
+    html[lang="zh"] .lang-fallback-note {
+      font-family: "Noto Sans SC", var(--font-sans);
+    }
+    html[lang="ar"] [data-i18n-loc="1"],
+    html[lang="ar"] .lang-fallback-note {
+      font-family: "Noto Sans Arabic", var(--font-sans);
+      direction: rtl;
+      text-align: right;
+    }
+    html[lang="ar"] [data-i18n-loc="1"] code {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    html[lang="ar"] .paper-masthead [data-i18n-loc="1"],
+    html[lang="ar"] .toc-rail [data-i18n-loc="1"],
+    html[lang="ar"] .series-nav [data-i18n-loc="1"] {
+      direction: rtl;
     }
 
     /* Prose & Sections (Authentic Peer-Reviewed Journal Serif) */
@@ -3537,6 +3565,46 @@
         return "en";
       }
 
+      const SUMMARY_I18N_BASE = "i18n/";
+      const SUMMARY_PACKS = {};
+      const SUMMARY_PROMISES = {};
+      const EXTRA_LANGS = new Set(["es", "ja", "zh", "ar"]);
+      const LOADED_EXTRA_FONTS = new Set();
+
+      function ensureExtraFont(lang) {
+        if (LOADED_EXTRA_FONTS.has(lang)) return;
+        const map = {
+          ja: "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap",
+          zh: "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap",
+          ar: "https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;700&display=swap"
+        };
+        if (!map[lang]) return;
+        LOADED_EXTRA_FONTS.add(lang);
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = map[lang];
+        document.head.appendChild(link);
+      }
+
+      function ensureSummaryPack(lang) {
+        if (!EXTRA_LANGS.has(lang) || SUMMARY_PACKS[lang]) return Promise.resolve(SUMMARY_PACKS[lang] || null);
+        if (SUMMARY_PROMISES[lang]) return SUMMARY_PROMISES[lang];
+        SUMMARY_PROMISES[lang] = fetch(`${SUMMARY_I18N_BASE}${lang}.json?v=1`)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            if (data && typeof data === "object") SUMMARY_PACKS[lang] = data;
+            return SUMMARY_PACKS[lang] || null;
+          })
+          .catch(() => null);
+        return SUMMARY_PROMISES[lang];
+      }
+
+      function getActiveDict() {
+        if (curSiteLang === "vi") return I18N.vi;
+        const pack = SUMMARY_PACKS[curSiteLang];
+        return pack ? Object.assign({}, I18N.en, pack) : I18N.en;
+      }
+
       function applyLanguage(siteLang) {
         curSiteLang = siteLang;
         curPaperLang = siteLang === "vi" ? "vi" : "en";
@@ -3546,10 +3614,26 @@
           localStorage.setItem("watertech_lang", curSiteLang);
         } catch (_) {}
 
-        const dict = I18N[curPaperLang];
+        if (EXTRA_LANGS.has(curSiteLang)) {
+          ensureExtraFont(curSiteLang);
+          if (!SUMMARY_PACKS[curSiteLang]) {
+            ensureSummaryPack(curSiteLang).then((loaded) => {
+              if (loaded && curSiteLang === siteLang) applyLanguage(siteLang);
+            });
+          }
+        }
+
+        const pack = SUMMARY_PACKS[curSiteLang] || null;
+        const dict = getActiveDict();
         document.querySelectorAll("[data-i18n]").forEach((el) => {
           const k = el.getAttribute("data-i18n");
           if (dict[k] !== undefined) el.innerHTML = dict[k];
+          const isLocalized = curSiteLang === "vi" || (pack !== null && Object.prototype.hasOwnProperty.call(pack, k));
+          if (EXTRA_LANGS.has(curSiteLang) && isLocalized) {
+            el.setAttribute("data-i18n-loc", "1");
+          } else {
+            el.removeAttribute("data-i18n-loc");
+          }
         });
 
         ["lang-fallback-note", "n2-lang-fallback-note", "n3-lang-fallback-note", "n4-lang-fallback-note", "n5-lang-fallback-note"].forEach((id) => {
@@ -3565,10 +3649,10 @@
 
         const btnEn = document.getElementById("art-lang-en");
         const btnVi = document.getElementById("art-lang-vi");
-        if (btnEn) btnEn.setAttribute("aria-pressed", String(curPaperLang === "en"));
-        if (btnVi) btnVi.setAttribute("aria-pressed", String(curPaperLang === "vi"));
+        if (btnEn) btnEn.setAttribute("aria-pressed", String(curSiteLang === "en"));
+        if (btnVi) btnVi.setAttribute("aria-pressed", String(curSiteLang === "vi"));
         document.querySelectorAll(".art-lang-btn[data-art-lang]").forEach((b) => {
-          b.setAttribute("aria-pressed", String(b.getAttribute("data-art-lang") === curPaperLang));
+          b.setAttribute("aria-pressed", String(b.getAttribute("data-art-lang") === curSiteLang));
         });
 
         document.querySelectorAll(".lang-btn[data-set-lang]").forEach((b) => {
@@ -3648,7 +3732,7 @@
         const tbl = document.getElementById("n53-table");
         if (!tbl || !dict || !rows) return;
         const sLblKey = curN53Scen === "Brewery_Batch_Overloads" ? "n53ScenBrew" : (curN53Scen === "High_Protein_Slaughterhouse" ? "n53ScenSlaugh" : "n53ScenStarch");
-        document.getElementById("cap-n53").textContent = dict.capPrefix + I18N[curPaperLang][sLblKey];
+        document.getElementById("cap-n53").textContent = dict.capPrefix + getActiveDict()[sLblKey];
         tbl.querySelector("thead").innerHTML = "<tr>" + dict.cols.map((c) => `<th>${c}</th>`).join("") + "</tr>";
         const keys = ["row", "net", "ch4", "alk", "byp", "cr", "lph"];
         tbl.querySelector("tbody").innerHTML = rows.map((r) => {
@@ -3667,7 +3751,7 @@
 
       function renderN5ParetoExplorer() {
         const sc = DATA_N5.exp53.pareto[curN5ParetoScen];
-        const L = I18N[curPaperLang].n5ParetoLabels;
+        const L = getActiveDict().n5ParetoLabels;
         const slider = document.getElementById("n5-pareto-slider");
         const svg = document.getElementById("n5-pareto-svg");
         if (!sc || !slider || !svg) return;
@@ -3800,7 +3884,7 @@
         const tbl = document.getElementById("n43-table");
         if (!tbl || !dict || !rows) return;
         const sLblKey = curN43Scen === "Normal_Municipal" ? "n43ScenMun" : (curN43Scen === "Tropical_Coastal_Resort" ? "n43ScenRes" : "n43ScenInd");
-        document.getElementById("cap-n43").textContent = dict.capPrefix + I18N[curPaperLang][sLblKey];
+        document.getElementById("cap-n43").textContent = dict.capPrefix + getActiveDict()[sLblKey];
         tbl.querySelector("thead").innerHTML = "<tr>" + dict.cols.map((c) => `<th>${c}</th>`).join("") + "</tr>";
         const keys = ["row", "tot", "brk", "sec", "cln", "cl2", "life"];
         tbl.querySelector("tbody").innerHTML = rows.map((r) => {
@@ -3819,7 +3903,7 @@
 
       function renderN4ParetoExplorer() {
         const sc = DATA_N4.exp43.pareto[curN4ParetoScen];
-        const L = I18N[curPaperLang].n4ParetoLabels;
+        const L = getActiveDict().n4ParetoLabels;
         const slider = document.getElementById("n4-pareto-slider");
         const svg = document.getElementById("n4-pareto-svg");
         if (!sc || !slider || !svg) return;
@@ -3966,7 +4050,7 @@
 
       function renderN3ConformalExplorer() {
         const m = DATA_N3.exp33.conformal[curN3ConfMetal];
-        const L = I18N[curPaperLang].n3ConfLabels;
+        const L = getActiveDict().n3ConfLabels;
         const slider = document.getElementById("n3-conf-slider");
         const svg = document.getElementById("n3-conf-svg");
         if (!m || !slider || !svg) return;
@@ -4087,7 +4171,7 @@
       function renderN2CarbonPareto() {
         const reg = DATA_N2.exp24[curN2Regime];
         const gMeta = DATA_N2.exp24.grids[curN2Grid];
-        const L = I18N[curPaperLang].n2CarbonLabels;
+        const L = getActiveDict().n2CarbonLabels;
         const slider = document.getElementById("n2-carbon-slider");
         if (!reg || !slider) return;
         const pt = reg.sweep[curN2SliderIdx] || reg.sweep[5];
@@ -4205,7 +4289,7 @@
 
       function renderPareto() {
         const w = DATA.exp2[curWeather];
-        const L = I18N[curPaperLang].paretoLabels;
+        const L = getActiveDict().paretoLabels;
         const slider = document.getElementById("pareto-slider");
         slider.max = String(w.sweep.length - 1);
         if (curSliderIdx >= w.sweep.length) curSliderIdx = w.sweep.length - 1;
