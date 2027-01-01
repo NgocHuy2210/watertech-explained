@@ -1,0 +1,1023 @@
+{
+  "meta": {
+    "elapsed_s": 14.6
+  },
+  "part_a_cross_basin_transfer": {
+    "WithinBasin_Blackfoot_Fe_tot": {
+      "n_source": 556,
+      "n_target_pool": 101,
+      "n_target_test": 101,
+      "zero_shot": {
+        "rmse_log10": 0.1687,
+        "r2_log": 0.9052,
+        "factor2_pct": 98.0
+      },
+      "few_shot": {
+        "5": {
+          "Scratch_Local": {
+            "rmse_mean": 0.2035,
+            "fac2_mean": 89.3
+          },
+          "Intercept_Shift": {
+            "rmse_mean": 0.1264,
+            "fac2_mean": 95.7
+          },
+          "GeoChem_MAP_Transfer": {
+            "rmse_mean": 0.189,
+            "fac2_mean": 92.2
+          }
+        },
+        "10": {
+          "Scratch_Local": {
+            "rmse_mean": 0.1226,
+            "fac2_mean": 97.9
+          },
+          "Intercept_Shift": {
+            "rmse_mean": 0.1116,
+            "fac2_mean": 97.2
+          },
+          "GeoChem_MAP_Transfer": {
+            "rmse_mean": 0.1096,
+            "fac2_mean": 97.2
+          }
+        },
+        "20": {
+          "Scratch_Local": {
+            "rmse_mean": 0.1139,
+            "fac2_mean": 97.4
+          },
+          "Intercept_Shift": {
+            "rmse_mean": 0.1126,
+            "fac2_mean": 98.2
+          },
+          "GeoChem_MAP_Transfer": {
+            "rmse_mean": 0.1106,
+            "fac2_mean": 97.0
+          }
+        },
+        "40": {
+          "Scratch_Local": {
+            "rmse_mean": 0.1013,
+            "fac2_mean": 98.2
+          },
+          "Intercept_Shift": {
+            "rmse_mean": 0.109,
+            "fac2_mean": 97.7
+          },
+          "GeoChem_MAP_Transfer": {
+            "rmse_mean": 0.1022,
+            "fac2_mean": 96.8
+          }
+        }
+      },
+      "label": "Lower Clark Fork -> Unseen Blackfoot Tributary (Fe_tot)"
+    },
+    "WithinBasin_Blackfoot_Cu_tot": {
+      "n_source": 562,
+      "n_target_pool": 100,
+      "n_target_test": 101,
+      "zero_shot": {
+        "rmse_log10": 0.8056,
+        "r2_log": -5.2525,
+        "factor2_pct": 2.7
+      },
+      "few_shot": {
+        "5": {
+          "Scratch_Local": {
+            "rmse_mean": 0.2274,
+            "fac2_mean": 78.1
+          },
+          "Intercept_Shift": {
+            "rmse_mean": 0.3015,
+            "fac2_mean": 66.5
+          },
+          "GeoChem_MAP_Transfer": {
+            "rmse_mean": 0.2591,
+            "fac2_mean": 75.7
+          }
+        },
+        "10": {
+          "Scratch_Local": {
+            "rmse_mean": 0.1822,
+            "fac2_mean": 89.1
+          },
+          "Intercept_Shift": {
+            "rmse_mean": 0.2315,
+            "fac2_mean": 79.3
+          },
+          "GeoChem_MAP_Transfer": {
+            "rmse_mean": 0.2032,
+            "fac2_mean": 86.9
+          }
+        },
+        "20": {
+          "Scratch_Local": {
+            "rmse_mean": 0.1815,
+            "fac2_mean": 89.7
+          },
+          "Intercept_Shift": {
+            "rmse_mean": 0.2167,
+            "fac2_mean": 83.2
+          },
+          "GeoChem_MAP_Transfer": {
+            "rmse_mean": 0.1952,
+            "fac2_mean": 90.9
+          }
+        },
+        "40": {
+          "Scratch_Local": {
+            "rmse_mean": 0.1684,
+            "fac2_mean": 92.3
+          },
+          "Intercept_Shift": {
+            "rmse_mean": 0.2079,
+            "fac2_mean": 87.2
+          },
+          "GeoChem_MAP_Transfer": {
+            "rmse_mean": 0.1843,
+            "fac2_mean": 92.9
+          }
+        }
+      },
+      "label": "Lower Clark Fork -> Unseen Blackfoot Tributary (Cu_tot)"
+    },
+    "CrossBasin_MT_to_NJ_Fe_tot": {
+      "n_source": 961,
+      "n_target_pool": 47,
+      "n_target_test": 48,
+      "zero_shot": {
+        "rmse_log10": 0.3367,
+        "r2_log": 0.4761,
+        "factor2_pct": 68.8
+      },
+      "few_shot": {
+        "5": {
+          "Scratch_Local": {
+            "rmse_mean": 0.3275,
+            "fac2_mean": 76.7
+          },
+          "Intercept_Shift": {
+            "rmse_mean": 0.2708,
+            "fac2_mean": 77.9
+          },
+          "GeoChem_MAP_Transfer": {
+            "rmse_mean": 0.2606,
+            "fac2_mean": 82.5
+          }
+        },
+        "10": {
+          "Scratch_Local": {
+            "rmse_mean": 0.2709,
+            "fac2_mean": 89.2
+          },
+          "Intercept_Shift": {
+            "rmse_mean": 0.2458,
+            "fac2_mean": 87.9
+          },
+          "GeoChem_MAP_Transfer": {
+            "rmse_mean": 0.2314,
+            "fac2_mean": 90.4
+          }
+        },
+        "20": {
+          "Scratch_Local": {
+            "rmse_mean": 0.2434,
+            "fac2_mean": 92.1
+          },
+          "Intercept_Shift": {
+            "rmse_mean": 0.2406,
+            "fac2_mean": 87.9
+          },
+          "GeoChem_MAP_Transfer": {
+            "rmse_mean": 0.2329,
+            "fac2_mean": 92.3
+          }
+        },
+        "40": {
+          "Scratch_Local": {
+            "rmse_mean": 0.2346,
+            "fac2_mean": 92.1
+          },
+          "Intercept_Shift": {
+            "rmse_mean": 0.2378,
+            "fac2_mean": 87.5
+          },
+          "GeoChem_MAP_Transfer": {
+            "rmse_mean": 0.2351,
+            "fac2_mean": 95.2
+          }
+        }
+      },
+      "label": "Mining Clark Fork MT -> Urban Delaware NJ (Fe_tot)"
+    },
+    "CrossBasin_MT_to_NJ_Pb_tot": {
+      "n_source": 967,
+      "n_target_pool": 47,
+      "n_target_test": 48,
+      "zero_shot": {
+        "rmse_log10": 0.3028,
+        "r2_log": 0.6102,
+        "factor2_pct": 79.2
+      },
+      "few_shot": {
+        "5": {
+          "Scratch_Local": {
+            "rmse_mean": 0.3089,
+            "fac2_mean": 67.3
+          },
+          "Intercept_Shift": {
+            "rmse_mean": 0.3992,
+            "fac2_mean": 55.2
+          },
+          "GeoChem_MAP_Transfer": {
+            "rmse_mean": 0.3691,
+            "fac2_mean": 64.0
+          }
+        },
+        "10": {
+          "Scratch_Local": {
+            "rmse_mean": 0.2734,
+            "fac2_mean": 74.2
+          },
+          "Intercept_Shift": {
+            "rmse_mean": 0.3428,
+            "fac2_mean": 67.9
+          },
+          "GeoChem_MAP_Transfer": {
+            "rmse_mean": 0.326,
+            "fac2_mean": 72.3
+          }
+        },
+        "20": {
+          "Scratch_Local": {
+            "rmse_mean": 0.2502,
+            "fac2_mean": 76.0
+          },
+          "Intercept_Shift": {
+            "rmse_mean": 0.3237,
+            "fac2_mean": 72.1
+          },
+          "GeoChem_MAP_Transfer": {
+            "rmse_mean": 0.3186,
+            "fac2_mean": 73.5
+          }
+        },
+        "40": {
+          "Scratch_Local": {
+            "rmse_mean": 0.2096,
+            "fac2_mean": 85.4
+          },
+          "Intercept_Shift": {
+            "rmse_mean": 0.3261,
+            "fac2_mean": 71.0
+          },
+          "GeoChem_MAP_Transfer": {
+            "rmse_mean": 0.2972,
+            "fac2_mean": 75.2
+          }
+        }
+      },
+      "label": "Mining Clark Fork MT -> Urban Delaware NJ (Pb_tot)"
+    },
+    "CrossBasin_MT_to_NJ_Mn_tot": {
+      "n_source": 951,
+      "n_target_pool": 47,
+      "n_target_test": 48,
+      "zero_shot": {
+        "rmse_log10": 0.38,
+        "r2_log": -0.0358,
+        "factor2_pct": 41.7
+      },
+      "few_shot": {
+        "5": {
+          "Scratch_Local": {
+            "rmse_mean": 0.2385,
+            "fac2_mean": 85.4
+          },
+          "Intercept_Shift": {
+            "rmse_mean": 0.2719,
+            "fac2_mean": 68.7
+          },
+          "GeoChem_MAP_Transfer": {
+            "rmse_mean": 0.2265,
+            "fac2_mean": 82.7
+          }
+        },
+        "10": {
+          "Scratch_Local": {
+            "rmse_mean": 0.2173,
+            "fac2_mean": 90.0
+          },
+          "Intercept_Shift": {
+            "rmse_mean": 0.2115,
+            "fac2_mean": 86.3
+          },
+          "GeoChem_MAP_Transfer": {
+            "rmse_mean": 0.1922,
+            "fac2_mean": 92.8
+          }
+        },
+        "20": {
+          "Scratch_Local": {
+            "rmse_mean": 0.1899,
+            "fac2_mean": 90.9
+          },
+          "Intercept_Shift": {
+            "rmse_mean": 0.2138,
+            "fac2_mean": 85.6
+          },
+          "GeoChem_MAP_Transfer": {
+            "rmse_mean": 0.1803,
+            "fac2_mean": 94.2
+          }
+        },
+        "40": {
+          "Scratch_Local": {
+            "rmse_mean": 0.1628,
+            "fac2_mean": 92.7
+          },
+          "Intercept_Shift": {
+            "rmse_mean": 0.2149,
+            "fac2_mean": 86.0
+          },
+          "GeoChem_MAP_Transfer": {
+            "rmse_mean": 0.1655,
+            "fac2_mean": 93.8
+          }
+        }
+      },
+      "label": "Mining Clark Fork MT -> Urban Delaware NJ (Mn_tot)"
+    },
+    "CrossClimate_Temp_to_LA_Fe_diss": {
+      "n_source": 1994,
+      "n_target_pool": 349,
+      "n_target_test": 350,
+      "zero_shot": {
+        "rmse_log10": 0.5356,
+        "r2_log": -0.4596,
+        "factor2_pct": 33.1
+      },
+      "few_shot": {
+        "5": {
+          "Scratch_Local": {
+            "rmse_mean": 0.6867,
+            "fac2_mean": 25.9
+          },
+          "Intercept_Shift": {
+            "rmse_mean": 0.6262,
+            "fac2_mean": 27.2
+          },
+          "GeoChem_MAP_Transfer": {
+            "rmse_mean": 0.6886,
+            "fac2_mean": 23.1
+          }
+        },
+        "10": {
+          "Scratch_Local": {
+            "rmse_mean": 0.668,
+            "fac2_mean": 23.5
+          },
+          "Intercept_Shift": {
+            "rmse_mean": 0.6239,
+            "fac2_mean": 27.5
+          },
+          "GeoChem_MAP_Transfer": {
+            "rmse_mean": 0.6964,
+            "fac2_mean": 21.0
+          }
+        },
+        "20": {
+          "Scratch_Local": {
+            "rmse_mean": 0.5938,
+            "fac2_mean": 26.2
+          },
+          "Intercept_Shift": {
+            "rmse_mean": 0.6475,
+            "fac2_mean": 24.0
+          },
+          "GeoChem_MAP_Transfer": {
+            "rmse_mean": 0.6431,
+            "fac2_mean": 19.3
+          }
+        },
+        "40": {
+          "Scratch_Local": {
+            "rmse_mean": 0.5918,
+            "fac2_mean": 27.9
+          },
+          "Intercept_Shift": {
+            "rmse_mean": 0.628,
+            "fac2_mean": 24.7
+          },
+          "GeoChem_MAP_Transfer": {
+            "rmse_mean": 0.6271,
+            "fac2_mean": 20.8
+          }
+        }
+      },
+      "label": "Temperate Basins -> Subtropical Delta LA (Fe_diss)"
+    }
+  },
+  "part_b_conformal_screening": {
+    "Fe_tot": {
+      "limit_ug_l": 1000.0,
+      "regulatory_basis": "QCVN 08:2023 Column B/C Fe = 1,000 ug/L (1.0 mg/L)",
+      "n_train": 621,
+      "n_cal": 150,
+      "n_test": 190,
+      "n_true_exceedances": 38,
+      "naive_point_trigger": {
+        "exceedance_recall_pct": 71.1,
+        "fn_missed": 11,
+        "lab_cost_saved_pct": 84.7
+      },
+      "conformal_frontier": [
+        {
+          "alpha": 0.02,
+          "target_coverage_pct": 98.0,
+          "empirical_coverage_pct": 98.4,
+          "q_upper_log10": 0.5979,
+          "q_upper_factor": 3.96,
+          "n_test": 190,
+          "n_true_exceedances": 38,
+          "tp": 38,
+          "fn_missed": 0,
+          "fp_extra_labs": 64,
+          "exceedance_recall_pct": 100.0,
+          "lab_cost_saved_pct": 46.3,
+          "precision_pct": 37.3
+        },
+        {
+          "alpha": 0.05,
+          "target_coverage_pct": 95.0,
+          "empirical_coverage_pct": 92.1,
+          "q_upper_log10": 0.3664,
+          "q_upper_factor": 2.32,
+          "n_test": 190,
+          "n_true_exceedances": 38,
+          "tp": 35,
+          "fn_missed": 3,
+          "fp_extra_labs": 41,
+          "exceedance_recall_pct": 92.1,
+          "lab_cost_saved_pct": 60.0,
+          "precision_pct": 46.1
+        },
+        {
+          "alpha": 0.1,
+          "target_coverage_pct": 90.0,
+          "empirical_coverage_pct": 90.0,
+          "q_upper_log10": 0.2655,
+          "q_upper_factor": 1.84,
+          "n_test": 190,
+          "n_true_exceedances": 38,
+          "tp": 33,
+          "fn_missed": 5,
+          "fp_extra_labs": 29,
+          "exceedance_recall_pct": 86.8,
+          "lab_cost_saved_pct": 67.4,
+          "precision_pct": 53.2
+        },
+        {
+          "alpha": 0.15,
+          "target_coverage_pct": 85.0,
+          "empirical_coverage_pct": 85.8,
+          "q_upper_log10": 0.2003,
+          "q_upper_factor": 1.59,
+          "n_test": 190,
+          "n_true_exceedances": 38,
+          "tp": 33,
+          "fn_missed": 5,
+          "fp_extra_labs": 17,
+          "exceedance_recall_pct": 86.8,
+          "lab_cost_saved_pct": 73.7,
+          "precision_pct": 66.0
+        },
+        {
+          "alpha": 0.2,
+          "target_coverage_pct": 80.0,
+          "empirical_coverage_pct": 79.5,
+          "q_upper_log10": 0.1385,
+          "q_upper_factor": 1.38,
+          "n_test": 190,
+          "n_true_exceedances": 38,
+          "tp": 32,
+          "fn_missed": 6,
+          "fp_extra_labs": 8,
+          "exceedance_recall_pct": 84.2,
+          "lab_cost_saved_pct": 78.9,
+          "precision_pct": 80.0
+        },
+        {
+          "alpha": 0.3,
+          "target_coverage_pct": 70.0,
+          "empirical_coverage_pct": 60.5,
+          "q_upper_log10": 0.0654,
+          "q_upper_factor": 1.16,
+          "n_test": 190,
+          "n_true_exceedances": 38,
+          "tp": 32,
+          "fn_missed": 6,
+          "fp_extra_labs": 3,
+          "exceedance_recall_pct": 84.2,
+          "lab_cost_saved_pct": 81.6,
+          "precision_pct": 91.4
+        },
+        {
+          "alpha": 0.5,
+          "target_coverage_pct": 50.0,
+          "empirical_coverage_pct": 37.9,
+          "q_upper_log10": -0.0135,
+          "q_upper_factor": 0.97,
+          "n_test": 190,
+          "n_true_exceedances": 38,
+          "tp": 27,
+          "fn_missed": 11,
+          "fp_extra_labs": 2,
+          "exceedance_recall_pct": 71.1,
+          "lab_cost_saved_pct": 84.7,
+          "precision_pct": 93.1
+        }
+      ]
+    },
+    "Mn_tot": {
+      "limit_ug_l": 100.0,
+      "regulatory_basis": "QCVN 08:2023 / WHO Mn = 100 ug/L (0.1 mg/L)",
+      "n_train": 610,
+      "n_cal": 150,
+      "n_test": 191,
+      "n_true_exceedances": 42,
+      "naive_point_trigger": {
+        "exceedance_recall_pct": 81.0,
+        "fn_missed": 8,
+        "lab_cost_saved_pct": 75.9
+      },
+      "conformal_frontier": [
+        {
+          "alpha": 0.02,
+          "target_coverage_pct": 98.0,
+          "empirical_coverage_pct": 97.4,
+          "q_upper_log10": 0.4727,
+          "q_upper_factor": 2.97,
+          "n_test": 191,
+          "n_true_exceedances": 42,
+          "tp": 41,
+          "fn_missed": 1,
+          "fp_extra_labs": 72,
+          "exceedance_recall_pct": 97.6,
+          "lab_cost_saved_pct": 40.8,
+          "precision_pct": 36.3
+        },
+        {
+          "alpha": 0.05,
+          "target_coverage_pct": 95.0,
+          "empirical_coverage_pct": 95.8,
+          "q_upper_log10": 0.3146,
+          "q_upper_factor": 2.06,
+          "n_test": 191,
+          "n_true_exceedances": 42,
+          "tp": 40,
+          "fn_missed": 2,
+          "fp_extra_labs": 46,
+          "exceedance_recall_pct": 95.2,
+          "lab_cost_saved_pct": 55.0,
+          "precision_pct": 46.5
+        },
+        {
+          "alpha": 0.1,
+          "target_coverage_pct": 90.0,
+          "empirical_coverage_pct": 93.2,
+          "q_upper_log10": 0.2326,
+          "q_upper_factor": 1.71,
+          "n_test": 191,
+          "n_true_exceedances": 42,
+          "tp": 40,
+          "fn_missed": 2,
+          "fp_extra_labs": 33,
+          "exceedance_recall_pct": 95.2,
+          "lab_cost_saved_pct": 61.8,
+          "precision_pct": 54.8
+        },
+        {
+          "alpha": 0.15,
+          "target_coverage_pct": 85.0,
+          "empirical_coverage_pct": 88.5,
+          "q_upper_log10": 0.1626,
+          "q_upper_factor": 1.45,
+          "n_test": 191,
+          "n_true_exceedances": 42,
+          "tp": 40,
+          "fn_missed": 2,
+          "fp_extra_labs": 25,
+          "exceedance_recall_pct": 95.2,
+          "lab_cost_saved_pct": 66.0,
+          "precision_pct": 61.5
+        },
+        {
+          "alpha": 0.2,
+          "target_coverage_pct": 80.0,
+          "empirical_coverage_pct": 77.5,
+          "q_upper_log10": 0.0918,
+          "q_upper_factor": 1.24,
+          "n_test": 191,
+          "n_true_exceedances": 42,
+          "tp": 40,
+          "fn_missed": 2,
+          "fp_extra_labs": 18,
+          "exceedance_recall_pct": 95.2,
+          "lab_cost_saved_pct": 69.6,
+          "precision_pct": 69.0
+        },
+        {
+          "alpha": 0.3,
+          "target_coverage_pct": 70.0,
+          "empirical_coverage_pct": 62.3,
+          "q_upper_log10": 0.0329,
+          "q_upper_factor": 1.08,
+          "n_test": 191,
+          "n_true_exceedances": 42,
+          "tp": 37,
+          "fn_missed": 5,
+          "fp_extra_labs": 14,
+          "exceedance_recall_pct": 88.1,
+          "lab_cost_saved_pct": 73.3,
+          "precision_pct": 72.5
+        },
+        {
+          "alpha": 0.5,
+          "target_coverage_pct": 50.0,
+          "empirical_coverage_pct": 47.1,
+          "q_upper_log10": -0.0379,
+          "q_upper_factor": 0.92,
+          "n_test": 191,
+          "n_true_exceedances": 42,
+          "tp": 33,
+          "fn_missed": 9,
+          "fp_extra_labs": 9,
+          "exceedance_recall_pct": 78.6,
+          "lab_cost_saved_pct": 78.0,
+          "precision_pct": 78.6
+        }
+      ]
+    },
+    "Cu_tot": {
+      "limit_ug_l": 50.0,
+      "regulatory_basis": "Chronic Freshwater / Industrial Cu = 50 ug/L",
+      "n_train": 627,
+      "n_cal": 148,
+      "n_test": 191,
+      "n_true_exceedances": 30,
+      "naive_point_trigger": {
+        "exceedance_recall_pct": 70.0,
+        "fn_missed": 9,
+        "lab_cost_saved_pct": 83.2
+      },
+      "conformal_frontier": [
+        {
+          "alpha": 0.02,
+          "target_coverage_pct": 98.0,
+          "empirical_coverage_pct": 98.4,
+          "q_upper_log10": 0.847,
+          "q_upper_factor": 7.03,
+          "n_test": 191,
+          "n_true_exceedances": 30,
+          "tp": 29,
+          "fn_missed": 1,
+          "fp_extra_labs": 90,
+          "exceedance_recall_pct": 96.7,
+          "lab_cost_saved_pct": 37.7,
+          "precision_pct": 24.4
+        },
+        {
+          "alpha": 0.05,
+          "target_coverage_pct": 95.0,
+          "empirical_coverage_pct": 95.8,
+          "q_upper_log10": 0.5971,
+          "q_upper_factor": 3.95,
+          "n_test": 191,
+          "n_true_exceedances": 30,
+          "tp": 29,
+          "fn_missed": 1,
+          "fp_extra_labs": 50,
+          "exceedance_recall_pct": 96.7,
+          "lab_cost_saved_pct": 58.6,
+          "precision_pct": 36.7
+        },
+        {
+          "alpha": 0.1,
+          "target_coverage_pct": 90.0,
+          "empirical_coverage_pct": 92.7,
+          "q_upper_log10": 0.4614,
+          "q_upper_factor": 2.89,
+          "n_test": 191,
+          "n_true_exceedances": 30,
+          "tp": 28,
+          "fn_missed": 2,
+          "fp_extra_labs": 41,
+          "exceedance_recall_pct": 93.3,
+          "lab_cost_saved_pct": 63.9,
+          "precision_pct": 40.6
+        },
+        {
+          "alpha": 0.15,
+          "target_coverage_pct": 85.0,
+          "empirical_coverage_pct": 86.4,
+          "q_upper_log10": 0.3123,
+          "q_upper_factor": 2.05,
+          "n_test": 191,
+          "n_true_exceedances": 30,
+          "tp": 27,
+          "fn_missed": 3,
+          "fp_extra_labs": 27,
+          "exceedance_recall_pct": 90.0,
+          "lab_cost_saved_pct": 71.7,
+          "precision_pct": 50.0
+        },
+        {
+          "alpha": 0.2,
+          "target_coverage_pct": 80.0,
+          "empirical_coverage_pct": 81.7,
+          "q_upper_log10": 0.2278,
+          "q_upper_factor": 1.69,
+          "n_test": 191,
+          "n_true_exceedances": 30,
+          "tp": 24,
+          "fn_missed": 6,
+          "fp_extra_labs": 24,
+          "exceedance_recall_pct": 80.0,
+          "lab_cost_saved_pct": 74.9,
+          "precision_pct": 50.0
+        },
+        {
+          "alpha": 0.3,
+          "target_coverage_pct": 70.0,
+          "empirical_coverage_pct": 75.4,
+          "q_upper_log10": 0.1327,
+          "q_upper_factor": 1.36,
+          "n_test": 191,
+          "n_true_exceedances": 30,
+          "tp": 22,
+          "fn_missed": 8,
+          "fp_extra_labs": 14,
+          "exceedance_recall_pct": 73.3,
+          "lab_cost_saved_pct": 81.2,
+          "precision_pct": 61.1
+        },
+        {
+          "alpha": 0.5,
+          "target_coverage_pct": 50.0,
+          "empirical_coverage_pct": 57.6,
+          "q_upper_log10": -0.0257,
+          "q_upper_factor": 0.94,
+          "n_test": 191,
+          "n_true_exceedances": 30,
+          "tp": 20,
+          "fn_missed": 10,
+          "fp_extra_labs": 11,
+          "exceedance_recall_pct": 66.7,
+          "lab_cost_saved_pct": 83.8,
+          "precision_pct": 64.5
+        }
+      ]
+    },
+    "Pb_tot": {
+      "limit_ug_l": 10.0,
+      "regulatory_basis": "WHO / QCVN 08:2023 Pb = 10 ug/L",
+      "n_train": 628,
+      "n_cal": 148,
+      "n_test": 191,
+      "n_true_exceedances": 24,
+      "naive_point_trigger": {
+        "exceedance_recall_pct": 75.0,
+        "fn_missed": 6,
+        "lab_cost_saved_pct": 85.3
+      },
+      "conformal_frontier": [
+        {
+          "alpha": 0.02,
+          "target_coverage_pct": 98.0,
+          "empirical_coverage_pct": 98.4,
+          "q_upper_log10": 0.8501,
+          "q_upper_factor": 7.08,
+          "n_test": 191,
+          "n_true_exceedances": 24,
+          "tp": 24,
+          "fn_missed": 0,
+          "fp_extra_labs": 72,
+          "exceedance_recall_pct": 100.0,
+          "lab_cost_saved_pct": 49.7,
+          "precision_pct": 25.0
+        },
+        {
+          "alpha": 0.05,
+          "target_coverage_pct": 95.0,
+          "empirical_coverage_pct": 96.3,
+          "q_upper_log10": 0.5877,
+          "q_upper_factor": 3.87,
+          "n_test": 191,
+          "n_true_exceedances": 24,
+          "tp": 24,
+          "fn_missed": 0,
+          "fp_extra_labs": 44,
+          "exceedance_recall_pct": 100.0,
+          "lab_cost_saved_pct": 64.4,
+          "precision_pct": 35.3
+        },
+        {
+          "alpha": 0.1,
+          "target_coverage_pct": 90.0,
+          "empirical_coverage_pct": 92.7,
+          "q_upper_log10": 0.4286,
+          "q_upper_factor": 2.68,
+          "n_test": 191,
+          "n_true_exceedances": 24,
+          "tp": 21,
+          "fn_missed": 3,
+          "fp_extra_labs": 35,
+          "exceedance_recall_pct": 87.5,
+          "lab_cost_saved_pct": 70.7,
+          "precision_pct": 37.5
+        },
+        {
+          "alpha": 0.15,
+          "target_coverage_pct": 85.0,
+          "empirical_coverage_pct": 85.9,
+          "q_upper_log10": 0.277,
+          "q_upper_factor": 1.89,
+          "n_test": 191,
+          "n_true_exceedances": 24,
+          "tp": 20,
+          "fn_missed": 4,
+          "fp_extra_labs": 21,
+          "exceedance_recall_pct": 83.3,
+          "lab_cost_saved_pct": 78.5,
+          "precision_pct": 48.8
+        },
+        {
+          "alpha": 0.2,
+          "target_coverage_pct": 80.0,
+          "empirical_coverage_pct": 81.7,
+          "q_upper_log10": 0.2045,
+          "q_upper_factor": 1.6,
+          "n_test": 191,
+          "n_true_exceedances": 24,
+          "tp": 19,
+          "fn_missed": 5,
+          "fp_extra_labs": 18,
+          "exceedance_recall_pct": 79.2,
+          "lab_cost_saved_pct": 80.6,
+          "precision_pct": 51.4
+        },
+        {
+          "alpha": 0.3,
+          "target_coverage_pct": 70.0,
+          "empirical_coverage_pct": 73.3,
+          "q_upper_log10": 0.0775,
+          "q_upper_factor": 1.2,
+          "n_test": 191,
+          "n_true_exceedances": 24,
+          "tp": 18,
+          "fn_missed": 6,
+          "fp_extra_labs": 14,
+          "exceedance_recall_pct": 75.0,
+          "lab_cost_saved_pct": 83.2,
+          "precision_pct": 56.2
+        },
+        {
+          "alpha": 0.5,
+          "target_coverage_pct": 50.0,
+          "empirical_coverage_pct": 56.0,
+          "q_upper_log10": -0.0457,
+          "q_upper_factor": 0.9,
+          "n_test": 191,
+          "n_true_exceedances": 24,
+          "tp": 16,
+          "fn_missed": 8,
+          "fp_extra_labs": 9,
+          "exceedance_recall_pct": 66.7,
+          "lab_cost_saved_pct": 86.9,
+          "precision_pct": 64.0
+        }
+      ]
+    },
+    "As_tot": {
+      "limit_ug_l": 10.0,
+      "regulatory_basis": "WHO / US EPA / QCVN 08:2023 As = 10 ug/L",
+      "n_train": 627,
+      "n_cal": 150,
+      "n_test": 191,
+      "n_true_exceedances": 59,
+      "naive_point_trigger": {
+        "exceedance_recall_pct": 74.6,
+        "fn_missed": 15,
+        "lab_cost_saved_pct": 70.7
+      },
+      "conformal_frontier": [
+        {
+          "alpha": 0.02,
+          "target_coverage_pct": 98.0,
+          "empirical_coverage_pct": 99.5,
+          "q_upper_log10": 0.5496,
+          "q_upper_factor": 3.54,
+          "n_test": 191,
+          "n_true_exceedances": 59,
+          "tp": 58,
+          "fn_missed": 1,
+          "fp_extra_labs": 94,
+          "exceedance_recall_pct": 98.3,
+          "lab_cost_saved_pct": 20.4,
+          "precision_pct": 38.2
+        },
+        {
+          "alpha": 0.05,
+          "target_coverage_pct": 95.0,
+          "empirical_coverage_pct": 97.4,
+          "q_upper_log10": 0.4523,
+          "q_upper_factor": 2.83,
+          "n_test": 191,
+          "n_true_exceedances": 59,
+          "tp": 57,
+          "fn_missed": 2,
+          "fp_extra_labs": 82,
+          "exceedance_recall_pct": 96.6,
+          "lab_cost_saved_pct": 27.2,
+          "precision_pct": 41.0
+        },
+        {
+          "alpha": 0.1,
+          "target_coverage_pct": 90.0,
+          "empirical_coverage_pct": 90.6,
+          "q_upper_log10": 0.3168,
+          "q_upper_factor": 2.07,
+          "n_test": 191,
+          "n_true_exceedances": 59,
+          "tp": 56,
+          "fn_missed": 3,
+          "fp_extra_labs": 55,
+          "exceedance_recall_pct": 94.9,
+          "lab_cost_saved_pct": 41.9,
+          "precision_pct": 50.5
+        },
+        {
+          "alpha": 0.15,
+          "target_coverage_pct": 85.0,
+          "empirical_coverage_pct": 85.9,
+          "q_upper_log10": 0.2302,
+          "q_upper_factor": 1.7,
+          "n_test": 191,
+          "n_true_exceedances": 59,
+          "tp": 54,
+          "fn_missed": 5,
+          "fp_extra_labs": 33,
+          "exceedance_recall_pct": 91.5,
+          "lab_cost_saved_pct": 54.5,
+          "precision_pct": 62.1
+        },
+        {
+          "alpha": 0.2,
+          "target_coverage_pct": 80.0,
+          "empirical_coverage_pct": 81.7,
+          "q_upper_log10": 0.1852,
+          "q_upper_factor": 1.53,
+          "n_test": 191,
+          "n_true_exceedances": 59,
+          "tp": 52,
+          "fn_missed": 7,
+          "fp_extra_labs": 25,
+          "exceedance_recall_pct": 88.1,
+          "lab_cost_saved_pct": 59.7,
+          "precision_pct": 67.5
+        },
+        {
+          "alpha": 0.3,
+          "target_coverage_pct": 70.0,
+          "empirical_coverage_pct": 73.8,
+          "q_upper_log10": 0.1232,
+          "q_upper_factor": 1.33,
+          "n_test": 191,
+          "n_true_exceedances": 59,
+          "tp": 48,
+          "fn_missed": 11,
+          "fp_extra_labs": 15,
+          "exceedance_recall_pct": 81.4,
+          "lab_cost_saved_pct": 67.0,
+          "precision_pct": 76.2
+        },
+        {
+          "alpha": 0.5,
+          "target_coverage_pct": 50.0,
+          "empirical_coverage_pct": 60.2,
+          "q_upper_log10": 0.0259,
+          "q_upper_factor": 1.06,
+          "n_test": 191,
+          "n_true_exceedances": 59,
+          "tp": 45,
+          "fn_missed": 14,
+          "fp_extra_labs": 12,
+          "exceedance_recall_pct": 76.3,
+          "lab_cost_saved_pct": 70.2,
+          "precision_pct": 78.9
+        }
+      ]
+    }
+  }
+}

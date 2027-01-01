@@ -319,12 +319,12 @@
       vi: {
         pill: "🔬 Học viên Cao học / NCS",
         title: "Không gian Nghiên cứu & Công nghệ Nâng cao",
-        sub: "Báo cáo Nghiên cứu Mở (#01–#02: PINN-ASM1, Sốc độc & N₂O), màng MBR, UF-RO-AOP, UASB & Deep RAG."
+        sub: "Báo cáo Nghiên cứu Mở (#01–#03: Kim loại nặng GeoChem-Tobit, Sốc độc N₂O & PINN-ASM1), MBR, UF-RO-AOP & Deep RAG."
       },
       en: {
         pill: "🔬 MSc / PhD",
         title: "Advanced Kinetics & Research Workspace",
-        sub: "Open Research Notes (#01–#02: PINN-ASM1, Tropical Shocks & N₂O), MBR, UF-RO-AOP, UASB & Deep RAG."
+        sub: "Open Research Notes (#01–#03: GeoChem-Tobit River Metals, Tropical N₂O & PINN-ASM1), MBR, UF-RO-AOP & Deep RAG."
       },
       es: {
         pill: "🔬 MSc / PhD",
@@ -357,14 +357,14 @@
       ],
       actions: [
         {
-          vi: "📄 Nghiên cứu Mở (#01–#02)",
-          en: "📄 Open Research (#01–#02)",
-          es: "📄 Investigación (#01–#02)",
-          ja: "📄 研究ノート (#01–#02)",
-          zh: "📄 开放科研 (#01–#02)",
-          ar: "📄 البحث المفتوح (#01–#02)",
+          vi: "📄 Nghiên cứu Mở (#01–#03)",
+          en: "📄 Open Research (#01–#03)",
+          es: "📄 Investigación (#01–#03)",
+          ja: "📄 研究ノート (#01–#03)",
+          zh: "📄 开放科研 (#01–#03)",
+          ar: "📄 البحث المفتوح (#01–#03)",
           kind: "primary",
-          target: "page:assets/research/index.html?note=02"
+          target: "page:assets/research/index.html?note=03"
         },
         {
           vi: "🤖 Tra cứu Deep RAG",
@@ -403,37 +403,73 @@
   /* Extensible Open Research Notes registry surfaced inside MSc / PhD (100% offline via Hybrid OTA) */
   var RESEARCH_NOTES = [
     {
+      id: "note03",
+      href: "assets/research/index.html?note=03",
+      thumb: "assets/research/note03/fig9_transfer_conformal_screening.png?v=1",
+      searchTags: "research note03 heavy metals kim loai nang geochem tobit olsen reml mdl censoring usgs saigon river qcvn 08 conformal icp ms screening transfer fe mn cu pb as zn nghien cuu bao cao 03",
+      vi: {
+        badge: "🧪 Nghiên cứu Mở · Báo cáo #03 · Mới · Offline",
+        title: "Cảm biến ảo Kim loại nặng sông ngòi (GeoChem-Tobit) & Sàng lọc Conformal ICP-MS",
+        desc: "2.738 mẫu thực USGS (2000–2023): Olsen-REML hạ −37% RMSE ở 70% &lt;MDL, chuyển giao xuyên 3.000 km đạt 92,8% Fac2 từ 10 mẫu, và sàng lọc Conformal bắt 100% ca vượt Pb ≥ 10 µg/L tiết kiệm 64% chi phí lab."
+      },
+      en: {
+        badge: "🧪 Open Research · Note #03 · Latest · Offline",
+        title: "GeoChem-Tobit River Heavy-Metal Soft-Sensing & Split-Conformal ICP-MS Screening",
+        desc: "2,738 real USGS records (2000–2023): Olsen-REML cuts −37% RMSE at 70% &lt;MDL, 3,000-km transfer hits 92.8% Fac2 from 10 grabs, and Conformal screening catches 100% Pb violations saving 64% lab cost."
+      },
+      es: {
+        badge: "🧪 Investigación Abierta · Nota #03 · Nuevo",
+        title: "GeoChem-Tobit para Metales Pesados en Ríos y Cribado Conformal ICP-MS",
+        desc: "2.738 registros reales USGS (2000–2023): −37% RMSE en 70% &lt;MDL, transferencia 3.000 km (92,8% Fac2 con 10 muestras) y cribado Conformal que ahorra 64% de ensayos ICP-MS."
+      },
+      ja: {
+        badge: "🧪 オープン研究 · ノート #03 · 最新",
+        title: "河川重金属ソフトセンサ(GeoChem-Tobit)とConformal ICP-MSスクリーニング",
+        desc: "USGS実測2,738件(2000–2023)：70%&lt;MDLでRMSE −37%、10試料で3,000km流域転移92.8% Fac2、Pb超過100%検知しつつICP-MS検査64%削減。"
+      },
+      zh: {
+        badge: "🧪 开放科研 · 报告 #03 · 最新",
+        title: "河流重金属左删失软测量 (GeoChem-Tobit) 与 Conformal ICP-MS 筛查",
+        desc: "2,738 条 USGS 实测记录 (2000–2023)：70% &lt;MDL 降误差 37%，10 个当地样本跨 3,000 km 迁移达 92.8% Fac2，Conformal 100% 捕获铅超标并节省 64% 实验室成本。"
+      },
+      ar: {
+        badge: "🧪 البحث المفتوح · تقرير #03 · جديد",
+        title: "الاستشعار الافتراضي للمعادن الثقيلة (GeoChem-Tobit) وفحص Conformal ICP-MS",
+        desc: "2,738 سجل USGS حقيقي (2000–2023): تقليل RMSE بنسبة 37% عند 70% &lt;MDL، نقل عبر 3,000 كم بـ 10 عينات، وتوفير 64% من تحاليل ICP-MS مع رصد 100% لتجاوزات الرصاص."
+      }
+    },
+    {
       id: "note02",
       href: "assets/research/index.html?note=02",
       thumb: "assets/research/note02/fig6_carbon_n2o_control.png?v=1",
       searchTags: "research note02 tropical toxic shock inverse pinn mhe fault isolation biofouling alkalinity n2o ghg carbon footprint nghien cuu bao cao 02 soc doc khi nha kinh",
       vi: {
-        badge: "🧪 Nghiên cứu Mở · Báo cáo #02 · Mới · Offline",
+        badge: "🧪 Nghiên cứu Mở · Báo cáo #02 · Offline",
         title: "Nhận dạng sốc độc nhiệt đới (+10h), Cách ly lỗi DO & Tự kiểm toán Carbon N₂O",
         desc: "Bản sao số 160-ODE BSM1-Tropical-GHG (28°C), cảnh báo sốc độc sớm +10h (0 cảm biến NH₄), tách lỗi 91,7% và kiểm toán bẫy phát thải N₂O trên lưới điện VN/US/EU."
       },
       en: {
-        badge: "🧪 Open Research · Note #02 · Latest · Offline",
+        badge: "🧪 Open Research · Note #02 · Offline",
         title: "Tropical Toxic-Shock Early Warning (+10h), Fault Isolation & N₂O Carbon Audit",
         desc: "160-ODE BSM1-Tropical-GHG (28°C), +10h causal shock warning (0 NH₄ meters), 91.7% fault isolation, and honest Note #01 N₂O carbon-swapping audit across EU/US/VN grids."
       },
       es: {
-        badge: "🧪 Investigación Abierta · Nota #02 · Nuevo",
+        badge: "🧪 Investigación Abierta · Nota #02",
         title: "Alerta Temprana de Choque Tóxico (+10h), Aislamiento de Fallos y Auditoría N₂O",
         desc: "Gemelo 160-EDO BSM1-Tropical-GHG (28°C), alerta causal +10h, aislamiento 91,7% y frontera de carbono N₂O+electricidad en redes EU/US/VN."
       },
       ja: {
-        badge: "🧪 オープン研究 · ノート #02 · 最新",
+        badge: "🧪 オープン研究 · ノート #02",
         title: "熱帯毒性ショック早期警報(+10h)・異常分離・N₂Oカーボン監査",
         desc: "160-ODE BSM1-Tropical-GHG(28°C)、+10h因果警報、91.7%異常分離、EU/US/VN電力網でのN₂O・電力トレードオフ対話解析。"
       },
       zh: {
-        badge: "🧪 开放科研 · 报告 #02 · 最新",
+        badge: "🧪 开放科研 · 报告 #02",
         title: "热带毒性冲击预警(+10h)、多区故障隔离与 N₂O 碳足迹自审计",
         desc: "160-ODE 热带 BSM1-GHG (28°C)、+10h 因果预警、91.7% 故障隔离及 EU/US/VN 电网 N₂O 污染转移交互式前沿。"
       },
       ar: {
-        badge: "🧪 البحث المفتوح · تقرير #02 · جديد",
+        badge: "🧪 البحث المفتوح · تقرير #02",
         title: "إنذار الصدمة السامة (+10 ساعات)، عزل الأعطال وتدقيق البصمة الكربونية N₂O",
         desc: "نموذج 160-ODE الاستوائي (28°م)، إنذار مبكر +10 ساعات، عزل أعطال 91.7% ومستكشف تفاعلي لانبعاثات N₂O والكهرباء."
       }
