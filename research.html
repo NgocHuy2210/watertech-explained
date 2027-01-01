@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://watertechexplained.tech/research.html" />
   <meta property="og:title" content="WaterTech Open Research — Note #01: PINN-ASM1 &amp; Conformal Aeration Control" />
   <meta property="og:description" content="Validated 145-ODE IWA BSM1 benchmark, sparse-lab PINN soft-sensing, unlabeled storm ODE adaptation, DO drift self-calibration, and Tapered De-Ox Conformal-ABAC with full limitations and raw JSON data." />
-  <meta property="og:image" content="https://watertechexplained.tech/assets/research/note01/fig3_conformal_aeration_control.png" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/research/note01/fig3_conformal_aeration_control.png?v=1" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
   <link rel="manifest" href="manifest.webmanifest" />
@@ -841,15 +841,15 @@
         <p class="muted-note" id="exp1-regime-takeaway"></p>
 
         <figure class="sci-figure">
-          <button type="button" class="fig-trigger" data-fig-src="assets/research/note01/fig1_sparse_sampling_and_physics.png" data-fig-title="Figure 1 — Sparse Lab Supervision and ASM1 Physical Consistency">
-            <img src="assets/research/note01/fig1_sparse_sampling_and_physics.png" alt="Four-panel scientific chart comparing Ridge, HistGBR, Black-Box MLP, and PINN-ASM1 across 1 to 96 lab samples per day and showing continuous 15-minute ammonia and nitrate reconstructions from 1 sample per day." loading="lazy" />
+          <button type="button" class="fig-trigger" data-fig-src="assets/research/note01/fig1_sparse_sampling_and_physics.png?v=1" data-fig-title="Figure 1 — Sparse Lab Supervision and ASM1 Physical Consistency">
+            <img src="assets/research/note01/fig1_sparse_sampling_and_physics.png?v=1" alt="Four-panel scientific chart comparing Ridge, HistGBR, Black-Box MLP, and PINN-ASM1 across 1 to 96 lab samples per day and showing continuous 15-minute ammonia and nitrate reconstructions from 1 sample per day." loading="lazy" />
           </button>
           <figcaption data-i18n="fig1Cap"><strong>Figure 1.</strong> Sparse laboratory supervision on IWA BSM1 dry weather (chronological train Days 0 to 9, test Days 9 to 14). At 1 sample/day (n = 9), PINN-ASM1 reduces effluent S<sub>NH,5</sub> RMSE by 51.1% versus the identical Black-Box MLP (0.947 vs. 1.936 mg/L) and cuts ODE mass-balance violation by 33.7× (click figure to inspect at 300 DPI).</figcaption>
         </figure>
 
         <figure class="sci-figure">
-          <button type="button" class="fig-trigger" data-fig-src="assets/research/note01/fig2_storm_extrapolation_and_drift.png" data-fig-title="Figure 2 — Storm Extrapolation, DO Drift Self-Calibration, and Real UCI Plant Validation">
-            <img src="assets/research/note01/fig2_storm_extrapolation_and_drift.png" alt="Four-panel chart showing storm surge extrapolation with unlabeled ODE adaptation, rain and storm RMSE bars, DO probe +0.8 mg/L biofouling self-calibration, and real full-scale UCI Spain WWTP validation." loading="lazy" />
+          <button type="button" class="fig-trigger" data-fig-src="assets/research/note01/fig2_storm_extrapolation_and_drift.png?v=1" data-fig-title="Figure 2 — Storm Extrapolation, DO Drift Self-Calibration, and Real UCI Plant Validation">
+            <img src="assets/research/note01/fig2_storm_extrapolation_and_drift.png?v=1" alt="Four-panel chart showing storm surge extrapolation with unlabeled ODE adaptation, rain and storm RMSE bars, DO probe +0.8 mg/L biofouling self-calibration, and real full-scale UCI Spain WWTP validation." loading="lazy" />
           </button>
           <figcaption data-i18n="fig2Cap"><strong>Figure 2.</strong> (a, b) Zero-shot dry-trained PINN fails on unseen 3× storm surges (3.97 mg/L), whereas unsupervised adaptation on unlabeled storm SCADA ODEs cuts surge error by 70.7% in storm (1.02 mg/L) and 74.8% in rain (0.925 mg/L) with zero storm lab samples. (c) Physics-consistency optimization autonomously estimates a +0.80 mg/L DO bias at +0.72 mg/L. (d) Chronological real-plant verification on 527-day UCI Spain data (click figure to enlarge).</figcaption>
         </figure>
@@ -886,8 +886,8 @@
         </div>
 
         <figure class="sci-figure">
-          <button type="button" class="fig-trigger" data-fig-src="assets/research/note01/fig3_conformal_aeration_control.png" data-fig-title="Figure 3 — Closed-Loop Conformal-Tapered Aeration Control and Pareto Frontier">
-            <img src="assets/research/note01/fig3_conformal_aeration_control.png" alt="Four-panel closed-loop BSM1 control chart showing storm effluent ammonia compliance, dynamic blower power modulation, the Energy vs Ammonia Violation Pareto frontier dominating PI-DO2.0, and multi-weather compliance bars." loading="lazy" />
+          <button type="button" class="fig-trigger" data-fig-src="assets/research/note01/fig3_conformal_aeration_control.png?v=1" data-fig-title="Figure 3 — Closed-Loop Conformal-Tapered Aeration Control and Pareto Frontier">
+            <img src="assets/research/note01/fig3_conformal_aeration_control.png?v=1" alt="Four-panel closed-loop BSM1 control chart showing storm effluent ammonia compliance, dynamic blower power modulation, the Energy vs Ammonia Violation Pareto frontier dominating PI-DO2.0, and multi-weather compliance bars." loading="lazy" />
           </button>
           <figcaption data-i18n="fig3Cap"><strong>Figure 3.</strong> Closed-loop 145-ODE BSM1 evaluation (Days 7 to 14). (a, b) Under storm surges, Conformal-Tapered-ABAC throttles blowers during low-load troughs and boosts proactively ahead of surge peaks. (c) The Tapered De-Ox frontier lies strictly below and left of industrial PI-DO2.0 in both dry and storm regimes. (d) Effluent ammonia violation rates across all three IWA weather files (click to enlarge).</figcaption>
         </figure>
