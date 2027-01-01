@@ -1565,12 +1565,12 @@
     if (!document.querySelector('link[href*="site_shell.css"]')) {
       const lk = document.createElement("link");
       lk.rel = "stylesheet";
-      lk.href = `${root}assets/site_shell.css?v=4`;
+      lk.href = `${root}assets/site_shell.css?v=5`;
       (document.head || document.documentElement).appendChild(lk);
     }
     if (!document.querySelector('script[src*="site_shell.js"]')) {
       const sc = document.createElement("script");
-      sc.src = `${root}assets/site_shell.js?v=5`;
+      sc.src = `${root}assets/site_shell.js?v=6`;
       sc.defer = true;
       (document.head || document.documentElement).appendChild(sc);
     }

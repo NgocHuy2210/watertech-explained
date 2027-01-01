@@ -508,6 +508,7 @@
             localStorage.setItem("wt_lang", picked);
             localStorage.setItem("watertech_lang", picked);
           } catch (_) {}
+          window.dispatchEvent(new CustomEvent("watertech:langchange", { detail: { lang: picked } }));
         }
         resync();
       }
@@ -521,6 +522,7 @@
             localStorage.setItem("wt_lang", picked);
             localStorage.setItem("watertech_lang", picked);
           } catch (_) {}
+          window.dispatchEvent(new CustomEvent("watertech:langchange", { detail: { lang: picked } }));
         }
         resync();
       }
