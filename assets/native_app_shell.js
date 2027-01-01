@@ -409,8 +409,8 @@
       searchTags: "research note05 anaerobic biogas uasb vfa fos tac alkalinity souring crash ammonia nh3 fan caustic naoh nahco3 adm1 am2 bernard ky khi chua be khi sinh hoc tinh bot san bia giet mo nghien cuu bao cao 05",
       vi: {
         badge: "🧪 Nghiên cứu Mở · Báo cáo #05 · Mới · Offline",
-        title: "Cảm biến ảo Kỵ khí PI-AD (VFA/FOS-TAC), Nghịch lý Châm kiềm NH₃ & Kinh tế Biogas 120 ngày",
-        desc: "Ước lượng VFA ẩn (0 máy đo, −90,8% lỗi OOD, báo sớm +2,32 ngày), cách ly 5 lỗi 92% (chặn trôi pH ±0,35), phơi bày bẫy châm xút NH₃ & thắng #1 lợi nhuận 120 ngày (0 chết bể) trên cả 3 nhà máy."
+        title: "Cảm biến mềm Kỵ khí PI-AD (VFA/FOS-TAC), Nghịch lý Châm kiềm NH₃ & Kinh tế Biogas 120 ngày",
+        desc: "Ước lượng VFA ẩn (0 máy đo, −90,8% lỗi OOD, cảnh báo sớm +2,32 ngày), phân lập 5 nhóm sự cố 92% (chặn sai lệch pH ±0,35), phơi bày bẫy châm NaOH khi ức chế NH₃ & đứng #1 lợi nhuận 120 ngày (0 sự cố sập bể)."
       },
       en: {
         badge: "🧪 Open Research · Note #05 · Latest · Offline",
@@ -445,8 +445,8 @@
       searchTags: "research note04 mbr membrane fouling tmp jump nghẹt màng sợi rỗng pvdf air scour ceb cip naocl chlorine aging lifecycle cost eco mbr pi cho fane meng nghien cuu bao cao 04",
       vi: {
         badge: "🧪 Nghiên cứu Mở · Báo cáo #04 · Offline",
-        title: "Phân tách Trở kháng Màng MBR (PI-MBR), Cảnh báo Nhảy áp TMP & Tối ưu Vòng đời 180 ngày",
-        desc: "Tách bánh bùn R_c vs. bít lỗ EPS R_p (0 mẫu EPS lab), cảnh báo nhảy áp TMP sớm +5,4 ngày (−70% RUL MAE), phơi bày nghịch lý thổi khí & tối ưu Eco-MBR-PI (0 CIP, tuổi thọ PVDF 5,8–7,3 năm)."
+        title: "Phân tách Trở lực Lọc màng MBR (PI-MBR), Cảnh báo Tăng vọt TMP & Tối ưu Vòng đời 180 ngày",
+        desc: "Phân tách lớp bánh bùn R_c và tắc lỗ màng EPS R_p (0 mẫu phân tích EPS), cảnh báo tăng đột biến TMP sớm +5,4 ngày (−70% RUL MAE), phân tích nghịch lý sục khí cọ rửa & tối ưu Eco-MBR-PI (0 CIP, tuổi thọ PVDF 5,8–7,3 năm)."
       },
       en: {
         badge: "🧪 Open Research · Note #04 · Offline",
@@ -481,8 +481,8 @@
       searchTags: "research note03 heavy metals kim loai nang geochem tobit olsen reml mdl censoring usgs saigon river qcvn 08 conformal icp ms screening transfer fe mn cu pb as zn nghien cuu bao cao 03",
       vi: {
         badge: "🧪 Nghiên cứu Mở · Báo cáo #03 · Offline",
-        title: "Cảm biến ảo Kim loại nặng sông ngòi (GeoChem-Tobit) & Sàng lọc Conformal ICP-MS",
-        desc: "2.738 mẫu thực USGS (2000–2023): Olsen-REML hạ −37% RMSE ở 70% &lt;MDL, chuyển giao xuyên 3.000 km đạt 92,8% Fac2 từ 10 mẫu, và sàng lọc Conformal bắt 100% ca vượt Pb ≥ 10 µg/L tiết kiệm 64% chi phí lab."
+        title: "Cảm biến mềm Kim loại nặng nước mặt (GeoChem-Tobit) & Sàng lọc Conformal ICP-MS",
+        desc: "2.738 mẫu quan trắc USGS (2000–2023): Olsen-REML hạ −37% RMSE ở 70% dưới ngưỡng phát hiện &lt;MDL, chuyển giao xuyên 3.000 km đạt 92,8% Fac2 từ 10 mẫu, và sàng lọc Conformal bắt 100% ca vượt Pb ≥ 10 µg/L tiết kiệm 64% chi phí phân tích."
       },
       en: {
         badge: "🧪 Open Research · Note #03 · Offline",
@@ -517,8 +517,8 @@
       searchTags: "research note02 tropical toxic shock inverse pinn mhe fault isolation biofouling alkalinity n2o ghg carbon footprint nghien cuu bao cao 02 soc doc khi nha kinh",
       vi: {
         badge: "🧪 Nghiên cứu Mở · Báo cáo #02 · Offline",
-        title: "Nhận dạng sốc độc nhiệt đới (+10h), Cách ly lỗi DO & Tự kiểm toán Carbon N₂O",
-        desc: "Bản sao số 160-ODE BSM1-Tropical-GHG (28°C), cảnh báo sốc độc sớm +10h (0 cảm biến NH₄), tách lỗi 91,7% và kiểm toán bẫy phát thải N₂O trên lưới điện VN/US/EU."
+        title: "Nhận dạng sốc độc tố nhiệt đới (+10h), Phân lập sự cố DO & Tự kiểm toán Khí nhà kính N₂O",
+        desc: "Bản sao số 160-ODE BSM1-Tropical-GHG (28°C), cảnh báo sốc độc tố sớm +10h (0 cảm biến NH₄), phân lập sự cố 91,7% và tự kiểm toán phát thải dinitơ oxit N₂O trên lưới điện VN/US/EU."
       },
       en: {
         badge: "🧪 Open Research · Note #02 · Offline",
@@ -553,8 +553,8 @@
       searchTags: "research pinn asm1 bsm1 conformal aeration drift minimal scada uci nghien cuu bao cao khoa hoc cam bien ao suc khi",
       vi: {
         badge: "📄 Nghiên cứu Mở · Báo cáo #01 · Offline",
-        title: "Cảm biến ảo PINN-ASM1, Tự hiệu chuẩn DO & Điều khiển sục khí Conformal",
-        desc: "Bản sao số 145-ODE IWA BSM1 (sai số 7,15×10⁻⁹), kiểm định Minimal SCADA, thích nghi bão không nhãn, đường biên Pareto tương tác & dữ liệu JSON gốc."
+        title: "Cảm biến mềm PINN-ASM1, Tự hiệu chuẩn DO & Điều khiển Sục khí Giảm dần Conformal",
+        desc: "Bản sao số 145-ODE IWA BSM1 (sai số 7,15×10⁻⁹), kiểm định Minimal SCADA, thích nghi mưa bão không nhãn, đường biên Pareto tương tác & dữ liệu JSON gốc."
       },
       en: {
         badge: "📄 Open Research · Note #01 · Offline",
