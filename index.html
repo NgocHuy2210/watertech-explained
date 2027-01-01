@@ -503,8 +503,7 @@
       transition: color 0.15s ease, background-color 0.15s ease;
     }
     .top-nav a:hover { color: var(--fg); background: rgba(148, 163, 184, 0.12); }
-    .top-nav a.nav-priority { color: #0369a1; font-weight: 700; }
-    html[data-wt-mode="dark"] .top-nav a.nav-priority { color: #38bdf8; }
+    .top-nav a.nav-priority { color: var(--muted); font-weight: 600; }
     .top-nav a[aria-current="page"] { color: var(--muted); font-weight: 600; }
     body.lab-open .top-nav { display: none; }
     .search-wrap {
@@ -603,16 +602,30 @@
     }
     .nav-btn-ai:hover { background: rgba(56, 189, 248, 0.24); color: #fff; }
 
-    /* ── Main Container ── */
+    /* ── Main Container (Flex column enables zero-flicker role-adaptive section ordering) ── */
     .wrap {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 26px clamp(16px, 3vw, 36px) 76px;
+      padding: 24px clamp(16px, 3vw, 36px) 76px;
+      display: flex;
+      flex-direction: column;
     }
     body.wt-chat-open .wrap {
       max-width: min(1220px, 96%);
       padding: 22px clamp(14px, 2vw, 28px) 64px;
     }
+    #wt-web-hub { order: 1; }
+    #wt-pillar-highlights { order: 2; }
+    #labs-section { order: 3; }
+    main.wrap > .filter-bar { order: 4; }
+    #lab-grid { order: 5; }
+    #expand-labs-wrap { order: 6; }
+    #empty-state { order: 7; }
+    #wt-research-showcase { order: 8; margin-top: 46px; padding-top: 32px; margin-bottom: 0; }
+    body.wt-research-top #wt-research-showcase { order: 2; margin-top: 0; padding-top: 0; border-top: none; margin-bottom: 28px; }
+    #wt-playground-section { order: 9; }
+    #wt-workbench-band { order: 10; }
+    main.wrap > footer { order: 11; }
 
     /* ── 2. Unified Role-First Workspace Hub (WebApp ↔ Android Parity) ── */
     .wt-web-hub {
@@ -1090,6 +1103,100 @@
       display: block;
     }
 
+    /* ── Equal-Priority 4-Pillar Highlights Grid (1 flagship per pillar in 'all' mode) ── */
+    .wt-pillar-highlights {
+      margin-bottom: 34px;
+      padding-top: 22px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .wt-pillar-highlights[hidden] { display: none; }
+    html[data-wt-mode="dark"] .wt-pillar-highlights {
+      border-top-color: rgba(148, 163, 184, 0.16);
+    }
+    .wt-hl-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .wt-hl-card {
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--fg);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.16s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+    }
+    .wt-hl-card:hover {
+      border-color: #0284c7;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    }
+    html[data-wt-mode="dark"] .wt-hl-card {
+      background: #0d1829;
+      border-color: rgba(148, 163, 184, 0.18);
+      box-shadow: none;
+    }
+    html[data-wt-mode="dark"] .wt-hl-card:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+    .wt-hl-thumb {
+      aspect-ratio: 16 / 9;
+      background: #eef4fa;
+      border-bottom: 1px solid #e2e8f0;
+      overflow: hidden;
+    }
+    html[data-wt-mode="dark"] .wt-hl-thumb {
+      background: #101d2f;
+      border-bottom-color: rgba(148, 163, 184, 0.14);
+    }
+    .wt-hl-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .wt-hl-thumb.is-chart img {
+      object-position: center top;
+      background: #ffffff;
+    }
+    .wt-hl-body {
+      padding: 13px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+    .wt-hl-meta {
+      font-size: 13px;
+      font-weight: 650;
+      color: #0369a1;
+    }
+    html[data-wt-mode="dark"] .wt-hl-meta { color: #7dd3fc; }
+    .wt-hl-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 750;
+      line-height: 1.32;
+      color: var(--fg);
+    }
+    .wt-hl-card:hover .wt-hl-title { color: #0284c7; }
+    html[data-wt-mode="dark"] .wt-hl-card:hover .wt-hl-title { color: #38bdf8; }
+    .wt-hl-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.44;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
     /* ── Secondary Live 3D & Physics Mini-Lab Section ── */
     .wt-playground-section {
       margin-top: 48px;
@@ -1109,10 +1216,14 @@
     }
 
     /* Android Native App Shell Compatibility (zero duplicate role bars; keep #lab-search 100% intact!) */
+    body.wt-native-app:not(.wt-in-iframe) main.wrap {
+      display: block !important;
+    }
     body.wt-native-app:not(.wt-in-iframe) .wt-hub-copy,
     body.wt-native-app:not(.wt-in-iframe) .wt-role-scroll,
     body.wt-native-app:not(.wt-in-iframe) #wt-role-overview,
     body.wt-native-app:not(.wt-in-iframe) #wt-role-panel,
+    body.wt-native-app:not(.wt-in-iframe) #wt-pillar-highlights,
     body.wt-native-app:not(.wt-in-iframe) #wt-research-showcase,
     body.wt-native-app:not(.wt-in-iframe) #wt-playground-section,
     body.wt-native-app:not(.wt-in-iframe) .gallery-head {
@@ -1143,6 +1254,7 @@
 
     @media (max-width: 1020px) {
       .wt-role-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .wt-hl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
       .wt-res-layout { grid-template-columns: 1fr; gap: 18px; }
     }
     @media (max-width: 780px) {
@@ -1150,6 +1262,7 @@
       .wt-hub-head .search-wrap { width: 100%; }
     }
     @media (max-width: 640px) {
+      .wt-hl-grid { grid-template-columns: 1fr; gap: 12px; }
       .wt-web-hub { margin-bottom: 22px; }
       .wt-hub-copy h1 { font-size: 1.48rem; }
       .wt-hub-sub { font-size: 13.5px; }
@@ -1995,11 +2108,11 @@
     </div>
 
     <nav class="top-nav" aria-label="Primary navigation">
-      <a href="research.html" id="nav-research-link" class="nav-priority">Research</a>
-      <a href="simulations/custom_process_builder.html?view=3d" id="nav-cad-link" class="wb-open-lab">3D CAD</a>
       <a href="study_pack.html" id="nav-study-link">Study Pack</a>
+      <a href="simulations/custom_process_builder.html?view=3d" id="nav-cad-link" class="wb-open-lab">3D CAD</a>
       <a href="guides/index.html" id="nav-guides-link">Guides</a>
       <a href="tools/index.html" id="nav-tools-link">Calculators</a>
+      <a href="research.html" id="nav-research-link">Research</a>
       <a href="#labs-section" id="nav-labs-link">Simulations</a>
     </nav>
 
@@ -2051,7 +2164,18 @@
       <div class="wt-role-panel" id="wt-role-panel" role="tabpanel" hidden></div>
     </section>
 
-    <!-- Beat 2: Open Research Showcase (Notes #05-#01 prominently near the top on Desktop & Mobile) -->
+    <!-- Beat 2: Balanced 4-Pillar Highlights (Equal priority: Study · 3D Design · Field Ops · Open Research) -->
+    <section class="wt-pillar-highlights" id="wt-pillar-highlights" aria-labelledby="hl-sec-title">
+      <div class="wt-sec-head">
+        <div>
+          <h2 class="gallery-title" id="hl-sec-title">Highlights Across All 4 Tracks</h2>
+          <p class="wt-sec-sub" id="hl-sec-sub">Start straight from study prep, 3D plant design, AI field diagnostics, or the latest open research note.</p>
+        </div>
+      </div>
+      <div class="wt-hl-grid" id="wt-hl-grid"></div>
+    </section>
+
+    <!-- Open Research Showcase (Full 5-note index; balanced below labs in 'all', promoted to top in MSc/PhD or search) -->
     <section class="wt-research-showcase" id="wt-research-showcase" aria-labelledby="res-sec-title">
       <div class="wt-sec-head">
         <div>
@@ -2596,36 +2720,8 @@
       <div id="wt-guided-stage" class="guided-stage"></div>
     </section>
 
-    <!-- Beat 5: 3 Core Engineering Tools + Android App Showcase + Community -->
-    <section id="wt-workbench-band" class="wt-workbench-band" aria-label="Core Engineering Tools & VIP Membership">
-      <h2 class="gallery-title" id="core-tools-title">3 Core Engineering Tools</h2>
-      <div class="ed-doors">
-        <a class="ed-door" id="c-door-1" href="study_pack.html">
-          <span class="ed-door-ico" aria-hidden="true">📘</span>
-          <span class="ed-door-body">
-            <span class="ed-door-title" id="c-d1-t">Study Pack &amp; 60 SRS Cards</span>
-            <span class="ed-door-desc" id="c-d1-d">200 tiered operator &amp; FE questions with offline spaced repetition.</span>
-          </span>
-          <span class="ed-door-arr" aria-hidden="true">→</span>
-        </a>
-        <a class="ed-door" id="c-door-2" href="tools/wwtp-health-audit-retrofit.html">
-          <span class="ed-door-ico" aria-hidden="true">🩺</span>
-          <span class="ed-door-body">
-            <span class="ed-door-title" id="c-d2-t">60-Second Plant Audit &amp; Tools</span>
-            <span class="ed-door-desc" id="c-d2-d">Score plant bottlenecks, 29 troubleshooting guides &amp; 30 calculators.</span>
-          </span>
-          <span class="ed-door-arr" aria-hidden="true">→</span>
-        </a>
-        <a class="ed-door wb-open-lab" id="c-door-3" href="simulations/custom_process_builder.html">
-          <span class="ed-door-ico" aria-hidden="true">📐</span>
-          <span class="ed-door-body">
-            <span class="ed-door-title" id="c-d3-t">Plant Designer &amp; CAD / BOQ</span>
-            <span class="ed-door-desc" id="c-d3-d">Compare MBBR/MBR/SBR/CAS flowsheets, export BOD PDF &amp; .DXF.</span>
-          </span>
-          <span class="ed-door-arr" aria-hidden="true">→</span>
-        </a>
-      </div>
-
+    <!-- Beat 5: Android Offline App Showcase + Open Edition Strip -->
+    <section id="wt-workbench-band" class="wt-workbench-band" aria-label="Mobile App &amp; Open Access">
       <!-- Brilliant-Style Mobile App Showcase (Real Android Screens + Single Clean Download) -->
       <section class="app-showcase" id="wt-app-showcase" aria-label="WaterTech Android Mobile App">
         <div class="app-sc-copy">
@@ -2698,6 +2794,8 @@
       const roleTabBtns = Array.from(document.querySelectorAll("#wt-web-role-tabs .wt-role-tab"));
       const roleOverviewEl = document.getElementById("wt-role-overview");
       const rolePanelEl = document.getElementById("wt-role-panel");
+      const pillarHlSecEl = document.getElementById("wt-pillar-highlights");
+      const pillarHlGridEl = document.getElementById("wt-hl-grid");
       const researchSecEl = document.getElementById("wt-research-showcase");
       const researchLayoutEl = document.getElementById("wt-res-layout");
       const labsRoleNoteEl = document.getElementById("labs-role-note");
@@ -3357,6 +3455,98 @@
         return matches.length;
       }
 
+      function renderPillarHighlights(lang, query) {
+        if (!pillarHlSecEl || !pillarHlGridEl) return;
+        const q = (query || "").trim();
+        const show = !isNativeShell() && activeRole === "all" && !q;
+        pillarHlSecEl.hidden = !show;
+        if (!show) return;
+        if (pillarHlGridEl.dataset.renderLang === lang) return;
+        pillarHlGridEl.dataset.renderLang = lang;
+        pillarHlGridEl.textContent = "";
+
+        const urls = getRoleUrls(lang);
+        const ITEMS = {
+          en: [
+            { meta: "Study & Exam Prep", title: "200-Question Study Pack & 60 SRS Cards", desc: "4-tier operator and FE exam practice with visual formula maps and offline spaced repetition.", thumb: "assets/thumbs/exam_math_intuition_lab.webp?v=4", href: urls.study },
+            { meta: "3D Plant Design & CAD", title: "5-Layer 3D Studio, HGL & AutoCAD .DXF", desc: "Size MBBR/MBR/SBR flowsheets, inspect 3D cutaways, and export 7-layer .DXF and BOQ.", thumb: "assets/thumbs/custom_process_builder.webp?v=4", lab: "simulations/custom_process_builder.html?view=3d" },
+            { meta: "Field Ops & AI Doctor", title: "AI Plant Photo Diagnostics & 30 Playbooks", desc: "Upload clarifier or aeration photos for instant troubleshooting alongside 30 field guides.", thumb: "assets/thumbs/aerotank_ecosystem.webp?v=4", action: "action:vision" },
+            { meta: "Open Research · Note #05", title: "PI-AD Anaerobic VFA Soft-Sensing & Biogas", desc: "Latest reproducible technical note (#01–#05): zero-meter VFA observer and 120-day UASB control.", thumb: "assets/research/note05/fig15_120day_biogas_economics.png?v=1", isChart: true, href: urls.research }
+          ],
+          vi: [
+            { meta: "Học tập & Ôn thi", title: "Study Pack 200 câu & 60 thẻ nhớ SRS", desc: "Ôn thi 4 cấp độ có lời giải chi tiết, bản đồ công thức tải lượng SI và luyện nhớ offline.", thumb: "assets/thumbs/exam_math_intuition_lab.webp?v=4", href: urls.study },
+            { meta: "Thiết kế 3D & CAD", title: "Dựng trạm 3D 5-Layer & Xuất AutoCAD .DXF", desc: "Tính công nghệ MBBR/MBR/SBR, xem phối cảnh 3D nổi/ngầm và xuất 8 bản vẽ PDF, .DXF, BOQ.", thumb: "assets/thumbs/custom_process_builder.webp?v=4", lab: "simulations/custom_process_builder.html?view=3d" },
+            { meta: "Hiện trường & Vận hành", title: "Chẩn đoán ảnh sự cố AI & 30 Cẩm nang", desc: "Gửi ảnh bể bùn, bọt nổi để AI phân tích sự cố tức thì kèm 30 quy trình xử lý tại trạm.", thumb: "assets/thumbs/aerotank_ecosystem.webp?v=4", action: "action:vision" },
+            { meta: "Nghiên cứu Mở · Mới #05", title: "Cảm biến mềm Kỵ khí PI-AD & Kinh tế Biogas", desc: "Báo cáo mới nhất trong chuỗi #01–#05: ước lượng VFA ẩn, bẫy châm kiềm NH₃ & tối ưu 120 ngày.", thumb: "assets/research/note05/fig15_120day_biogas_economics.png?v=1", isChart: true, href: urls.research }
+          ],
+          es: [
+            { meta: "Estudio y Exámenes", title: "Study Pack de 200 Preguntas y 60 SRS", desc: "Práctica por niveles con soluciones paso a paso, mapas de fórmulas y repaso offline.", thumb: "assets/thumbs/exam_math_intuition_lab.webp?v=4", href: urls.study },
+            { meta: "Diseño 3D y CAD", title: "Estudio 3D de 5 Capas y Exportación .DXF", desc: "Dimensiona líneas MBBR/MBR/SBR, inspecciona cortes 3D y exporta planos .DXF y BOQ.", thumb: "assets/thumbs/custom_process_builder.webp?v=4", lab: "simulations/custom_process_builder.html?view=3d" },
+            { meta: "Campo y Operación", title: "Diagnóstico IA por Fotos y 30 Guías", desc: "Sube fotos de lodos o espuma para diagnóstico inmediato junto a 30 guías de planta.", thumb: "assets/thumbs/aerotank_ecosystem.webp?v=4", action: "action:vision" },
+            { meta: "Investigación · Nota #05", title: "Sensor Virtual PI-AD y Control de Biogás", desc: "Última nota reproducible (#01–#05): observador de AGV sin medidor y control UASB 120 días.", thumb: "assets/research/note05/fig15_120day_biogas_economics.png?v=1", isChart: true, href: urls.research }
+          ],
+          ja: [
+            { meta: "学習・試験対策", title: "200問 Study Pack & 60枚 SRS カード", desc: "4段階の解説付き問題集と水理・負荷公式マップ、オフライン反復暗記に対応。", thumb: "assets/thumbs/exam_math_intuition_lab.webp?v=4", href: urls.study },
+            { meta: "3D設計・CAD出力", title: "5層 3D スタジオ & AutoCAD .DXF 出力", desc: "MBBR/MBR/SBRの概略設計から3Dカットモデル確認、7層.DXF・概算BOQ出力まで一貫対応。", thumb: "assets/thumbs/custom_process_builder.webp?v=4", lab: "simulations/custom_process_builder.html?view=3d" },
+            { meta: "現場運転・AI診断", title: "現場写真の AI 異常診断 & 対策ガイド 30選", desc: "曝気槽や沈殿池の写真から異常を即座に診断し、30種の現場対策手順へ直結。", thumb: "assets/thumbs/aerotank_ecosystem.webp?v=4", action: "action:vision" },
+            { meta: "オープン研究 · ノート #05", title: "嫌気性 UASB ソフトセンサ PI-AD とバイオガス制御", desc: "最新ノート（#01–#05）：VFA計不要の物理推定と120日間の酸敗防止・経済最適化。", thumb: "assets/research/note05/fig15_120day_biogas_economics.png?v=1", isChart: true, href: urls.research }
+          ],
+          zh: [
+            { meta: "学习与备考", title: "200 题学习宝典与 60 张 SRS 闪卡", desc: "4 级分层题库配详细解析、国际制负荷公式图谱与离线间隔重复记忆。", thumb: "assets/thumbs/exam_math_intuition_lab.webp?v=4", href: urls.study },
+            { meta: "3D 工艺设计 · CAD", title: "5 层 3D 建模与 AutoCAD .DXF 导出", desc: "对比 MBBR/MBR/SBR 工艺方案，浏览 3D 剖切并导出 7 图层 .DXF 与概算 BOQ。", thumb: "assets/thumbs/custom_process_builder.webp?v=4", lab: "simulations/custom_process_builder.html?view=3d" },
+            { meta: "现场运维 · AI 诊断", title: "生化池拍照 AI 诊断与 30 篇排障指南", desc: "上传污泥或泡沫照片即刻获得 AI 排障建议，配套 30 篇现场处置流程。", thumb: "assets/thumbs/aerotank_ecosystem.webp?v=4", action: "action:vision" },
+            { meta: "开放科研 · 报告 #05", title: "厌氧 UASB 软测量 PI-AD 与 120 天沼气控制", desc: "最新可复现报告（#01–#05）：零仪表 VFA 估计、游离氨加碱悖论与经济优化。", thumb: "assets/research/note05/fig15_120day_biogas_economics.png?v=1", isChart: true, href: urls.research }
+          ],
+          ar: [
+            { meta: "الدراسة والاختبارات", title: "حزمة 200 سؤال و60 بطاقة SRS", desc: "تدريب متدرج مع حلول مفصلة وخرائط معادلات وتكرار متباعد يعمل دون إنترنت.", thumb: "assets/thumbs/exam_math_intuition_lab.webp?v=4", href: urls.study },
+            { meta: "تصميم 3D وCAD", title: "استوديو 3D من 5 طبقات وتصدير .DXF", desc: "صمّم مسارات MBBR/MBR/SBR واستعرض المجسمات الثلاثية وصدّر رسومات .DXF وBOQ.", thumb: "assets/thumbs/custom_process_builder.webp?v=4", lab: "simulations/custom_process_builder.html?view=3d" },
+            { meta: "الميدان والتشغيل", title: "تشخيص صور المحطة AI و30 دليلاً ميدانياً", desc: "ارفع صور الحمأة والرغوة لتشخيص فوري بالذكاء الاصطناعي مع 30 دليل طوارئ.", thumb: "assets/thumbs/aerotank_ecosystem.webp?v=4", action: "action:vision" },
+            { meta: "البحث المفتوح · تقرير #05", title: "الاستشعار الافتراضي PI-AD والتحكم بالغاز الحيوي", desc: "أحدث تقرير مفتوح (#01–#05): تقدير الأحماض الدهنية بدون جهاز ومنع انهيار الهضم.", thumb: "assets/research/note05/fig15_120day_biogas_economics.png?v=1", isChart: true, href: urls.research }
+          ]
+        };
+
+        (ITEMS[lang] || ITEMS.en).forEach((item) => {
+          const card = document.createElement("a");
+          card.className = "wt-hl-card";
+          card.href = item.href || item.lab || "#wt-web-hub";
+          if (item.lab) {
+            card.addEventListener("click", (e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              openLabOverlay(item.lab, true);
+            });
+          } else if (item.action) {
+            card.addEventListener("click", (e) => {
+              e.preventDefault();
+              triggerRoleAction(item.action);
+            });
+          }
+          const th = document.createElement("div");
+          th.className = `wt-hl-thumb${item.isChart ? " is-chart" : ""}`;
+          const im = document.createElement("img");
+          im.src = item.thumb;
+          im.alt = item.title;
+          im.width = 768;
+          im.height = 432;
+          im.decoding = "async";
+          th.appendChild(im);
+          const body = document.createElement("div");
+          body.className = "wt-hl-body";
+          const meta = document.createElement("div");
+          meta.className = "wt-hl-meta";
+          meta.textContent = item.meta;
+          const h3 = document.createElement("h3");
+          h3.className = "wt-hl-title";
+          h3.textContent = item.title;
+          const p = document.createElement("p");
+          p.className = "wt-hl-desc";
+          p.textContent = item.desc;
+          body.append(meta, h3, p);
+          card.append(th, body);
+          pillarHlGridEl.appendChild(card);
+        });
+      }
+
       function renderWebRoleWorkspace(lang) {
         const q = (searchInput && searchInput.value || "").trim();
         const OPEN_WS = {
@@ -3382,7 +3572,7 @@
           roleOverviewEl.hidden = !showOverview;
           if (showOverview) {
             roleOverviewEl.textContent = "";
-            ["research", "design", "field", "student"].forEach((rid) => {
+            ["student", "design", "field", "research"].forEach((rid) => {
               const def = WEB_ROLES[rid];
               const loc = def[lang] || def.en;
               const btn = document.createElement("button");
@@ -3548,7 +3738,11 @@
         });
 
         const resMatches = nativeMode ? 0 : renderWebResearch(lang, q);
-        if (!nativeMode) renderWebRoleWorkspace(lang);
+        document.body.classList.toggle("wt-research-top", !nativeMode && (activeRole === "research" || (Boolean(q) && resMatches > 0)));
+        if (!nativeMode) {
+          renderWebRoleWorkspace(lang);
+          renderPillarHighlights(lang, q);
+        }
 
         const ui = window.WaterTechI18n ? window.WaterTechI18n.getUI() : null;
         resultMeta.textContent = ui
@@ -3896,8 +4090,10 @@
           en: {
             n1: "Simulations", n2: "Study Pack", n3: "Guides", n4: "Calculators", n5: "Research", nCad: "3D CAD",
             hubH1: "Water engineering workspace by role",
-            hubSub: "Choose your profile for open research, 3D CAD design, field troubleshooting, or exam prep.",
-            searchPh: "Search research, tools & 30 labs (VFA, MBR, SVI, 7.14)...",
+            hubSub: "Choose your profile for study prep, 3D CAD design, field operations, or open research.",
+            hlTitle: "Highlights Across All 4 Tracks",
+            hlSub: "Jump straight into exam prep, 3D plant design, AI field diagnostics, or the latest open research note.",
+            searchPh: "Search study tools, 3D CAD, research & 30 labs (SVI, MBBR, VFA)...",
             resTitle: "Open Research · Technical Notes #01–#05",
             resSub: "Author: Gemini Neon (Extra High) · Reproducible physics-informed studies with open benchmark data.",
             resAll: "Read all 5 Notes →",
@@ -3918,8 +4114,10 @@
           vi: {
             n1: "Mô phỏng", n2: "Ôn thi", n3: "Cẩm nang", n4: "Công cụ tính", n5: "Nghiên cứu", nCad: "Thiết kế 3D",
             hubH1: "Không gian Kỹ thuật Nước theo đúng vai trò của bạn",
-            hubSub: "Chọn vai trò để vào thẳng báo cáo Nghiên cứu Mở, thiết kế 3D CAD, chẩn đoán hiện trường hoặc ôn thi.",
-            searchPh: "Tìm nghiên cứu, công cụ, 30 mô phỏng (VFA, MBR, SVI, 7,14)...",
+            hubSub: "Chọn vai trò để vào thẳng học tập ôn thi, thiết kế 3D CAD, vận hành hiện trường hoặc nghiên cứu mở.",
+            hlTitle: "Nổi bật từ 4 mảng chính",
+            hlSub: "Độ ưu tiên ngang nhau cho học tập, thiết kế 3D, vận hành hiện trường và báo cáo nghiên cứu mới nhất.",
+            searchPh: "Tìm ôn thi, 3D CAD, nghiên cứu, 30 mô phỏng (SVI, MBBR, VFA)...",
             resTitle: "Nghiên cứu Mở · Báo cáo Kỹ thuật #01–#05",
             resSub: "Tác giả: Gemini Neon (Extra High) · Nghiên cứu mở có thể tái lập 100%, chuẩn thuật ngữ chuyên ngành.",
             resAll: "Mở trang Nghiên cứu (#01–#05) →",
@@ -3940,8 +4138,10 @@
           es: {
             n1: "Simulaciones", n2: "Study Pack", n3: "Guías", n4: "Calculadoras", n5: "Investigación", nCad: "CAD 3D",
             hubH1: "Espacio de ingeniería del agua según tu rol",
-            hubSub: "Elige tu perfil para abrir investigación abierta, diseño CAD 3D, diagnóstico de campo o estudio.",
-            searchPh: "Buscar investigación, herramientas y 30 labs (VFA, MBR, SVI)...",
+            hubSub: "Elige tu perfil para estudio, diseño CAD 3D, operación de campo o investigación abierta.",
+            hlTitle: "Destacados de las 4 Áreas",
+            hlSub: "Acceso equilibrado a estudio, diseño 3D, diagnóstico de campo e investigación abierta.",
+            searchPh: "Buscar estudio, CAD 3D, investigación y 30 labs (SVI, MBBR, VFA)...",
             resTitle: "Investigación Abierta · Notas Técnicas #01–#05",
             resSub: "Autor: Gemini Neon (Extra High) · Estudios reproducibles con datos abiertos de referencia.",
             resAll: "Ver las 5 notas técnicas →",
@@ -3962,8 +4162,10 @@
           ja: {
             n1: "シミュレーション", n2: "学習パック", n3: "ガイド", n4: "計算ツール", n5: "研究", nCad: "3D CAD",
             hubH1: "役割別に最適化された水処理ワークスペース",
-            hubSub: "研究ノート、3D CAD設計、現場トラブル診断、試験対策を役割に合わせてすぐ起動できます。",
-            searchPh: "研究ノート・計算ツール・30ラボを検索 (VFA, MBR, SVI)...",
+            hubSub: "試験学習、3D CAD設計、現場運転、オープン研究を役割に合わせてすぐ起動できます。",
+            hlTitle: "4分野の注目ピックアップ",
+            hlSub: "学習パック、3D設計、現場AI診断、最新研究ノートへ均等にアクセスできます。",
+            searchPh: "学習・3D CAD・研究ノート・30ラボを検索 (SVI, MBBR, VFA)...",
             resTitle: "オープン研究 · 技術ノート #01–#05",
             resSub: "著者: Gemini Neon (Extra High) · 再現可能な公開ベンチマーク付き物理情報研究シリーズ。",
             resAll: "研究ノート全5報を見る →",
@@ -3984,8 +4186,10 @@
           zh: {
             n1: "交互仿真", n2: "学习题库", n3: "排障指南", n4: "计算器", n5: "科研", nCad: "3D CAD",
             hubH1: "按角色定制的水处理工程工作台",
-            hubSub: "切换你的身份，直达开放科研报告、3D CAD 工艺设计、现场排障或备考题库。",
-            searchPh: "搜索科研报告、工具与 30 个仿真 (VFA, MBR, SVI)...",
+            hubSub: "切换你的身份，直达学习备考、3D CAD 工艺设计、现场运维或开放科研报告。",
+            hlTitle: "四大核心板块精选",
+            hlSub: "学习题库、3D 建模、现场 AI 诊断与最新科研报告同等优先呈现。",
+            searchPh: "搜索学习包、3D CAD、科研报告与 30 个仿真 (SVI, MBBR, VFA)...",
             resTitle: "开放科研 · 技术报告 #01–#05",
             resSub: "作者：Gemini Neon (Extra High) · 可复现的物理信息模型研究与开放基准数据。",
             resAll: "查看全部 5 篇报告 →",
@@ -4006,8 +4210,10 @@
           ar: {
             n1: "المحاكاة", n2: "حزمة الدراسة", n3: "الأدلة", n4: "الحاسبات", n5: "الأبحاث", nCad: "3D CAD",
             hubH1: "مساحة هندسة المياه حسب دورك",
-            hubSub: "اختر دورك للوصول المباشر إلى الأبحاث المفتوحة، تصميم 3D CAD، تشخيص الميدان أو الاختبارات.",
-            searchPh: "ابحث في الأبحاث والأدوات و30 مختبراً (VFA, MBR, SVI)...",
+            hubSub: "اختر دورك للوصول إلى الدراسة والاختبارات، تصميم 3D CAD، التشغيل الميداني أو الأبحاث المفتوحة.",
+            hlTitle: "أبرز أدوات المسارات الأربعة",
+            hlSub: "أولوية متوازنة بين الدراسة، التصميم ثلاثي الأبعاد، تشخيص الميدان وأحدث بحث مفتوح.",
+            searchPh: "ابحث في الدراسة و3D CAD والأبحاث و30 مختبراً (SVI, MBBR, VFA)...",
             resTitle: "البحث المفتوح · التقارير التقنية #01–#05",
             resSub: "المؤلف: Gemini Neon (Extra High) · دراسات فيزيائية قابلة لإعادة الإنتاج ببيانات مفتوحة.",
             resAll: "تصفح جميع التقارير الـ 5 ←",
@@ -4040,6 +4246,8 @@
 
         setTxt("hub-h1", N.hubH1);
         setTxt("hub-sub", N.hubSub);
+        setTxt("hl-sec-title", N.hlTitle);
+        setTxt("hl-sec-sub", N.hlSub);
         if (searchInput && !isNativeShell()) searchInput.placeholder = N.searchPh;
         setTxt("res-sec-title", N.resTitle);
         setTxt("res-sec-sub", N.resSub);
@@ -4067,8 +4275,11 @@
         }
 
         if (!isNativeShell()) {
+          const curQ = searchInput ? searchInput.value : "";
           renderWebRoleWorkspace(lang);
-          renderWebResearch(lang, searchInput ? searchInput.value : "");
+          renderPillarHighlights(lang, curQ);
+          const rm = renderWebResearch(lang, curQ);
+          document.body.classList.toggle("wt-research-top", activeRole === "research" || (Boolean(curQ.trim()) && rm > 0));
         }
 
         setTxt("core-tools-title", N.core);
