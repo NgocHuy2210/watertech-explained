@@ -1235,9 +1235,21 @@
   .mob-acc-btn { display: none; }
 
   @media (min-width: 1160px) and (max-width: 1480px) {
-    html:has(body.wt-chat-open:not(.capture)) { overflow-y: auto; height: auto !important; }
-    body.wt-chat-open:not(.capture) { overflow-y: visible; height: auto !important; }
-    body.wt-chat-open:not(.capture) #wrap { flex-direction: column; height: auto !important; overflow-y: visible; padding-bottom: 20px; }
+    html:not(.wt-ci-fs-lock):has(body.wt-chat-open:not(.capture-mode):not(.capture)) {
+      overflow-x: clip !important;
+      overflow-y: auto !important;
+      height: auto !important;
+      max-height: none !important;
+      min-height: 100%;
+    }
+    html:not(.wt-ci-fs-lock) body.wt-chat-open:not(.capture-mode):not(.capture) {
+      overflow-x: clip !important;
+      overflow-y: visible !important;
+      height: auto !important;
+      max-height: none !important;
+      min-height: 100%;
+    }
+    body.wt-chat-open:not(.capture) #wrap { flex-direction: column; height: auto !important; overflow-y: visible; padding-bottom: 84px; }
     body.wt-chat-open:not(.capture) #stageBox { width: 100%; height: auto; flex: none; overflow-y: visible; }
     body.wt-chat-open:not(.capture) .canvas-area { height: clamp(340px, 48dvh, 480px); min-height: 330px; flex: none; }
     body.wt-chat-open:not(.capture) #controls { width: 100%; max-width: 100%; flex: none; height: auto !important; border-left: none; border-top: 1px solid var(--border, #1a3550); overflow: visible !important; }
@@ -1246,9 +1258,22 @@
   }
 
   @media (max-width: 1159px) {
-    html { overflow-x: clip; overflow-y: auto; height: auto !important; -webkit-overflow-scrolling: touch; }
-    body { overflow-x: clip; overflow-y: visible; height: auto !important; }
-    #wrap { flex-direction: column; width: 100%; max-width: 100%; overflow-x: clip; overflow-y: visible; height: auto !important; padding-bottom: 20px; }
+    html:not(.wt-ci-fs-lock):has(body:not(.capture-mode):not(.capture)) {
+      overflow-x: clip !important;
+      overflow-y: auto !important;
+      height: auto !important;
+      max-height: none !important;
+      min-height: 100%;
+      -webkit-overflow-scrolling: touch;
+    }
+    html:not(.wt-ci-fs-lock) body:not(.capture-mode):not(.capture) {
+      overflow-x: clip !important;
+      overflow-y: visible !important;
+      height: auto !important;
+      max-height: none !important;
+      min-height: 100%;
+    }
+    #wrap { flex-direction: column; width: 100%; max-width: 100%; overflow-x: clip; overflow-y: visible; height: auto !important; padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
     #stageBox { width: 100%; max-width: 100%; height: auto; flex: none; overflow-x: clip; overflow-y: visible; }
     .canvas-top-tools { width: 100%; max-width: 100%; padding: 6px 8px; gap: 5px; }
     .cv-pill-btn { padding: 5px 9px; font-size: 11px; }

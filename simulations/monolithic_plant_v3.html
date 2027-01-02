@@ -190,8 +190,22 @@
       min-height: 0;
     }
     @media (max-width: 900px), (max-height: 480px) {
-      html, body:not(.capture-mode) { height: auto; overflow-y: auto; }
-      body:not(.capture-mode) { padding: 12px 14px; }
+      html:not(.wt-ci-fs-lock):has(body:not(.capture-mode)) {
+        height: auto !important;
+        max-height: none !important;
+        min-height: 100%;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      html:not(.wt-ci-fs-lock) body:not(.capture-mode) {
+        height: auto !important;
+        max-height: none !important;
+        min-height: 100%;
+        overflow-x: hidden !important;
+        overflow-y: visible !important;
+        padding: 12px 14px calc(84px + env(safe-area-inset-bottom, 0px));
+      }
       .app { height: auto; }
       .main-grid { grid-template-columns: 1fr; flex: none; }
       .canvas-wrap { flex: 0 0 auto; height: clamp(340px, 56dvh, 520px); }
